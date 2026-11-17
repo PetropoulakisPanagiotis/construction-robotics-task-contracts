@@ -1,0 +1,40 @@
+# Robot-state validation configuration (offline; NOT safe motion limits).
+# Mathematical functions are approved Python implementations, not YAML code.
+# Changing the packaged file requires a process restart.
+version: 1
+contract: robot_state
+
+# General validation tolerances. #
+timestamp_checks:
+  max_future_skew_s: 2.0
+
+motion_checks:
+  stopped_linear_tolerance_mps: 0.03
+  stopped_angular_tolerance_radps: 0.05
+  # Joint units select the corresponding threshold; retain the existing 0.05. #
+  stopped_joint_linear_tolerance_mps: 0.05
+  stopped_joint_angular_tolerance_radps: 0.05
+
+# Mathematical checks: reviewed bindings to existing robot-state fields. #
+mathematical_checks:
+  # Unit-norm quaternion when a localization pose is available. #
+  - id: localization_quaternion
+    check: QUATERNION_UNIT_NORM
+    target: subsystems.mobile_base.localization.pose.orientation
+    when:
+      path: subsystems.mobile_base.localization.status
+      in: [OK, DEGRADED]
+    parameters:
+      tolerance: 0.001
+
+  # STOPPED consistency uses the motion_checks tolerances above through StateContext. #
+  - id: stopped_base_velocity
+    check: STOPPED_VELOCITY_CONSISTENCY
+    target: subsystems.mobile_base
+    when:
+      path: subsystems.mobile_base.motion_state
+      in: [STOPPED]
+    parameters: {}
+
+# ROTATION_MATRIX_SO3 is registered and tested but not bound to robot_state: #
+# the current contract uses quaternions, not 3x3 orientation matrices.     #

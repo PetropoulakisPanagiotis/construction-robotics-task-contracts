@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="528" viewBox="0 0 670 528" role="img" aria-labelledby="title desc">
+<title id="title">Construction Robotics Task Contracts information framework</title><desc id="desc">Scientific visualization connecting construction intent, revisioned robot and environment contracts, resolution and validation, robot execution, evidence and verified outcomes.</desc>
+<defs>
+ <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+ <linearGradient id="header" x1="0" x2="1"><stop stop-color="#2b5ca7"/><stop offset="1" stop-color="#4789bc"/></linearGradient>
+ <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1a3e6c" flood-opacity=".12"/></filter>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 7 4 0 8" fill="none" stroke="#96acc5" stroke-width="1.5"/></marker>
+</defs>
+<rect x="20" y="20" width="630" height="484" rx="24" fill="url(#panel)" stroke="#dbe7f5" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="20" y="20" width="630" height="52" rx="24" fill="url(#header)"/><path d="M20 54h630v19H20z" fill="url(#header)"/>
+<g font-family="Arial,sans-serif"><text x="45" y="52" fill="white" font-size="14" font-weight="700" letter-spacing="1.0">TASK CONTRACTS</text><text x="628" y="51" fill="#d6e9fb" text-anchor="end" font-size="11">INFORMATION FLOW / OFFLINE → PHYSICAL</text></g>
+<g stroke="#d5e0ed" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M335 160v22" marker-end="url(#arrow)"/><path d="M335 285v20" marker-end="url(#arrow)"/><path d="M335 388v19" marker-end="url(#arrow)"/></g>
+<!-- construction intent -->
+<rect x="230" y="91" width="210" height="67" rx="13" fill="#f2f7fd" stroke="#b8cde8"/><circle cx="256" cy="125" r="16" fill="#d6e6fa"/><g stroke="#3970b0" stroke-width="2" fill="none"><rect x="249" y="117" width="13" height="15" rx="2"/><path d="M252 121h7m-7 4h7"/></g><g font-family="Arial,sans-serif"><text x="282" y="120" fill="#163354" font-size="14" font-weight="700">Construction intent</text><text x="282" y="139" fill="#69819a" font-size="10">Work package · task objective</text></g>
+<!-- contracts 3 cards -->
+<g font-family="Arial,sans-serif"><text x="43" y="195" font-size="10" font-weight="700" fill="#7891aa" letter-spacing="1.2">REVISIONED CONTRACTS</text></g>
+<rect x="43" y="207" width="179" height="77" rx="11" fill="#fff" stroke="#d3e0ef"/><rect x="246" y="207" width="179" height="77" rx="11" fill="#fff" stroke="#d3e0ef"/><rect x="448" y="207" width="179" height="77" rx="11" fill="#fff" stroke="#d3e0ef"/>
+<g font-family="Arial,sans-serif"><text x="58" y="231" font-size="12" font-weight="700" fill="#274b7c">Robot</text><text x="58" y="249" font-size="10" fill="#6e839a">Profile · capabilities</text><text x="58" y="263" font-size="10" fill="#6e839a">State · operating context</text><text x="261" y="231" font-size="12" font-weight="700" fill="#274b7c">Environment</text><text x="261" y="249" font-size="10" fill="#6e839a">Semantic zones · maps</text><text x="261" y="263" font-size="10" fill="#6e839a">Registrations</text><text x="463" y="231" font-size="12" font-weight="700" fill="#274b7c">Task</text><text x="463" y="249" font-size="10" fill="#6e839a">Navigation · inspection</text><text x="463" y="263" font-size="10" fill="#6e839a">Transport · composite</text></g>
+<g fill="none" stroke="#c6d4e6" stroke-width="1.5"><path d="M133 285v20h203"/><path d="M336 285v20"/><path d="M536 285v20H336"/></g>
+<!-- assessment -->
+<rect x="122" y="307" width="426" height="78" rx="12" fill="#e9f2fc" stroke="#aac9ec"/><g font-family="Arial,sans-serif"><text x="145" y="331" font-size="13" font-weight="700" fill="#214f86">Policy-controlled assessment</text><text x="145" y="352" font-size="10.5" fill="#5b7a9c">Resolution · L1 structure · L2 local · L3 cross-contract</text><text x="145" y="369" font-size="10.5" fill="#5b7a9c">L4 conservative task screening</text></g><rect x="481" y="326" width="50" height="42" rx="9" fill="#c5def8"/><text x="506" y="352" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#2864a0">L1–L4</text>
+<!-- bottom runtime -->
+<rect x="43" y="410" width="257" height="74" rx="12" fill="#f3f5f9" stroke="#cdd7e3" stroke-dasharray="5 4"/><rect x="369" y="410" width="258" height="74" rx="12" fill="#e9f5f3" stroke="#a4d6ce"/>
+<g font-family="Arial,sans-serif"><text x="60" y="434" fill="#4f6178" font-size="12" font-weight="700">External robot execution</text><text x="60" y="453" fill="#8192a5" font-size="10">ROS 2 · local motion &amp; safety</text><text x="60" y="469" fill="#8192a5" font-size="10">Feedback &amp; observations</text><text x="386" y="434" fill="#0e746c" font-size="12" font-weight="700">Evidence-based verification</text><text x="386" y="453" fill="#5a8e88" font-size="10">Rules · policies · checkpoint gates</text><text x="386" y="469" fill="#5a8e88" font-size="10">PASS / FAIL / UNKNOWN</text></g>
+<g stroke="#6e9b9d" fill="none" stroke-width="2" stroke-dasharray="5 5"><path d="M300 446h61" marker-end="url(#arrow)"/></g>
+<g stroke="#b6c8d9" fill="none" stroke-width="1.7"><path d="M335 386v11h-160v10"/><path d="M335 397h160v10"/></g>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.1",
+  "command_id": "cmd_start_nav_001",
+  "task_id": "nav_demo_001",
+  "task_revision": 4,
+  "robot_id": "husky_01",
+  "execution_id": "exec_navigation_001",
+  "action": "START",
+  "expected_state": "READY",
+  "issued_at": "2026-10-29T17:00:00Z"
+}

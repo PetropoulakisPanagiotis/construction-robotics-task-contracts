@@ -7,9 +7,11 @@ __pycache__/
 build/
 dist/
 
+
 # Local project and editor state
 .isarc/
 .vscode/
 .idea/
+*.zip
 
 # Local-only evaluation artifacts (tracked benchmark fixtures are retained)

@@ -1,0 +1,11 @@
+# Optional Render Blueprint. The Python server remains localhost-only without --hosted.
+services:
+  - type: web
+    name: construction-robotics-workbench
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: python -m pip install -e .
+    startCommand: python gui/server.py --hosted --port $PORT
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit

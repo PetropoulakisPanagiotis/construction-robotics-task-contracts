@@ -1,17 +1,21 @@
-"""Localhost-only, stdlib HTTP adapter for the offline Backbone GUI.
+"""Stdlib HTTP adapter for the offline Backbone GUI.
 
-Run: python3 gui/server.py --port 8766
-Never binds to a public interface or accepts a user-supplied filesystem path.
+Local by default; explicit hosted mode supports a trusted HTTPS reverse proxy.
+Never accepts a user-supplied filesystem path or dispatches robot commands.
 """
 from __future__ import annotations
 
 import argparse
 import base64
+import hmac
+import os
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 import json
 from pathlib import Path
 import sys
+from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile
 
@@ -35,6 +39,7 @@ DEMO_ROOT = PROJECT_ROOT / 'src' / 'transport_schema' / 'demo'
 MAX_BODY = 16_000_000
 MAX_ARCHIVE_BYTES = 11_000_000
 MAX_TOTAL_UNCOMPRESSED = 20_000_000
+HOSTED_REQUEST_SLOTS = BoundedSemaphore(4)
 ALLOW_STATIC = {'/': ('index.html', 'text/html; charset=utf-8'),
                 '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
                 '/dependencies.js': ('dependencies.js', 'text/javascript; charset=utf-8'),
@@ -208,36 +213,69 @@ def load_demo_templates() -> dict:
 
 
 class AppHandler(BaseHTTPRequestHandler):
-    server_version = 'BackboneLocalGUI/1.0'
+    server_version = 'BackboneGUI/1.0'
+    public_hostname: str | None = None
+    public_password: str | None = None
 
     def log_message(self, format: str, *args: object) -> None:
         # Log requests only, never document bodies or secret review data.
         super().log_message(format, *args)
 
     def _host_allowed(self) -> bool:
-        host = self.headers.get('Host', '').split(':')[0].lower()
-        if host not in ('127.0.0.1', 'localhost'):
-            return False
+        host = self.headers.get('Host', '').lower()
         origin = self.headers.get('Origin')
+        if self.public_hostname is not None:
+            if host not in (self.public_hostname, f'{self.public_hostname}:443'):
+                return False
+            expected = f'https://{self.public_hostname}'
+            return origin == expected if self.command == 'POST' else origin in (None, expected)
+        if host.split(':')[0] not in ('127.0.0.1', 'localhost'):
+            return False
         if origin:
             base = urlsplit(origin)
             return base.scheme == 'http' and base.hostname in ('127.0.0.1', 'localhost')
+        return True
+
+    def _authorized(self) -> bool:
+        if self.public_hostname is None or not self.public_password:
+            return True
+        header = self.headers.get('Authorization', '')
+        if not header.startswith('Basic '):
+            return False
+        try:
+            credentials = base64.b64decode(header[6:], validate=True).decode('utf-8')
+        except (ValueError, UnicodeError, base64.binascii.Error):
+            return False
+        return hmac.compare_digest(credentials, f'demo:{self.public_password}')
+
+    def _access_allowed(self) -> bool:
+        if not self._host_allowed():
+            self._json(403, {'error': 'Host or Origin not allowed'})
+            return False
+        if not self._authorized():
+            self._json(401, {'error': 'Workbench authentication required'})
+            return False
         return True
 
     def _json(self, status: int, data: dict) -> None:
         body = json.dumps(data, ensure_ascii=False, allow_nan=False).encode('utf-8')
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
+        if status == 401:
+            self.send_header('WWW-Authenticate', 'Basic realm="Backbone Workbench"')
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('Content-Security-Policy', "default-src 'none'")
         self.send_header('Content-Length', str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self) -> None:
-        if not self._host_allowed():
-            self._json(403, {'error': 'Localhost only'})
+        if self.path == '/healthz':
+            self._json(200, {'ok': True})
+            return
+        if not self._access_allowed():
             return
         path = self.path.split('?', 1)[0]
         if path == '/api/meta':
@@ -259,6 +297,7 @@ class AppHandler(BaseHTTPRequestHandler):
         self.send_header('Content-Type', mime)
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
         self.send_header('Content-Security-Policy',
                          "default-src 'self'; connect-src 'self'; img-src 'self' data:; "
                          "style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
@@ -267,9 +306,20 @@ class AppHandler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_POST(self) -> None:
-        if not self._host_allowed():
-            self._json(403, {'error': 'Localhost only'})
+        if not self._access_allowed():
             return
+        if self.public_hostname is not None:
+            if not HOSTED_REQUEST_SLOTS.acquire(blocking=False):
+                self._json(429, {'error': 'Workbench is busy; retry shortly'})
+                return
+            try:
+                self._handle_post()
+            finally:
+                HOSTED_REQUEST_SLOTS.release()
+        else:
+            self._handle_post()
+
+    def _handle_post(self) -> None:
         if self.path not in ('/api/import', '/api/validate', '/api/resolve', '/api/evaluate', '/api/format', '/api/check-command'):
             self._json(404, {'error': 'Unknown API endpoint'})
             return
@@ -319,14 +369,31 @@ class AppHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description='Local-only Backbone JSON validation workbench')
+    parser = argparse.ArgumentParser(description='Offline Backbone JSON validation workbench')
     parser.add_argument('--port', type=int, default=8766)
+    parser.add_argument('--hosted', action='store_true',
+                        help='Serve through an HTTPS proxy (e.g., Render); localhost is the default')
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error('Port must be between 1024 and 65535')
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), AppHandler)
+    handler = AppHandler
+    address = '127.0.0.1'
+    if args.hosted:
+        hostname = os.environ.get('GUI_PUBLIC_HOSTNAME') or os.environ.get('RENDER_EXTERNAL_HOSTNAME', '')
+        if not re.fullmatch(r'[a-z0-9][a-z0-9.-]*[a-z0-9]', hostname) or '.' not in hostname:
+            parser.error('--hosted requires GUI_PUBLIC_HOSTNAME or RENDER_EXTERNAL_HOSTNAME (DNS name only)')
+        password = os.environ.get('GUI_WORKBENCH_PASSWORD') or None
+
+        class HostedHandler(AppHandler):
+            public_hostname = hostname
+            public_password = password
+
+        handler = HostedHandler
+        address = '0.0.0.0'
+    server = ThreadingHTTPServer((address, args.port), handler)
     server.daemon_threads = True
-    print(f'Backbone GUI: http://127.0.0.1:{args.port}/ (offline, local only)', flush=True)
+    mode = f'https://{handler.public_hostname}/ (offline evaluation)' if args.hosted else f'http://127.0.0.1:{args.port}/ (local only)'
+    print(f'Backbone GUI: {mode}', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

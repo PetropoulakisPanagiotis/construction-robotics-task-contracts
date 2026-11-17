@@ -53,13 +53,13 @@ backbone-contract validate robot_state \
   src/transport_schema/examples/robot_states/robot_state.husky_fixed.json
 ```
 
-## Local GUI
+## Browser workbench (local or optional hosted demo)
 
 ```bash
 python gui/server.py --port 8766
 ```
 
-Open `http://127.0.0.1:8766/` in the local browser. The GUI binds only to localhost. Its demo documents are read from `src/transport_schema/demo/`.
+Open `http://127.0.0.1:8766/` in the local browser. By default, the GUI binds only to localhost. For optional Render deployment using the same Python APIs and frontend, see [GUI hosting instructions](gui/RENDER_DEPLOYMENT.md). The public demo is offline/read-only with respect to robot execution and is not a runtime safety or evidence-trust authority. Its example documents are read from `src/transport_schema/demo/`.
 
 ## Offline experiments
 

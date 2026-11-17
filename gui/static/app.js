@@ -126,7 +126,7 @@ function removeDocument(id){
   }
   showNotice(`Removed ${doc.path} from the browser workspace. Original file not deleted.`);
 }
-function install(){fetch('/api/meta').then(r=>r.json()).then(meta=>{state.metadata=meta;$('package-version').textContent='v'+meta.version;const select=$('kind');select.replaceChildren();for(const kind of ['auto',...meta.kinds]){const opt=element('option','',kind);opt.value=kind;select.append(opt);}renderLists()}).catch(err=>showNotice('Local API unavailable: '+err.message,'error'));
+function install(){fetch('/api/meta').then(r=>r.json()).then(meta=>{state.metadata=meta;$('package-version').textContent='v'+meta.version;const select=$('kind');select.replaceChildren();for(const kind of ['auto',...meta.kinds]){const opt=element('option','',kind);opt.value=kind;select.append(opt);}renderLists()}).catch(err=>showNotice('Workbench API unavailable: '+err.message,'error'));
 $('files').addEventListener('change',async e=>{if(e.target.files?.length)await importFiles(e.target.files);e.target.value='';});
 const dropZone=$('import-drop-zone');
 const hasFiles=e=>Array.from(e.dataTransfer?.types||[]).includes('Files');

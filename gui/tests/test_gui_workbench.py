@@ -444,3 +444,79 @@ def test_http_demo_and_new_template_routes():
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+
+def test_http_hosted_mode_requires_expected_https_origin():
+    class HostedHandler(AppHandler):
+        public_hostname = 'example.onrender.com'
+
+    server = ThreadingHTTPServer(('127.0.0.1', 0), HostedHandler)
+    server.daemon_threads = True
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        connection = http.client.HTTPConnection('127.0.0.1', server.server_address[1], timeout=15)
+        host = {'Host': 'example.onrender.com'}
+        connection.request('GET', '/healthz')
+        response = connection.getresponse()
+        assert response.status == 200
+        response.read()
+        connection.request('GET', '/api/meta', headers=host)
+        response = connection.getresponse()
+        assert response.status == 200
+        assert json.loads(response.read())['version'] == project_version()
+        connection.request('GET', '/api/meta', headers={'Host': 'malicious.example'})
+        response = connection.getresponse()
+        assert response.status == 403
+        response.read()
+        request = {'text': '{"ok":true}'}
+        headers = {**host, 'Content-Type': 'application/json'}
+        connection.request('POST', '/api/format', json.dumps(request), headers=headers)
+        response = connection.getresponse()
+        assert response.status == 403  # Missing Origin is not accepted in hosted mode.
+        response.read()
+        connection.request('POST', '/api/format', json.dumps(request),
+                           headers={**headers, 'Origin': 'https://malicious.example'})
+        response = connection.getresponse()
+        assert response.status == 403
+        response.read()
+        connection.request('POST', '/api/format', json.dumps(request),
+                           headers={**headers, 'Origin': 'https://example.onrender.com'})
+        response = connection.getresponse()
+        assert response.status == 200
+        assert json.loads(response.read())['result']['text'].startswith('{')
+        connection.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_http_hosted_optional_password():
+    class HostedHandler(AppHandler):
+        public_hostname = 'example.onrender.com'
+        public_password = 'example-test-password'
+
+    server = ThreadingHTTPServer(('127.0.0.1', 0), HostedHandler)
+    server.daemon_threads = True
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        connection = http.client.HTTPConnection('127.0.0.1', server.server_address[1], timeout=15)
+        connection.request('GET', '/', headers={'Host': 'example.onrender.com'})
+        response = connection.getresponse()
+        assert response.status == 401
+        assert response.getheader('WWW-Authenticate') is not None
+        response.read()
+        credential = base64.b64encode(b'demo:example-test-password').decode()
+        connection.request('GET', '/', headers={
+            'Host': 'example.onrender.com', 'Authorization': f'Basic {credential}',
+        })
+        response = connection.getresponse()
+        assert response.status == 200
+        assert b'Contract validation' in response.read()
+        connection.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)

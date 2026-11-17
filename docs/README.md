@@ -29,6 +29,7 @@ The public project/site name is **Construction Robotics Task Contracts**, matchi
 
 | Want to change | Edit |
 |---|---|
+| Interactive workbench button | `data/examples.js` → `config.workbench_url` (your Render HTTPS URL) |
 | Paper link, experiment video link | `data/examples.js` → `config.paper_url` and `config.video_url` |
 | Contract cards, order and JSON excerpts | `data/examples.js` → `contracts` |
 | Verification Rules / Policies / Issue Policies | `data/examples.js` → `verification` |
@@ -37,6 +38,14 @@ The public project/site name is **Construction Robotics Task Contracts**, matchi
 | Project branding, hero description, abstract, authors, experimental results | `index.html` |
 | Colors, spacing, mobile layout | `assets/styles.css` |
 | Figures | `assets/overview.svg` and `assets/spatial-grounding.png` |
+
+The homepage's primary button opens the interactive Python workbench in a new tab when `config.workbench_url` contains its deployed Render HTTPS URL. Until then, it says **Explore examples** and links to the existing on-page contract viewer (which is not the Python validator). Example:
+
+```js
+"workbench_url": "https://YOUR-SERVICE.onrender.com/"
+```
+
+Replace `YOUR-SERVICE` with the **actual** address shown in your Render dashboard. The static GitHub Pages website remains separate from the hosted GUI; deployments of the GUI are controlled by Render.
 
 The site automatically enables the paper/video links when non-empty valid HTTP(S) URLs are added. Empty values display **Coming soon** rather than dead links or a fabricated publication.
 

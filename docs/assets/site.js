@@ -217,6 +217,17 @@
       return null;
     }
   }
+  const workbenchUrl = validUrl(data.config.workbench_url);
+  if (workbenchUrl) {
+    const link = $('workbench-link');
+    link.href = workbenchUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    $('workbench-label').textContent = 'Try it yourself';
+    $('workbench-note').textContent = 'Open workbench ↗';
+    link.setAttribute('aria-label', 'Open the interactive contract workbench in a new tab');
+  }
+
   const paperUrl = validUrl(data.config.paper_url);
   if (paperUrl) {
     const link = $('paper-link');

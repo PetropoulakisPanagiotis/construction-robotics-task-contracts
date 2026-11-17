@@ -1,10 +1,11 @@
-/* Edit config.paper_url and config.video_url when public assets are ready. */
+/* Set config.workbench_url to the deployed Render GUI URL; paper/video links are optional. */
 window.TASK_CONTRACTS_DATA = {
   "config": {
     "project": "Construction Robotics Task Contracts",
     "repository": "https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/",
     "paper_url": "",
-    "video_url": ""
+    "video_url": "",
+    "workbench_url": ""
   },
   "contracts": [
     {

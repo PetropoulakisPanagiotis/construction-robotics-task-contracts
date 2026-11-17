@@ -1,4 +1,4 @@
-"""Robot State v2.9 contract changes: map revisions, optional base velocity and control state."""
+"""Robot state map references, optional velocity, and controller-state checks."""
 from __future__ import annotations
 
 from copy import deepcopy

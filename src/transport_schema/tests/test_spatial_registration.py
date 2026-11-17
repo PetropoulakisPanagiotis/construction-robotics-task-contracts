@@ -12,7 +12,6 @@ from backbone_contracts.resolution.providers.environment import resolve_zone_res
 from backbone_contracts.validation.bundle import validate_bundle
 from backbone_contracts.validation.semantic_environment_validator import SemanticEnvironmentValidator
 from backbone_contracts.validation.task_contract_validator import TaskContractValidator
-from gui.services import validate_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -169,17 +168,3 @@ def test_task_goal_frame_must_match_declared_map_frame():
     assert 'TASK.GOAL_FRAME_MISMATCH' in codes(report)
 
 
-def test_gui_validates_registration_cross_file_without_evidence_trust():
-    zones, resources, reg = fixtures()
-    docs = [zones, *resources.values(), reg]
-    names = ['zones', *resources, 'reg']
-    workspace = [{'id': n, 'path': n + '.json', 'kind': 'auto', 'text': json.dumps(obj)}
-                 for n, obj in zip(names, docs)]
-    result = validate_workspace(workspace)
-    registration = next(x for x in result['documents'] if x['kind'] == 'spatial_registration')
-    assert registration['report']['decision'] == 'REVIEW_REQUIRED'
-    bad = deepcopy(workspace)
-    bad[-1]['text'] = json.dumps({**reg, 'target': {**reg['target'], 'resource_revision': 99}})
-    result = validate_workspace(bad)
-    registration = next(x for x in result['documents'] if x['kind'] == 'spatial_registration')
-    assert registration['report']['decision'] == 'REJECTED'

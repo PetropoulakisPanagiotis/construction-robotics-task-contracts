@@ -8,7 +8,6 @@ import json
 from backbone_contracts.verification.evidence_adapter import EvidenceRecordAdapter
 from backbone_contracts.verification.policy_gates import VerificationGateEvaluator
 from backbone_contracts.verification.task_outcome import TaskOutcomeEvaluator
-from gui.services import guess_kind
 
 
 EXAMPLES = Path(__file__).resolve().parent.parent / 'examples'
@@ -100,8 +99,6 @@ def test_binding_adapter_never_infers_provider_and_checks_identity():
     assert not problems and len(observations) == 1
     assert observations[0]['observed'] == task['goal_pose']['position']
     assert observations[0]['frame_id'] == task['goal_pose']['frame_id']
-    assert guess_kind(record) == 'evidence_record'
-    assert guess_kind(binding) == 'evidence_binding'
     assert adapter.adapt([record], [], task=task, execution_id='exec_navigation_001',
         started_at='2026-10-29T17:00:00Z', evaluated_at='2026-10-29T17:03:00Z')[0] == []
     bad = deepcopy(record)

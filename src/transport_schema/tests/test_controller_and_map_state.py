@@ -1,4 +1,4 @@
-"""Schema v2.10: explicit controller reporting, unchanged map-status distinctions."""
+"""Required controller reporting and localization-map state checks."""
 from __future__ import annotations
 
 from copy import deepcopy

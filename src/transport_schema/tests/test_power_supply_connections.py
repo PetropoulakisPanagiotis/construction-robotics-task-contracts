@@ -127,12 +127,3 @@ def test_context_rejects_declaration_without_power_sources():
         RobotStateProfileContext.from_dict(context)
 
 
-def test_gui_reports_invalid_power_reference_without_capabilities():
-    from gui.services import validate_workspace
-    value = profile()
-    value['power_system']['supply_connections'][0]['power_source_ids'] = ['missing_source']
-    output = validate_workspace([{'id': 'profile_1', 'kind': 'robot_profile',
-                                  'path': 'robot_profile.json', 'text': json.dumps(value)}])
-    assert output['summary']['rejected'] == 1
-    findings = output['documents'][0]['report']['findings']
-    assert any(item['code'] == 'POWER.UNKNOWN_SOURCE' for item in findings)

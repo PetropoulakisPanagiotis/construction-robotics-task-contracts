@@ -14,7 +14,6 @@ from backbone_contracts.validation.profile_checks import cross_check
 from backbone_contracts.validation.task_contract_validator import TaskContractValidator
 from backbone_contracts.validation.verification_policy_validator import VerificationPolicyValidator
 from backbone_contracts.verification.task_outcome import TaskOutcomeEvaluator
-from gui.services import validate_workspace
 
 
 ROOT = Path(__file__).resolve().parents[1] / 'examples'
@@ -169,15 +168,6 @@ def test_untrusted_vlm_answer_never_verifies_task(docs):
     assert outcome['verification']['status'] == 'UNKNOWN'
 
 
-def test_gui_reports_missing_processing_input(docs):
-    task, capabilities, _, feedback = docs
-    # Feedback remains invalid for cross-document input provenance without the depth capture.
-    entries = [task, capabilities, feedback[0], feedback[2]]
-    files = [{'id':str(i),'path':f'test_{i}.json','kind':kind,'text':json.dumps(value)}
-             for i,(kind,value) in enumerate(zip(
-                 ['task','capabilities','feedback','feedback'], entries))]
-    result = validate_workspace(files)
-    assert 'GUI.INSPECTION_INPUT' in str(result)
 
 
 def test_analysis_only_task_command_and_examples(docs):

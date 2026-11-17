@@ -1,4 +1,4 @@
-"""Breaking contract v2.8: optional root power with identified sources."""
+"""Robot-state power reporting with multiple identified sources."""
 from __future__ import annotations
 
 from copy import deepcopy

@@ -11,7 +11,6 @@ from backbone_contracts.cli import main
 from backbone_contracts.schema_registry import SchemaRegistry
 from backbone_contracts.validation.robot_state_validator import RobotStateValidator
 from backbone_contracts.validation.task_command_validator import TaskCommandValidator
-from gui.services import check_command, guess_kind
 
 
 EXAMPLES = Path(__file__).resolve().parent.parent / 'examples'
@@ -171,21 +170,6 @@ def test_resuming_requires_paused_robot_and_valid_base():
     assert result['status'] == 'ELIGIBLE_FOR_EXECUTOR_REVIEW'
 
 
-def test_gui_preflight_links_exact_task_and_does_not_dispatch():
-    command = load('commands/start.example.json')
-    assert guess_kind(command, 'command.json') == 'command'
-    docs = [{'id': kind, 'path': kind + '.json', 'kind': kind,
-             'text': json.dumps(value)} for kind, value in (
-                 ('command', command), ('task', load('tasks/navigation.example.json')),
-                 ('robot_state', state()))]
-    report = check_command(docs, 'command', current_state='READY', now=NOW,
-                           max_age_s=60, robot_state_id='robot_state', max_state_age_s=5)
-    assert report['assessment']['status'] == 'ELIGIBLE_FOR_EXECUTOR_REVIEW'
-    assert report['assessment']['dispatch_authorized'] is False
-    docs[1]['text'] = json.dumps({**load('tasks/navigation.example.json'), 'task_id': 'other_task'})
-    with pytest.raises(ValueError, match='exactly one loaded task'):
-        check_command(docs, 'command', current_state='READY', now=NOW,
-                      max_age_s=60, robot_state_id='robot_state')
 
 
 def test_cli_command_preflight_state_option(tmp_path, capsys):

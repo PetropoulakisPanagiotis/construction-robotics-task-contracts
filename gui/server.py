@@ -29,7 +29,7 @@ sys.path.insert(0, str(PROJECT_ROOT / 'src' / 'transport_schema'))
 from backbone_contracts.storage.json_codec import strict_json_value_loads
 from backbone_contracts.yaml_loader import NoDuplicateSafeLoader
 from gui.services import (
-    api_meta, check_command, evaluate_task, guess_kind, resolve_document, validate_workspace,
+    api_meta, check_command, evaluate_task, guess_kind, reference_workspace, resolve_document, validate_workspace,
     MAX_DOCUMENTS, MAX_DOCUMENT_CHARS,
 )
 
@@ -322,7 +322,7 @@ class AppHandler(BaseHTTPRequestHandler):
             self._handle_post()
 
     def _handle_post(self) -> None:
-        if self.path not in ('/api/import', '/api/validate', '/api/resolve', '/api/evaluate', '/api/format', '/api/check-command'):
+        if self.path not in ('/api/import', '/api/validate', '/api/references', '/api/resolve', '/api/evaluate', '/api/format', '/api/check-command'):
             self._json(404, {'error': 'Unknown API endpoint'})
             return
         try:
@@ -344,6 +344,8 @@ class AppHandler(BaseHTTPRequestHandler):
                 result = {'text': json.dumps(parsed, ensure_ascii=False, indent=2, allow_nan=False) + '\n'}
             elif self.path == '/api/validate':
                 result = validate_workspace(body.get('documents'))
+            elif self.path == '/api/references':
+                result = reference_workspace(body.get('documents'))
             elif self.path == '/api/resolve':
                 result = resolve_document(body.get('documents'), body.get('file_id'),
                                           mode=body.get('mode', 'ASSISTED'),

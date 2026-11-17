@@ -559,6 +559,15 @@ def _workspace_reference_links(index: DocumentIndex) -> list[dict[str, Any]]:
     return links
 
 
+def reference_workspace(raw_documents: Any) -> dict[str, Any]:
+    """Resolve declared workspace links for the graph without running validators.
+
+    The graph is an editor aid. Only /api/validate can assess contract validity.
+    """
+    documents = parse_workspace(raw_documents)
+    return {'links': _workspace_reference_links(DocumentIndex(documents))}
+
+
 def _validate_workspace_uncached(raw_documents: Any) -> dict[str, Any]:
     documents = parse_workspace(raw_documents)
     index = DocumentIndex(documents)

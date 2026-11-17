@@ -3,7 +3,7 @@
  * The existing Backbone validators remain authoritative; links do not confer admission.
  */
 const depState = {report:null, focus:null, inspected:null, edge:null, scope:'CONTRACT',
-                  choice:'', preview:null, loading:false, generation:0, refreshTimer:null};
+                  choice:'', preview:null, loading:false, error:'', generation:0, refreshTimer:null};
 const depSvgNS = 'http://www.w3.org/2000/svg';
 function depDoc(id){return state.docs.find(doc=>doc.id===id)||null;}
 function depValue(doc){try{const value=JSON.parse(doc.text);return value&&typeof value==='object'&&!Array.isArray(value)?value:null;}catch{return null;}}
@@ -12,7 +12,7 @@ function depVisible(){return $('dependency-explorer').open||$('dependency-dialog
 function dependencySelectDocument(id){depState.focus=id;depState.inspected=id;depState.edge=null;depState.choice='';depState.preview=null;depRenderAll();}
 function dependencyInvalidate(){
   depState.generation++;
-  depState.report=null;depState.edge=null;depState.choice='';depState.preview=null;
+  depState.report=null;depState.error='';depState.edge=null;depState.choice='';depState.preview=null;
   clearTimeout(depState.refreshTimer);depRenderAll();
   if(depVisible())depState.refreshTimer=setTimeout(depRefresh,1500);
 }
@@ -22,7 +22,7 @@ function dependencyRemoveDocument(id){
 }
 function dependencyReceive(report){
   depState.generation++;
-  depState.report=report;depState.loading=false;depState.edge=null;depState.preview=null;
+  depState.report=report;depState.loading=false;depState.error='';depState.edge=null;depState.preview=null;
   depRenderAll();
 }
 async function depRefresh(){
@@ -30,14 +30,14 @@ async function depRefresh(){
   if(!state.docs.length){depState.report=null;depRenderAll();return;}
   const snapshot=JSON.stringify(allDocuments());
   const generation=++depState.generation;
-  depState.loading=true;depRenderAll();
+  depState.loading=true;depState.error='';depRenderAll();
   try{
-    const result=await api('validate',{documents:allDocuments()});
+    const result=await api('references',{documents:allDocuments()});
     if(generation!==depState.generation||JSON.stringify(allDocuments())!==snapshot)return;
     depState.report=result;depState.edge=null;depState.preview=null;
   }catch(err){
     if(generation!==depState.generation)return;
-    showNotice('Dependency validation failed: '+err.message,'error');
+    depState.error=err.message;showNotice('Reference lookup failed: '+err.message,'error');
   }finally{
     if(generation===depState.generation){depState.loading=false;depRenderAll();}
   }
@@ -157,7 +157,7 @@ function depRender(container,expanded){
   container.append(header);
   container.append(element('p','dep-hint',
     'Drop a workspace document onto a reference node to propose a connection. Drop a local file onto the graph to import. ' +
-    'The Backbone checks proposed edits; a visual link is not runtime admission.'));
+    'Graph links are not validation results; proposed edits must pass Backbone checks.'));
   if(state.docs.length){
     const tray=element('div','dep-file-tray');tray.setAttribute('aria-label','Draggable workspace JSON files');
     for(const doc of state.docs){
@@ -181,8 +181,10 @@ function depRender(container,expanded){
   });
   container.append(importDrop);
   if(!state.docs.length){container.append(element('div','result-empty','Import JSON instances or load the demo to explore dependencies.'));return;}
-  if(depState.loading&&!depState.report){container.append(element('div','result-empty','Checking references against the imported workspace…'));return;}
-  if(!depState.report){container.append(element('div','result-empty','Connections need a fresh workspace check. Select Refresh.'));return;}
+  if(depState.loading&&!depState.report){container.append(element('div','result-empty','Loading declared references…'));return;}
+  if(!depState.report){container.append(element('div','result-empty',depState.error?
+    'Reference lookup failed: '+depState.error+' — select Refresh to retry.':
+    'Connections need a fresh workspace check. Select Refresh.'));return;}
   const focus=depDoc(depState.focus)||current()||state.docs[0];
   if(!focus){container.append(element('p','dep-empty','No document selected.'));return;}
   const rows=depScopeLinks().filter(({link})=>link.source===focus.id||link.target===focus.id);

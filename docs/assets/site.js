@@ -226,6 +226,7 @@
     $('workbench-label').textContent = 'Try it yourself';
     $('workbench-note').textContent = 'Open workbench ↗';
     link.setAttribute('aria-label', 'Open the interactive contract workbench in a new tab');
+    $('explore-examples-link').hidden = false;
   }
 
   const paperUrl = validUrl(data.config.paper_url);

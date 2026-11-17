@@ -279,7 +279,9 @@ class AppHandler(BaseHTTPRequestHandler):
             return
         path = self.path.split('?', 1)[0]
         if path == '/api/meta':
-            self._json(200, api_meta())
+            metadata = api_meta()
+            metadata['hosted_mode'] = self.public_hostname is not None
+            self._json(200, metadata)
             return
         if path in ('/api/demo', '/api/templates'):
             try:

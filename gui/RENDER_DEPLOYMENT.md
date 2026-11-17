@@ -62,8 +62,14 @@ variable the demo is publicly accessible to anyone with its URL.
   processing slots. This is a small research workbench, **not a hardened
   multi-user service**; use additional gateway rate limiting/authentication
   for significant public traffic.
-- Files imported into the GUI are edited in the browser. The service does not
-  provide persistent project storage; free-hosting files are ephemeral.
+- Files imported into the GUI are edited in the browser, but import, formatting,
+  validation, and resolution may transmit their contents to the hosted Python
+  service. Hosted mode displays a privacy notice and asks for confirmation
+  before the first document-processing request in each page session.
+- The service does not implement persistent user project storage. This is not
+  a data-protection guarantee: the hosting provider and application access
+  logs may still process technical metadata. Do not use the public demo for
+  confidential construction-site information, credentials, or personal data.
 - Render terminates idle Free instances and may restart them. Reopening the
   URL after inactivity can require a cold start.
 - If you use a **custom domain**, set `GUI_PUBLIC_HOSTNAME` to that domain

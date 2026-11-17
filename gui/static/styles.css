@@ -71,3 +71,8 @@
 .dep-file-tray .dep-file-entry .dep-file-chip{border-radius:6px 0 0 6px}
 .dep-file-tray .dep-file-remove{flex:0 0 auto;border-radius:0 6px 6px 0;border-left:0;color:var(--muted);padding:5px 9px;font-size:15px}
 .dep-file-tray .dep-file-remove:hover,.dep-remove-action:hover{border-color:var(--red);color:var(--red)}
+
+/* Hosted-only disclosure beside file import; hidden in localhost mode. */
+.hosted-privacy-note{margin:8px 0 12px;padding:10px 11px;border:1px solid #80643b;border-radius:7px;background:#30291e;color:#f1dfbd;font-size:11px;line-height:1.5}
+.hosted-privacy-note strong{display:block;margin-bottom:4px;color:#ffe4a4}
+.hosted-privacy-note[hidden]{display:none}

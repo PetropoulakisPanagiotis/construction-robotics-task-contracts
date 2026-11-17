@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Construction Robotics Task Contracts">
-<rect width="64" height="64" rx="15" fill="#1d467a"/>
-<path d="M18 21h28M18 21v23h28V21M18 44l14-11 14 11" stroke="#87d9cd" stroke-width="3.2" stroke-linejoin="round" fill="none"/>
-<rect x="13" y="16" width="10" height="10" rx="2" fill="#fff"/>
-<rect x="41" y="16" width="10" height="10" rx="2" fill="#fff"/>
-<rect x="13" y="39" width="10" height="10" rx="2" fill="#fff"/>
-<rect x="41" y="39" width="10" height="10" rx="2" fill="#fff"/>
-<circle cx="32" cy="33" r="4.5" fill="#87d9cd"/>
-</svg>

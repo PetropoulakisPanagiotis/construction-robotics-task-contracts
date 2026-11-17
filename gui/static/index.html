@@ -15,10 +15,11 @@
       <div class="sidebar-actions">
         <label class="primary-action import-drop-zone" id="import-drop-zone" for="files" tabindex="0">＋ Import JSON / ZIP / YAML<span>or drag and drop files here</span></label>
         <input type="file" id="files" multiple accept=".json,.zip,.yaml,.yml" hidden>
+        <p id="hosted-privacy-note" class="hosted-privacy-note" hidden><strong>Hosted demo · Data privacy</strong> Imported files and edited contracts are sent to the hosted Python service for processing. Do not submit confidential, personal, or unpublished project data. This is not private cloud storage; download your edits before leaving.</p>
         <div class="action-row"><button id="demo" type="button">Load demo</button><button id="new" type="button">＋ New JSON</button></div>
       </div>
       <div class="sidebar-section"><div class="section-heading"><span>WORKSPACE FILES</span><span id="document-count">0</span></div><input id="filter-files" type="search" placeholder="Search files, IDs, types…" aria-label="Filter files"><div id="file-list" class="file-list" role="listbox" aria-label="Imported JSON documents"></div></div>
-      <div class="sidebar-bottom"><span class="tiny-dot"></span> Offline workbench <span>·</span> No robot commands <button id="clear" title="Clear in-browser workspace">Clear</button></div>
+      <div class="sidebar-bottom"><span class="tiny-dot"></span> <span id="workbench-mode">Offline workbench</span> <span>·</span> No robot commands <button id="clear" title="Clear in-browser workspace">Clear</button></div>
     </aside>
     <main class="main">
       <header class="topbar"><div><div class="eyebrow">ENGINEERING / CONTRACT WORKSPACE</div><h1>Contract validation <span>&amp;</span> verification</h1><p>Load linked JSON instances, edit fields, resolve candidates, validate contracts, inspect execution outcomes.</p></div><div class="topbar-actions"><button id="export-all">Export workspace</button><button id="download-doc">Save JSON…</button><button id="remove-doc" title="Remove selected document from browser workspace">Remove selected</button></div></header>

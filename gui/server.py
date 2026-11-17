@@ -312,7 +312,8 @@ class AppHandler(BaseHTTPRequestHandler):
             return
         if self.public_hostname is not None:
             if not HOSTED_REQUEST_SLOTS.acquire(blocking=False):
-                self._json(429, {'error': 'Workbench is busy; retry shortly'})
+                self._json(429, {'ok': False, 'code': 'SERVER_BUSY',
+                                 'error': 'Workbench is busy; retry shortly'})
                 return
             try:
                 self._handle_post()
@@ -331,7 +332,11 @@ class AppHandler(BaseHTTPRequestHandler):
                 raise ValueError('Request body missing or too large')
             if self.headers.get('Content-Type', '').split(';')[0] != 'application/json':
                 raise ValueError('Content-Type must be application/json')
-            body = strict_json_value_loads(_safe_text(self.rfile.read(length)))
+            try:
+                body = strict_json_value_loads(_safe_text(self.rfile.read(length)))
+            except ValueError as exc:
+                self._json(400, {'ok': False, 'code': 'JSON_PARSE_ERROR', 'error': str(exc)})
+                return
             if not isinstance(body, dict):
                 raise ValueError('Request must be a JSON object')
             if self.path == '/api/import':
@@ -340,7 +345,11 @@ class AppHandler(BaseHTTPRequestHandler):
                 raw = body.get('text')
                 if not isinstance(raw, str) or len(raw) > MAX_DOCUMENT_CHARS:
                     raise ValueError('Invalid or excessive JSON text')
-                parsed = strict_json_value_loads(raw)
+                try:
+                    parsed = strict_json_value_loads(raw)
+                except ValueError as exc:
+                    self._json(400, {'ok': False, 'code': 'JSON_PARSE_ERROR', 'error': str(exc)})
+                    return
                 result = {'text': json.dumps(parsed, ensure_ascii=False, indent=2, allow_nan=False) + '\n'}
             elif self.path == '/api/validate':
                 result = validate_workspace(body.get('documents'))
@@ -364,12 +373,13 @@ class AppHandler(BaseHTTPRequestHandler):
                                        max_feedback_age_s=body.get('max_feedback_age_s'))
             self._json(200, {'ok': True, 'result': result})
         except (ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
-            self._json(400, {'ok': False, 'error': str(exc)})
+            self._json(400, {'ok': False, 'code': 'INVALID_REQUEST', 'error': str(exc)})
         except Exception:
             # No tracebacks or file paths in the browser; server logs stack for debugging.
             import traceback
             traceback.print_exc()
-            self._json(500, {'ok': False, 'error': 'Internal error (see local server console)'})
+            self._json(500, {'ok': False, 'code': 'SERVER_ERROR',
+                             'error': 'Internal error (see local server console)'})
 
 
 def main() -> None:

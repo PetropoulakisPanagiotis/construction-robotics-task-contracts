@@ -76,3 +76,18 @@
 .hosted-privacy-note{margin:8px 0 12px;padding:10px 11px;border:1px solid #80643b;border-radius:7px;background:#30291e;color:#f1dfbd;font-size:11px;line-height:1.5}
 .hosted-privacy-note strong{display:block;margin-bottom:4px;color:#ffe4a4}
 .hosted-privacy-note[hidden]{display:none}
+
+/* Compact explorer chips; two-axis pan/scroll viewport with scaled, anchored wires. */
+.dep-file-tray{flex-wrap:wrap;overflow:auto;max-height:138px;align-content:flex-start;scrollbar-gutter:stable}
+.dep-file-entry .dep-file-chip{max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.dep-zoom-controls{display:inline-flex;align-items:center;gap:4px;margin-left:4px}
+.dep-zoom-controls button{min-width:31px;padding:6px 8px}
+.dep-zoom-level{min-width:43px;text-align:center;font:11px var(--mono);color:var(--muted)}
+.dep-graph-viewport{max-width:100%;height:min(590px,65vh);min-height:280px;overflow:auto;overscroll-behavior:contain;cursor:grab;border:1px solid #314456;border-radius:10px;background:#0e1927}
+.dep-graph-viewport.panning{cursor:grabbing;user-select:none}
+.dep-graph-stage{position:relative}
+.dep-graph{transform-origin:top left;overflow:visible;border:0;border-radius:0;height:max-content}
+#dependency-dialog .dep-graph-viewport{height:min(72vh,750px)}
+#dependency-dialog .dep-graph{min-height:510px}
+.validation-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#cancel-validate[hidden]{display:none}

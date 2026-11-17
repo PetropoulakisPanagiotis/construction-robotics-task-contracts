@@ -12,7 +12,37 @@ function allowHostedProcessing(){
   if(approved)hostedProcessingApproved=true;
   return approved;
 }
-async function api(path, data) {if(!allowHostedProcessing())throw new Error('Request cancelled; no document data sent.');const response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const packet=await response.json();if(!response.ok||packet.ok===false)throw new Error(packet.error||'Request failed');return packet.result;}
+// Serialize this browser's requests to avoid competing with background reference checks.
+let apiQueue = Promise.resolve();
+let validationController = null;
+class ApiError extends Error {
+  constructor(code, message) {super(message);this.name='ApiError';this.code=code;}
+}
+function apiError(err) {return err.code ? `${err.code}: ${err.message}` : err.message;}
+async function api(path, data, options={}) {
+  if(!allowHostedProcessing())throw new ApiError('CANCELLED','Request cancelled; no document data sent.');
+  const send=async()=>{
+    if(options.signal?.aborted || (options.current && !options.current()))throw new DOMException('Request cancelled','AbortError');
+    const response=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    let packet;
+    try{packet=await response.json();}
+    catch{throw new ApiError(response.status===429?'SERVER_BUSY':'SERVER_ERROR',
+      response.status===429?'Workbench is busy; retry shortly':'Server returned an invalid response');}
+    if(!response.ok||packet.ok===false)throw new ApiError(packet.code||(response.status===429?'SERVER_BUSY':'REQUEST_FAILED'),packet.error||'Request failed');
+    return packet.result;
+  };
+  const request=apiQueue.then(send,send);
+  apiQueue=request.catch(()=>{});
+  if(!options.signal)return request;
+  // Cancel waiting immediately, but retain the underlying server request in the queue.
+  return new Promise((resolve,reject)=>{
+    const abort=()=>{options.signal.removeEventListener('abort',abort);reject(new DOMException('Request cancelled','AbortError'));};
+    if(options.signal.aborted){abort();return;}
+    options.signal.addEventListener('abort',abort,{once:true});
+    request.then(value=>{options.signal.removeEventListener('abort',abort);resolve(value);},
+                 err=>{options.signal.removeEventListener('abort',abort);reject(err);});
+  });
+}
 function allDocuments(){return state.docs.map(({id,path,kind,text})=>({id,path,kind,text}));}
 function current(){return state.docs.find(d=>d.id===state.selected)||null;}
 function describe(doc){try{const o=JSON.parse(doc.text);if(o&&typeof o==='object'&&!Array.isArray(o))return [o.task_id,o.policy_id,o.verification_rule_id,o.robot_id,o.event_id,o.environment_id].find(x=>typeof x==='string')||doc.kind;}catch{}return doc.kind;}
@@ -22,7 +52,7 @@ function renderLists(){const query=$('filter-files').value.trim().toLowerCase();
 function fillSelect(node, docs, label, selected){const last=selected||node.value;node.replaceChildren();const empty=element('option','',label);empty.value='';node.append(empty);for(const d of docs){const opt=element('option','',`${d.path.split('/').at(-1)} · ${describe(d)}`);opt.value=d.id;node.append(opt);}node.value=docs.some(d=>d.id===last)?last:(docs.some(d=>d.id===state.selected)?state.selected:'');}
 function refreshSelectors(){fillSelect($('resolve-doc'),state.docs.filter(d=>state.metadata?.schema_by_kind?.[d.kind]||d.kind==='robot_state'),'Select contract', $('resolve-doc').value);fillSelect($('task-doc'),state.docs.filter(d=>d.kind==='task'),'Select task revision', $('task-doc').value);fillSelect($('command-doc'),state.docs.filter(d=>d.kind==='command'),'Select command', $('command-doc').value);fillSelect($('command-state-doc'),state.docs.filter(d=>d.kind==='robot_state'),'No snapshot supplied', $('command-state-doc').value);refreshFeedbackSummary();}
 function refreshFeedbackSummary(){const target=state.docs.find(d=>d.id===$('task-doc').value);if(!target){$('feedback-summary').textContent='No task selected';return}let obj;try{obj=JSON.parse(target.text)}catch{$('feedback-summary').textContent='Task JSON is invalid';return}const related=state.docs.filter(d=>{if(d.kind!=='feedback')return false;try{const f=JSON.parse(d.text);return f.task_id===obj.task_id&&f.task_revision===obj.task_revision;}catch{return false}});$('feedback-summary').textContent=`${related.length} matching feedback event(s) uploaded · trust not established`;}
-function updateParseState(){const d=current();const status=$('parse-state');if(!d){status.textContent='No document selected';status.className='';return;}try{JSON.parse(d.text);status.textContent='JSON parses in browser; run schema validation for strict checks';status.className='valid';}catch(err){status.textContent='JSON parse error: '+err.message;status.className='invalid';}}
+function updateParseState(){const d=current();const status=$('parse-state');if(!d){status.textContent='No document selected';status.className='';return;}try{JSON.parse(d.text);status.textContent='JSON syntax OK (browser only); schema and strict checks not yet run';status.className='valid';}catch(err){status.textContent='JSON_PARSE_ERROR: '+err.message;status.className='invalid';}}
 function invalidateResults(){if(typeof dependencyInvalidate==='function')dependencyInvalidate();state.validation=null;state.candidate=null;$('validation-report').className='result-empty';$('validation-report').textContent='Documents changed. Run validation again.';$('resolve-report').className='result-empty';$('resolve-report').textContent='Documents changed. Run resolution again.';$('completion-report').className='result-empty';$('completion-report').textContent='Documents changed. Run completion evaluation again.';}
 function updateCurrentText(text){const d=current();if(!d)return;if(d.text!==text)d.dirty=true;d.text=text;$('json-text').value=text;updateParseState();invalidateResults();renderLists();}
 function switchTab(name){state.tab=name;for(const button of document.querySelectorAll('.tabs [data-tab]'))button.classList.toggle('active',button.dataset.tab===name);for(const tab of ['editor','resolve','validate','complete','command'])$('panel-'+tab).classList.toggle('active',tab===name);}
@@ -69,7 +99,35 @@ function showSummary(result){const parent=$('validation-report');parent.classNam
 if(result.links?.length){const connections=card('Exact imported-document references',`${result.links.filter(l=>l.status==='RESOLVED').length}/${result.links.length}`);
 for(const link of result.links){const source=state.docs.find(d=>d.id===link.source);const target=state.docs.find(d=>d.id===link.target);const line=element('div','finding');line.append(makeBadge(link.status),element('strong','',source?.path.split('/').at(-1)||'?'),element('div','',`${link.relation} → ${target?.path.split('/').at(-1)||'not loaded/ambiguous'}`));connections.append(line)}parent.append(connections)}
 for(const item of result.documents){const box=card(item.path+' · '+item.kind,item.report.decision);const fs=item.report.findings;if(fs.length===0)box.append(element('p','muted','No findings within the supplied validation scope.'));else for(const f of fs.slice(0,60))box.append(lineItem(f));if(fs.length>60)box.append(element('p','muted',`… ${fs.length-60} additional findings not shown`));parent.append(box);}parent.append(element('p','helper',`Scope: ${data.scope}. A VALID document is not proof that a robot can safely execute a task.`));}
-async function runValidation(){const button=$('run-validate');setBusy(button,true,'Run all checks');try{const report=await api('validate',{documents:allDocuments()});state.validation=report;if(typeof dependencyReceive==='function')dependencyReceive(report);showSummary(report);const n=report.summary;showNotice(`${n.documents} documents checked · ${n.rejected} rejected · ${n.review_required} need review · ${n.valid} valid`,n.rejected?'error':(n.review_required?'':'success'));switchTab('validate');}catch(err){showNotice('Validation error: '+err.message,'error')}finally{setBusy(button,false)}}
+async function runValidation(){
+  if(validationController)return;
+  const documents=allDocuments(),snapshot=JSON.stringify(documents);
+  const controller=new AbortController();validationController=controller;
+  const button=$('run-validate');setBusy(button,true,'Run all checks');$('validate-selected').disabled=true;
+  $('cancel-validate').hidden=false;switchTab('validate');
+  $('validation-report').className='result-empty';$('validation-report').textContent='RUNNING · Checking current workspace…';
+  try{
+    const report=await api('validate',{documents},{signal:controller.signal});
+    if(controller.signal.aborted)return;
+    if(JSON.stringify(allDocuments())!==snapshot){showNotice('STALE_RESULT: Workspace changed; run validation again.','error');return;}
+    state.validation=report;if(typeof dependencyReceive==='function')dependencyReceive(report);
+    showSummary(report);const n=report.summary;
+    const decision=n.rejected?'REJECTED':n.review_required?'REVIEW_REQUIRED':'VALID';
+    showNotice(`${decision} (offline checks) · ${n.documents} documents · ${n.rejected} rejected · ${n.review_required} need review · ${n.valid} valid`,n.rejected?'error':n.review_required?'':'success');
+  }catch(err){
+    if(controller.signal.aborted||err.name==='AbortError'){
+      $('validation-report').className='result-empty';$('validation-report').textContent='CANCELLED · No validation decision produced.';
+      showNotice('CANCELLED: Browser stopped waiting. Server processing may continue until its check finishes.');
+    }else{
+      $('validation-report').className='result-empty';$('validation-report').textContent=apiError(err);
+      showNotice('Validation unavailable: '+apiError(err),'error');
+    }
+  }finally{
+    if(validationController===controller)validationController=null;
+    setBusy(button,false);$('validate-selected').disabled=false;$('cancel-validate').hidden=true;
+  }
+}
+function cancelValidation(){if(validationController)validationController.abort();}
 function showResolution(data){const parent=$('resolve-report');parent.className='';parent.replaceChildren();const result=data.resolution;const box=card('Resolution candidate',result.snapshot_outcome);box.append(element('p','muted',`${result.actions.length} actions · ${result.policy_selection.decisions.length} policy decisions · Candidate not applied.`));for(const a of result.actions){const row=element('div','finding');row.append(element('span','',a.outcome),element('strong','',a.path),element('div','',`${a.action} · ${a.source} · ${a.note}`));box.append(row)}parent.append(box);const findings=card('Post-resolution validation',result.validation.decision);for(const f of result.validation.findings) findings.append(lineItem(f));parent.append(findings);const b=element('button','', 'Apply candidate to selected JSON');b.onclick=()=>{if(current()?.id!==data.file_id){showNotice('Select the original document before applying a candidate','error');return;}updateCurrentText(JSON.stringify(result.candidate,null,2)+'\n');showNotice('Candidate copied into the editor. This does not certify evidence or save to disk.','success');switchTab('editor');};const diff=card('Candidate JSON');diff.append(b,pre(result.candidate));parent.append(diff);}
 async function runResolution(){const id=$('resolve-doc').value;if(!id){showNotice('Select a document for resolution','error');return;}const button=$('run-resolve');setBusy(button,true,'Run field resolution');try{const outcome=await api('resolve',{documents:allDocuments(),file_id:id,mode:$('mode').value,include_optional:$('include-optional').checked});state.candidate=outcome;showResolution(outcome);showNotice('Resolution complete — proposed candidate is not automatically applied.','success');}catch(err){$('resolve-report').className='result-empty';$('resolve-report').textContent=err.message;showNotice('Resolution stopped: '+err.message,'error')}finally{setBusy(button,false)}}
 function showCompletion(data){const parent=$('completion-report');parent.className='';parent.replaceChildren();if(data.outcome==='CONTRACT_INCONSISTENT'){const box=card('Task contract',data.outcome);for(const f of data.contract.findings)box.append(lineItem(f));parent.append(box);return;}const result=data.evaluation;const summary=card(`Task outcome · ${result.task_id}`,result.outcome);summary.append(element('p','muted',`Reporting: ${result.reporting?.status||'UNKNOWN'} · Verification: ${result.verification?.status||'UNKNOWN'} · Evidence trust: NONE · Runtime admission: NOT ASSESSED`));for(const problem of result.reporting?.problems||[])summary.append(lineItem({severity:'ERROR',code:'FEEDBACK',message:problem}));for(const problem of result.verification?.problems||[])summary.append(lineItem({severity:'UNKNOWN',code:'VERIFICATION',message:problem}));summary.append(element('p','muted',`Historical checkpoint anchors: ${Object.keys(result.reporting?.checkpoint_times||{}).length} · Adapted evidence records: ${result.verification?.adapted_evidence_count||0} (untrusted offline)`));for(const item of result.verification?.later_findings||[])summary.append(lineItem({severity:item.status==='PASS'?'INFO':'ERROR',code:'LATER_EVIDENCE',message:`${item.check_id}: ${item.status} (${item.evidence_id})`}));parent.append(summary);if(result.verification?.gates){const gates=card('Gate decisions',result.verification.gates.decision);for(const gate of result.verification.gates.gates||[]){const row=element('div','finding');row.append(makeBadge(gate.decision),element('strong','',gate.gate),element('div','',JSON.stringify(gate.requirements||[])));gates.append(row)}parent.append(gates);}const raw=card('Full trace · result JSON');raw.append(pre(result));parent.append(raw);}
@@ -110,8 +168,8 @@ function setPath(root,path,val,remove=false){let target=root;for(const k of path
 function commitField(path,type,raw){let value;if(type==='null')value=null;else if(type==='string')value=raw;else if(type==='boolean'){if(raw!=='true'&&raw!=='false'){showNotice('Boolean must be true or false','error');return;}value=raw==='true';}else{value=Number(raw);if(!raw.trim()||!Number.isFinite(value)){showNotice('Number must be finite','error');return;}}try{const root=JSON.parse(current().text);setPath(root,path,value);updateCurrentText(JSON.stringify(root,null,2)+'\n');renderFieldEditor(root);}catch(err){showNotice(err.message,'error')}}
 function mutateField(path,mode,key){try{const root=JSON.parse(current().text);if(mode==='remove')setPath(root,path,null,true);else{let target=root;for(const p of path)target=target[p];if(Array.isArray(target))target.push(null);else if(Object.hasOwn(target,key)){showNotice('Field already exists','error');return;}else target[key]=null;}updateCurrentText(JSON.stringify(root,null,2)+'\n');renderFieldEditor(root);}catch(err){showNotice(err.message,'error')}}
 function renderFieldEditor(data){const node=$('field-editor');node.replaceChildren();if(!data||typeof data!=='object'){node.append(element('p','muted','Field editor requires a JSON object/array.'));return;}fieldTree(data,node);}
-async function openFieldEditor(){const doc=current();if(!doc){$('field-editor').replaceChildren();return;}const result=await api('format',{text:doc.text});const parsed=JSON.parse(result.text);renderFieldEditor(parsed);}
-async function setEditorMode(mode){if(mode==='fields'){try{await openFieldEditor()}catch(err){showNotice('Strict JSON parse failed: '+err.message,'error');return;}}state.editor=mode;$('show-text').classList.toggle('chosen',mode==='text');$('show-fields').classList.toggle('chosen',mode==='fields');$('text-editor').hidden=mode!=='text';$('field-editor').hidden=mode!=='fields';}
+async function openFieldEditor(){const doc=current();if(!doc){$('field-editor').replaceChildren();return;}const text=doc.text;const result=await api('format',{text});if(current()?.id!==doc.id||doc.text!==text)return;renderFieldEditor(JSON.parse(result.text));}
+async function setEditorMode(mode){if(mode==='fields'){try{await openFieldEditor()}catch(err){showNotice((err.code==='JSON_PARSE_ERROR'?'JSON_PARSE_ERROR: ':'Field editor unavailable: ')+err.message,'error');return;}}state.editor=mode;$('show-text').classList.toggle('chosen',mode==='text');$('show-fields').classList.toggle('chosen',mode==='fields');$('text-editor').hidden=mode!=='text';$('field-editor').hidden=mode!=='fields';}
 function removeDocument(id){
   const doc=state.docs.find(item=>item.id===id);if(!doc)return;
   const warning=doc.dirty?' Unsaved edits to this local draft will be lost.':'';
@@ -144,7 +202,7 @@ dropZone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 $('demo').onclick=loadDemo;$('filter-files').oninput=renderLists;$('json-text').oninput=e=>updateCurrentText(e.target.value);$('kind').onchange=e=>{const d=current();if(d){d.kind=e.target.value;invalidateResults();renderLists()}};
 for(const tab of document.querySelectorAll('.tabs [data-tab]'))tab.onclick=()=>switchTab(tab.dataset.tab);
 $('new').onclick=openNewDialog;$('new-kind').onchange=selectTemplate;$('new-form').addEventListener('submit',e=>{if(e.submitter?.value==='cancel')return;const example=state.templates.find(t=>t.id===$('new-kind').value);const path=$('new-name').value.trim();if(!example||!path){e.preventDefault();return;}addDocs([{path,kind:example.kind,text:example.text}]);showNotice('Copied demo/'+example.path+' into a local draft. Update IDs, revisions and assumptions before validation.','success');switchTab('editor');});
-$('show-text').onclick=()=>setEditorMode('text');$('show-fields').onclick=()=>setEditorMode('fields');$('format-json').onclick=async()=>{if(!current())return;try{const r=await api('format',{text:current().text});updateCurrentText(r.text);showNotice('Formatted using the strict Backbone JSON parser.','success');}catch(err){showNotice('Cannot format: '+err.message,'error')}};
+$('show-text').onclick=()=>setEditorMode('text');$('show-fields').onclick=()=>setEditorMode('fields');$('format-json').onclick=async()=>{if(!current())return;try{const r=await api('format',{text:current().text});updateCurrentText(r.text);showNotice('Formatted using the strict Backbone JSON parser.','success');}catch(err){showNotice('Cannot format: '+apiError(err),'error')}};
 $('download-doc').onclick=openSaveDialog;
 $('cancel-save').onclick=()=>$('save-dialog').close();
 $('save-as-doc').onclick=()=>saveSelected('save-as');
@@ -156,7 +214,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 $('export-all').onclick=()=>download('backbone_gui_workspace.json',JSON.stringify({format:'backbone-gui-workspace-v1',documents:allDocuments(),exported_at:new Date().toISOString()},null,2)+'\n');
 $('remove-doc').onclick=()=>removeDocument(state.selected);
 $('clear').onclick=()=>{if(state.docs.length&&!confirm('Clear all imported/edited documents in this browser?'))return;state.docs=[];state.selected=null;invalidateResults();renderLists();$('selected-path').textContent='No document selected';$('json-text').value='';updateParseState();showNotice('Workspace cleared. No files on disk were altered.')};
-$('run-validate').onclick=runValidation;$('validate-selected').onclick=runValidation;$('run-resolve').onclick=runResolution;$('run-evaluate').onclick=runCompletion;$('run-command').onclick=runCommandCheck;$('task-doc').onchange=refreshFeedbackSummary;
+$('run-validate').onclick=runValidation;$('validate-selected').onclick=runValidation;$('cancel-validate').onclick=cancelValidation;$('run-resolve').onclick=runResolution;$('run-evaluate').onclick=runCompletion;$('run-command').onclick=runCommandCheck;$('task-doc').onchange=refreshFeedbackSummary;
 $('resolve-doc').onchange=e=>{const d=state.docs.find(d=>d.id===e.target.value);if(!d)return;try{const sel=state.docs.find(x=>x.kind==='resolution_selection'&&JSON.parse(x.text).document_type===d.kind);if(sel)$('mode').value=JSON.parse(sel.text).resolution_policy.default;}catch{}};
 }
 install();

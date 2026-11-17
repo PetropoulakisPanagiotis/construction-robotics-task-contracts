@@ -3,7 +3,8 @@
  * The existing Backbone validators remain authoritative; links do not confer admission.
  */
 const depState = {report:null, focus:null, inspected:null, edge:null, scope:'CONTRACT',
-                  choice:'', preview:null, loading:false, error:'', generation:0, refreshTimer:null};
+                  choice:'', preview:null, loading:false, error:'', generation:0, refreshTimer:null,
+                  pendingRefresh:false, zoom:1, views:{inline:{x:0,y:0},modal:{x:0,y:0}}};
 const depSvgNS = 'http://www.w3.org/2000/svg';
 function depDoc(id){return state.docs.find(doc=>doc.id===id)||null;}
 function depValue(doc){try{const value=JSON.parse(doc.text);return value&&typeof value==='object'&&!Array.isArray(value)?value:null;}catch{return null;}}
@@ -14,7 +15,10 @@ function dependencyInvalidate(){
   depState.generation++;
   depState.report=null;depState.error='';depState.edge=null;depState.choice='';depState.preview=null;
   clearTimeout(depState.refreshTimer);depRenderAll();
-  if(depVisible())depState.refreshTimer=setTimeout(depRefresh,1500);
+  if(depVisible()){
+    if(depState.loading)depState.pendingRefresh=true;
+    else depState.refreshTimer=setTimeout(depRefresh,1500);
+  }
 }
 function dependencyRemoveDocument(id){
   if(depState.focus===id)depState.focus=state.selected||state.docs[0]?.id||null;
@@ -27,19 +31,23 @@ function dependencyReceive(report){
 }
 async function depRefresh(){
   clearTimeout(depState.refreshTimer);depState.refreshTimer=null;
+  if(depState.loading){depState.pendingRefresh=true;return;}
   if(!state.docs.length){depState.report=null;depRenderAll();return;}
-  const snapshot=JSON.stringify(allDocuments());
+  const documents=allDocuments(),snapshot=JSON.stringify(documents);
   const generation=++depState.generation;
   depState.loading=true;depState.error='';depRenderAll();
   try{
-    const result=await api('references',{documents:allDocuments()});
+    const result=await api('references',{documents},{current:()=>generation===depState.generation});
     if(generation!==depState.generation||JSON.stringify(allDocuments())!==snapshot)return;
     depState.report=result;depState.edge=null;depState.preview=null;
   }catch(err){
-    if(generation!==depState.generation)return;
-    depState.error=err.message;showNotice('Reference lookup failed: '+err.message,'error');
+    if(generation!==depState.generation||err.name==='AbortError')return;
+    depState.error=apiError(err);showNotice('Reference lookup unavailable: '+apiError(err),'error');
   }finally{
-    if(generation===depState.generation){depState.loading=false;depRenderAll();}
+    depState.loading=false;
+    const again=depState.pendingRefresh;depState.pendingRefresh=false;
+    if(again&&depVisible())depState.refreshTimer=setTimeout(depRefresh,900);
+    depRenderAll();
   }
 }
 function depMakeButton(label,handler,cls=''){
@@ -151,7 +159,15 @@ function depRender(container,expanded){
   }
   filter.value=depState.scope;
   filter.onchange=()=>{depState.scope=filter.value;depState.edge=null;depState.choice='';depState.preview=null;depRenderAll();};
-  header.append(filter,depMakeButton('↻ Refresh',depRefresh));
+  const refresh=depMakeButton(depState.loading?'Refreshing…':'↻ Refresh',depRefresh);
+  refresh.disabled=depState.loading;
+  header.append(filter,refresh);
+  const zoomControls=element('div','dep-zoom-controls');zoomControls.setAttribute('aria-label','Graph zoom controls');
+  zoomControls.append(depMakeButton('−',()=>depZoom(-.15),'dep-zoom-button'),
+    element('span','dep-zoom-level',`${Math.round(depState.zoom*100)}%`),
+    depMakeButton('+',()=>depZoom(.15),'dep-zoom-button'),
+    depMakeButton('Reset',()=>depZoom(1-depState.zoom),'dep-zoom-reset'));
+  header.append(zoomControls);
   if(expanded)header.append(depMakeButton('Close ✕',()=>{$('dependency-dialog').close();depRenderAll();}));
   else header.append(depMakeButton('⛶ Expand',depOpenDialog));
   container.append(header);
@@ -191,6 +207,8 @@ function depRender(container,expanded){
   const incoming=rows.filter(row=>row.link.target===focus.id);
   const outgoing=rows.filter(row=>row.link.source===focus.id);
   const workspace=element('div','dep-workspace');
+  const viewport=element('div','dep-graph-viewport');
+  const stage=element('div','dep-graph-stage');
   const graph=element('div','dep-graph');
   const wires=document.createElementNS(depSvgNS,'svg');wires.classList.add('dep-wires');wires.setAttribute('aria-hidden','true');graph.append(wires);
   const before=element('div','dep-side'),middle=element('div','dep-center'),after=element('div','dep-side');
@@ -214,8 +232,20 @@ function depRender(container,expanded){
     if(depDoc(id)){depState.focus=id;depState.inspected=id;depState.edge=null;depState.preview=null;depRenderAll();}
   });
   const inspector=element('aside','dep-inspector');depInspector(inspector,focus);
-  workspace.append(graph,inspector);container.append(workspace);
-  requestAnimationFrame(()=>depDrawWires(graph,wires));
+  stage.append(graph);viewport.append(stage);
+  const view=depState.views[expanded?'modal':'inline'];
+  viewport.addEventListener('scroll',()=>{view.x=viewport.scrollLeft;view.y=viewport.scrollTop;},{passive:true});
+  depEnablePan(viewport);
+  workspace.append(viewport,inspector);container.append(workspace);
+  requestAnimationFrame(()=>{
+    if(!viewport.isConnected)return;
+    graph.style.width=Math.max(840,viewport.clientWidth-2)+'px';
+    graph.style.transform=`scale(${depState.zoom})`;
+    stage.style.width=graph.offsetWidth*depState.zoom+'px';
+    stage.style.height=graph.offsetHeight*depState.zoom+'px';
+    viewport.scrollLeft=view.x;viewport.scrollTop=view.y;
+    depDrawWires(graph,wires);
+  });
 }
 function depAddCards(column,rows,direction){
   if(!rows.length){column.append(element('div','dep-empty','No '+direction+' links in this filter.'));return;}
@@ -240,19 +270,47 @@ function depAddCards(column,rows,direction){
   }
   if(rows.length>38)column.append(element('div','dep-empty',`${rows.length-38} more links (filter to narrow).`));
 }
+function depZoom(change){
+  const previous=depState.zoom;
+  depState.zoom=Math.max(.55,Math.min(1.75,Math.round((previous+change)*100)/100));
+  if(previous===depState.zoom)return;
+  for(const view of Object.values(depState.views)){
+    view.x*=depState.zoom/previous;view.y*=depState.zoom/previous;
+  }
+  depRenderAll();
+}
+function depEnablePan(viewport){
+  let origin=null;
+  viewport.addEventListener('pointerdown',event=>{
+    if(event.button!==0||!event.target.closest('.dep-graph')||event.target.closest('button,select,input,textarea,a,summary'))return;
+    origin={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+    viewport.setPointerCapture(event.pointerId);viewport.classList.add('panning');
+  });
+  viewport.addEventListener('pointermove',event=>{
+    if(!origin)return;
+    viewport.scrollLeft=origin.left-(event.clientX-origin.x);
+    viewport.scrollTop=origin.top-(event.clientY-origin.y);
+  });
+  for(const eventName of ['pointerup','pointercancel','lostpointercapture'])
+    viewport.addEventListener(eventName,()=>{origin=null;viewport.classList.remove('panning');});
+  viewport.addEventListener('wheel',event=>{
+    if(!event.ctrlKey&&!event.metaKey)return;
+    event.preventDefault();depZoom(event.deltaY<0?.15:-.15);
+  },{passive:false});
+}
 function depDrawWires(graph,wires){
   if(!graph.isConnected)return;
   wires.replaceChildren();
   const center=graph.querySelector('[data-dep-focus]');if(!center)return;
   const bounds=graph.getBoundingClientRect();const m=center.getBoundingClientRect();
-  const cy=m.top+m.height/2-bounds.top;
+  const scale=depState.zoom;
   for(const item of graph.querySelectorAll('[data-dep-edge]')){
     const b=item.querySelector('.dep-node').getBoundingClientRect();
     const incoming=item.dataset.depDirection==='incoming';
-    const x1=(incoming?b.right:m.right)-bounds.left;
-    const x2=(incoming?m.left:b.left)-bounds.left;
-    const y1=(incoming?b.top+b.height/2:m.top+m.height/2)-bounds.top;
-    const y2=(incoming?m.top+m.height/2:b.top+b.height/2)-bounds.top;
+    const x1=((incoming?b.right:m.right)-bounds.left)/scale;
+    const x2=((incoming?m.left:b.left)-bounds.left)/scale;
+    const y1=((incoming?b.top+b.height/2:m.top+m.height/2)-bounds.top)/scale;
+    const y2=((incoming?m.top+m.height/2:b.top+b.height/2)-bounds.top)/scale;
     const link=depState.report?.links?.[Number(item.dataset.depEdge)];if(!link)continue;
     const path=document.createElementNS(depSvgNS,'path');
     const bend=(x1+x2)/2;

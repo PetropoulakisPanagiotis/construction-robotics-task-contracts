@@ -53,3 +53,71 @@ def test_hosted_notice_and_consent_exist_in_frontend():
     assert 'function allowHostedProcessing()' in js
     assert 'if(!allowHostedProcessing())throw' in js
     assert 'if(!allowHostedProcessing()){showNotice' in js
+
+
+def test_format_parse_error_is_not_reported_as_busy():
+    server = ThreadingHTTPServer(('127.0.0.1', 0), AppHandler)
+    server.daemon_threads = True
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        connection = http.client.HTTPConnection('127.0.0.1', server.server_address[1], timeout=10)
+        connection.request('POST', '/api/format', body=json.dumps({'text': '{bad json'}),
+                           headers={'Content-Type': 'application/json'})
+        response = connection.getresponse()
+        payload = json.loads(response.read())
+        assert response.status == 400
+        assert payload['code'] == 'JSON_PARSE_ERROR'
+        connection.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def test_hosted_capacity_reports_server_busy():
+    from gui.server import HOSTED_REQUEST_SLOTS
+
+    class HostedHandler(AppHandler):
+        public_hostname = 'example.onrender.com'
+
+    # Exhaust the hosted slots without issuing expensive contract checks.
+    acquired = [HOSTED_REQUEST_SLOTS.acquire(blocking=False) for _ in range(4)]
+    assert all(acquired)
+    try:
+        server = ThreadingHTTPServer(('127.0.0.1', 0), HostedHandler)
+        server.daemon_threads = True
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            connection = http.client.HTTPConnection('127.0.0.1', server.server_address[1], timeout=10)
+            connection.request('POST', '/api/format', body=json.dumps({'text': '{}'}),
+                               headers={'Content-Type': 'application/json',
+                                        'Host': 'example.onrender.com',
+                                        'Origin': 'https://example.onrender.com'})
+            response = connection.getresponse()
+            payload = json.loads(response.read())
+            assert response.status == 429
+            assert payload['code'] == 'SERVER_BUSY'
+            connection.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+    finally:
+        for held in acquired:
+            if held:
+                HOSTED_REQUEST_SLOTS.release()
+
+
+def test_validation_cancel_and_explorer_controls_are_available():
+    root = Path(__file__).resolve().parents[1] / 'static'
+    html = (root / 'index.html').read_text(encoding='utf-8')
+    app = (root / 'app.js').read_text(encoding='utf-8')
+    dependencies = (root / 'dependencies.js').read_text(encoding='utf-8')
+    styles = (root / 'styles.css').read_text(encoding='utf-8')
+    assert 'id="cancel-validate"' in html
+    assert 'function cancelValidation()' in app
+    assert 'SERVER_BUSY' in app and 'CANCELLED' in app
+    assert 'depEnablePan' in dependencies and 'depZoom' in dependencies
+    assert '.dep-graph-viewport' in styles and '.dep-file-tray{flex-wrap:wrap' in styles

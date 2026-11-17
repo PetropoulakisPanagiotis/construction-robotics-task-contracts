@@ -355,7 +355,6 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError('Use either registry history or explicit event arrays')
             history = None
             if args.registry_root:
-                from .storage.contract_catalog import ContractCatalog
                 history = ContractCatalog(args.registry_root).execution_history(
                     task['task_id'], task['task_revision'], args.execution_id, task['robot_id'])
             feedback = (history['feedback'] if history is not None else

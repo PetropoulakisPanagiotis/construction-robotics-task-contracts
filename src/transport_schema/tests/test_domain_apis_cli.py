@@ -148,7 +148,7 @@ def test_registry_local_invariants_enforced(tmp_path):
 def test_cli_validate_cross_vs_structure(capsys):
     assert main(['validate', 'robot_profile', str(PROFILE)]) == 0
     result = json.loads(capsys.readouterr().out)
-    assert result['validation_scope'] == 'STRUCTURE_ONLY'
+    assert result['validation_scope'] == 'STRUCTURE_AND_LOCAL_CHECKS'
     assert main(['validate', 'robot_profile', str(PROFILE), '--capabilities', str(CAPS)]) == 0
     result = json.loads(capsys.readouterr().out)
     assert result['validation_scope'] == 'STRUCTURE_AND_CONSISTENCY'

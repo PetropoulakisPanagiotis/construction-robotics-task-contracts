@@ -19,7 +19,7 @@ EXPECTED_DEFAULT_TYPES = frozenset({
     'navigation_task', 'transport_task', 'inspection_task',
     'capabilities', 'operating_context', 'environment_resource', 'verification_rule',
     'task', 'command', 'feedback', 'issue_policies', 'verification_policy',
-    'evidence_record', 'composite_execution',
+    'evidence_record', 'composite_execution', 'spatial_registration',
 })
 FUTURE_TYPES = EXPECTED_DEFAULT_TYPES - {'robot_state'}
 

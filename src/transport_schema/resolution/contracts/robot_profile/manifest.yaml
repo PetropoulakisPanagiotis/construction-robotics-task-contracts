@@ -104,6 +104,14 @@ reviewed_inputs:
   power_system.external_power_sources[].source_id: Required or conditional source-owned
     input; supply and validate from its authoritative contract producer (no synthetic
     value).
+  power_system.supply_connections[].consumer_ref: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  power_system.supply_connections[].consumer_ref.id: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  power_system.supply_connections[].consumer_ref.kind: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  power_system.supply_connections[].power_source_ids: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
   schema_version: Required or conditional source-owned input; supply and validate
     from its authoritative contract producer (no synthetic value).
   sensors[].artifacts[].kind: Required or conditional source-owned input; supply and

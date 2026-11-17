@@ -75,7 +75,8 @@ def test_custom_policy_uses_same_schema_index():
     validate_policy_selection(selection)
     candidate = example()
     candidate.pop('status_message', None)
-    output = ResolutionEngine(policy_selection=selection, document_type='robot_state').resolve(candidate)
+    output = ResolutionEngine(policy_selection=selection, document_type='robot_state').resolve(
+        candidate, include_optional=True)
     assert output.policy_decisions
     assert output.default_mode == 'STRICT'
     assert output.snapshot_outcome in {'VALID_SNAPSHOT', 'REJECT_SNAPSHOT'}

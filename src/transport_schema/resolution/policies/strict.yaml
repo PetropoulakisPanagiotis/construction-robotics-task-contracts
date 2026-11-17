@@ -1,0 +1,6 @@
+version: 1
+policy_id: strict
+mode: STRICT
+# Request authoritative input. No automatic sources or replacement values.
+allowed_actions: [REQUEST_SOURCE]
+allowed_methods: []

@@ -1,0 +1,14 @@
+{
+  "case_id": "E1_095",
+  "kind": "task",
+  "fixture": "task.json",
+  "scenario": "schema_missing_task_id",
+  "category": "schema_invalid",
+  "reason": "schema missing task id",
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/task_id"
+    }
+  ]
+}

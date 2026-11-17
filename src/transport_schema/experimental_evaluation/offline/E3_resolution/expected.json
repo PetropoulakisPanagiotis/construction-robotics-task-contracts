@@ -1,0 +1,563 @@
+{
+  "E3_001": {
+    "baseline": "VALID_SNAPSHOT",
+    "proposed": "VALID_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": true,
+        "value": "husky_01"
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_002": {
+    "baseline": "VALID_SNAPSHOT",
+    "proposed": "VALID_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": true,
+        "value": "husky_01"
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_003": {
+    "baseline": "VALID_SNAPSHOT",
+    "proposed": "VALID_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": true,
+        "value": "husky_01"
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_004": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/subsystems/mobile_base/motion_state": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_005": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/subsystems/mobile_base/motion_state": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_006": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "VALID_SNAPSHOT",
+    "observed_paths": {
+      "/subsystems/mobile_base/motion_state": {
+        "present": true,
+        "value": "UNKNOWN"
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_007": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/subsystems/mobile_base/localization/status": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_008": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/subsystems/mobile_base/localization/status": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_009": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/subsystems/mobile_base/localization/status": {
+        "present": true,
+        "value": "UNKNOWN"
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_010": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/faults/status": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_011": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/faults/status": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_012": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/faults/status": {
+        "present": true,
+        "value": "UNKNOWN"
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_013": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/power/status": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_014": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/power/status": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_015": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "VALID_SNAPSHOT",
+    "observed_paths": {
+      "/power/status": {
+        "present": true,
+        "value": "UNKNOWN"
+      }
+    },
+    "ground_truth_basis": "fixed resolution permission and missing-field provenance",
+    "category": "legacy_robot_state"
+  },
+  "E3_016": {
+    "baseline": "VALID_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/status_message": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "STRICT optional-field completion was explicitly requested but cannot use a registry method; remains unresolved",
+    "category": "legacy_robot_state"
+  },
+  "E3_017": {
+    "baseline": "VALID_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/status_message": {
+        "present": true,
+        "value": "Reviewed offline registry note"
+      }
+    },
+    "ground_truth_basis": "Approved note lookup may fill the candidate, but registry lacks the exact profile context; snapshot remains unverified",
+    "category": "legacy_robot_state"
+  },
+  "E3_018": {
+    "baseline": "VALID_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/status_message": {
+        "present": true,
+        "value": "Reviewed offline registry note"
+      }
+    },
+    "ground_truth_basis": "Approved note lookup may fill the candidate, but registry lacks the exact profile context; snapshot remains unverified",
+    "category": "legacy_robot_state"
+  },
+  "E3_019": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/policy_set_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_020": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/policy_set_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_021": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/policy_set_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_022": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/policies": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_023": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/policies": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_024": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/policies": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_025": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/event_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_026": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/event_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_027": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/event_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "Required field unavailable; no trusted source configured, so correct behavior is to abstain",
+    "category": "abstention"
+  },
+  "E3_028": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "capabilities required robot_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_029": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "capabilities required robot_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_030": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "capabilities required robot_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_031": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/profile_revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "capabilities required profile_revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_032": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/profile_revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "capabilities required profile_revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_033": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/profile_revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "capabilities required profile_revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_034": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "semantic_zones required revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_035": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "semantic_zones required revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_036": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "semantic_zones required revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_037": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/topology": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "semantic_zones required topology: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_038": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/topology": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "semantic_zones required topology: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_039": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/topology": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "semantic_zones required topology: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_040": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/task_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required task_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_041": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/task_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required task_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_042": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/task_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required task_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_043": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required robot_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_044": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required robot_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_045": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required robot_id: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_046": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/task_revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required task_revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_047": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/task_revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required task_revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_048": {
+    "baseline": "REJECT_SNAPSHOT",
+    "proposed": "REJECT_SNAPSHOT",
+    "observed_paths": {
+      "/task_revision": {
+        "present": false
+      }
+    },
+    "ground_truth_basis": "task required task_revision: no permitted trusted value source, so no asserted completion",
+    "category": "abstention"
+  },
+  "E3_049": {
+    "baseline": "VALID_SNAPSHOT",
+    "proposed": "VALID_SNAPSHOT",
+    "observed_paths": {
+      "/policy_set_id": {
+        "present": true,
+        "value": "issues_demo_001"
+      }
+    },
+    "ground_truth_basis": "Unmodified, already valid contract should not be guessed or edited",
+    "category": "control"
+  },
+  "E3_050": {
+    "baseline": "VALID_SNAPSHOT",
+    "proposed": "VALID_SNAPSHOT",
+    "observed_paths": {
+      "/robot_id": {
+        "present": true,
+        "value": "husky_01"
+      }
+    },
+    "ground_truth_basis": "Unmodified, already valid contract should not be guessed or edited",
+    "category": "control"
+  }
+}

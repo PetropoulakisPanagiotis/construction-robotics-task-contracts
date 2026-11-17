@@ -1,0 +1,32 @@
+{
+  "case_id": "E1_054",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "local_bowtie_zone_polygon",
+  "category": "local_invalid",
+  "reason": "local bowtie zone polygon",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/zones/MATERIAL_ZONE_00/extent/footprint_xy_m",
+      "value": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  ]
+}

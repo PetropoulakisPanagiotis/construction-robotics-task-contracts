@@ -1,0 +1,26 @@
+# Approved producer-owned fields; no registration evidence is synthesized.
+version: 1
+document_type: spatial_registration
+schema_name: spatial_registration.schema.json
+rule_modules:
+- spatial_registration/core
+reviewed_inputs:
+
+  source.asset_id: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  source.frame_id: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  source.resource_id: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  source.resource_revision: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  source.resource_type: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  target.asset_id: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  target.frame_id: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  target.resource_id: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  target.resource_revision: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  target.resource_type: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  transform.convention: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  transform.rotation_xyzw: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  transform.translation_m: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  verification.evidence_refs: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  verification.method: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  verification.metrics: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  verification.observed_at: Source-owned measurement or review declaration; never synthesized or trusted by resolution
+  verification.status: Source-owned measurement or review declaration; never synthesized or trusted by resolution

@@ -1,0 +1,7 @@
+# Reviewed producer-source responsibilities; no verification implied.
+version: 1
+document_type: environment_resource
+schema_name: environment_resource.schema.json
+rule_modules:
+- environment_resource/core
+reviewed_inputs: {}

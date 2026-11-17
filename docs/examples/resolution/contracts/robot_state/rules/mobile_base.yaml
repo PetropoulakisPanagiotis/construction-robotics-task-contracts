@@ -1,0 +1,40 @@
+version: 2
+document_type: robot_state
+schema_name: robot_state.schema.json
+rules:
+  subsystems.mobile_base:
+    on_missing: [{action: REQUEST_SOURCE}]
+  subsystems.mobile_base.control_state:
+    when_present: subsystems.mobile_base
+    on_missing: [{action: REQUEST_SOURCE}]
+  subsystems.mobile_base.motion_state:
+    when_present: subsystems.mobile_base
+    on_missing:
+      - {action: MARK_UNKNOWN, value: UNKNOWN}
+      - {action: REQUEST_SOURCE}
+  subsystems.mobile_base.localization.status:
+    when_present: subsystems.mobile_base.localization
+    on_missing:
+      - {action: MARK_UNKNOWN, value: UNKNOWN}
+      - {action: REQUEST_SOURCE}
+  subsystems.mobile_base.localization.pose:
+    when:
+      path: subsystems.mobile_base.localization.status
+      in: [LOST, UNKNOWN]
+    on_present:
+      - {action: REQUEST_SOURCE}
+  subsystems.mobile_base.localization.observed_at:
+    when:
+      path: subsystems.mobile_base.localization.status
+      in: [OK, DEGRADED]
+    on_missing: [{action: REQUEST_SOURCE}]
+  subsystems.mobile_base.localization.frame_id:
+    when:
+      path: subsystems.mobile_base.localization.status
+      in: [OK, DEGRADED]
+    on_missing: [{action: REQUEST_SOURCE}]
+  subsystems.mobile_base.velocity.observed_at:
+    when:
+      path: subsystems.mobile_base.velocity.status
+      in: [KNOWN]
+    on_missing: [{action: REQUEST_SOURCE}]

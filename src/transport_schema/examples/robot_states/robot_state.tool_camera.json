@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.12",
+  "robot_id": "tool_robot_01",
+  "profile_revision": "config_05",
+  "sequence": 42,
+  "timestamp": "2026-10-19T12:00:00Z",
+  "operational_state": "READY",
+  "status_message": "Offline example; not a physical observation",
+  "subsystems": {
+    "manipulators": [
+      {
+        "manipulator_id": "arm_01",
+        "motion_state": "STOPPED",
+        "joints": [
+          {
+            "joint_name": "joint_1",
+            "joint_type": "REVOLUTE",
+            "position": 0.4,
+            "position_unit": "RAD",
+            "velocity": 0.0,
+            "velocity_unit": "RAD_PER_S"
+          }
+        ],
+        "observed_at": "2026-10-19T12:00:00Z",
+        "joint_state_status": "KNOWN",
+        "control_state": "UNKNOWN"
+      }
+    ]
+  },
+  "power": {
+    "status": "OK",
+    "sources": [
+      {
+        "power_id": "arm_supply",
+        "supply_type": "EXTERNAL",
+        "status": "OK",
+        "observed_at": "2026-10-19T12:00:00Z"
+      }
+    ]
+  },
+  "faults": {
+    "status": "KNOWN",
+    "active": [],
+    "observed_at": "2026-10-19T12:00:00Z"
+  },
+  "attachments": [
+    {
+      "mount_id": "arm_tool_flange",
+      "status": "ATTACHED",
+      "attachment_id": "inspection_camera_01",
+      "observed_at": "2026-10-19T12:00:00Z"
+    }
+  ]
+}

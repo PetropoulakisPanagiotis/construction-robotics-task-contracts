@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capabilities/navigation.schema.json",
+  "title": "navigation capability",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sensor_bindings": {
+      "$ref": "../common/bindings.schema.json#/$defs/sensor_bindings"
+    },
+    "compute_bindings": {
+      "$ref": "../common/bindings.schema.json#/$defs/compute_bindings"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/artifact.schema.json"
+      },
+      "minItems": 0
+    },
+    "navigation_footprint": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frame_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "polygon_xy_m": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2
+              },
+              "minItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "height_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clearance_margin_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requires_runtime_envelope_check": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "frame_id",
+        "polygon_xy_m",
+        "height_m",
+        "clearance_margin_m",
+        "requires_runtime_envelope_check"
+      ],
+      "additionalProperties": false
+    },
+    "verification_support": {
+      "allOf": [
+        {
+          "$ref": "../common/verification_support.schema.json"
+        },
+        {
+          "properties": {
+            "evidence_providers": {
+              "items": {
+                "properties": {
+                  "supported_checks": {
+                    "items": {
+                      "$ref": "../common/check_ids.schema.json#/$defs/navigation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "traversability": {
+      "type": "object",
+      "description": "Terrain types the navigation implementation can autonomously plan/control on in its declared configuration. Does not authorize an individual environment/mission. Unlisted types are unknown.",
+      "properties": {
+        "supported_terrain_types": {
+          "$ref": "../common/terrain_types.schema.json#/$defs/terrain_list"
+        }
+      },
+      "required": [
+        "supported_terrain_types"
+      ],
+      "additionalProperties": false
+    },
+    "obstacle_handling": {
+      "type": "object",
+      "description": "Declared navigation behavior, not a safety rating or dynamic prediction guarantee.",
+      "properties": {
+        "supported_behaviors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "static_obstacle_avoidance",
+              "dynamic_obstacle_reactive_avoidance",
+              "dynamic_obstacle_prediction",
+              "blocked_path_replanning"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "unsupported_behaviors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "static_obstacle_avoidance",
+              "dynamic_obstacle_reactive_avoidance",
+              "dynamic_obstacle_prediction",
+              "blocked_path_replanning"
+            ]
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "supported_behaviors"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "description",
+    "navigation_footprint",
+    "traversability",
+    "obstacle_handling"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "E1_021",
+  "scenario": "local_duplicate_fault_code",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/faults/active",
+      "value": [
+        {
+          "code": "MOTOR_FAULT",
+          "severity": "CRITICAL"
+        },
+        {
+          "code": "MOTOR_FAULT",
+          "severity": "WARNING"
+        }
+      ]
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "local_invalid",
+  "reason": "local duplicate fault code"
+}

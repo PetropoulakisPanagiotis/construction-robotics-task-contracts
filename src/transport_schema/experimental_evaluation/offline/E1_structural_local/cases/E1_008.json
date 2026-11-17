@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_008",
+  "scenario": "schema_wrong_subsystems_type",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/subsystems",
+      "value": []
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema wrong subsystems type"
+}

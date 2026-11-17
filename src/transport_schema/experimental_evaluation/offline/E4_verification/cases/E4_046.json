@@ -1,0 +1,12 @@
+{
+  "case_id": "E4_046",
+  "scenario": "wrong_execution_last",
+  "pathway": "outcome",
+  "feedback_changes": [
+    {
+      "op": "set",
+      "path": "/1/execution_id",
+      "value": "wrong_execution"
+    }
+  ]
+}

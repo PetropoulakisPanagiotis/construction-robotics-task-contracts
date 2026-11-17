@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "examples": {
+    "husky_base_01_profile": {
+      "family": "robot_profile",
+      "path": "robot_profiles/husky_base_01_profile.json",
+      "status": "SCHEMA_VALID",
+      "source": "robot_profile(20261030-102311).json",
+      "note": "Migrated inline operating_context to separate revisioned document; hardware is unverified."
+    },
+    "husky_base_01_capabilities": {
+      "family": "capabilities",
+      "path": "capabilities/husky_base_01_capabilities.json",
+      "status": "SCHEMA_VALID",
+      "source": "capabilities.json",
+      "note": "Capabilities are declarations, not measured runtime state."
+    },
+    "husky_base_01_operating_context": {
+      "family": "operating_context",
+      "path": "operating_contexts/husky_base_01_operating_context.json",
+      "status": "SCHEMA_VALID",
+      "source": "robot_profile(20261030-102311).json",
+      "note": "New independently versioned context from legacy fields."
+    },
+    "husky_01_profile": {
+      "family": "robot_profile",
+      "path": "robot_profiles/husky_01_profile.json",
+      "status": "SCHEMA_VALID",
+      "source": "robot_profile(20261030-102319).json",
+      "note": "Migrated inline operating_context to separate revisioned document; hardware is unverified."
+    },
+    "husky_01_capabilities": {
+      "family": "capabilities",
+      "path": "capabilities/husky_01_capabilities.json",
+      "status": "SCHEMA_VALID",
+      "source": "capabilities(2).json",
+      "note": "Capabilities are declarations, not measured runtime state."
+    },
+    "husky_01_operating_context": {
+      "family": "operating_context",
+      "path": "operating_contexts/husky_01_operating_context.json",
+      "status": "SCHEMA_VALID",
+      "source": "robot_profile(20261030-102319).json",
+      "note": "New independently versioned context from legacy fields."
+    },
+    "arm_demo_01_profile": {
+      "family": "robot_profile",
+      "path": "robot_profiles/arm_demo_01_profile.json",
+      "status": "SCHEMA_VALID",
+      "source": "robot_profile(20261030-102329).json",
+      "note": "Migrated inline operating_context to separate revisioned document; hardware is unverified."
+    },
+    "arm_demo_01_capabilities": {
+      "family": "capabilities",
+      "path": "capabilities/arm_demo_01_capabilities.json",
+      "status": "SCHEMA_VALID",
+      "source": "capabilities(3).json",
+      "note": "Capabilities are declarations, not measured runtime state."
+    },
+    "arm_demo_01_operating_context": {
+      "family": "operating_context",
+      "path": "operating_contexts/arm_demo_01_operating_context.json",
+      "status": "SCHEMA_VALID",
+      "source": "robot_profile(20261030-102329).json",
+      "note": "New independently versioned context from legacy fields."
+    },
+    "semantic_zones": {
+      "family": "semantic_zones",
+      "path": "semantic_zones/semantic_zones.json",
+      "status": "SCHEMA_VALID",
+      "source": "semantic_zones(20261030-102336).json",
+      "note": "Removed legacy map_ref; topology to environment resource candidates is separate. No map registration."
+    },
+    "env_lab": {
+      "family": "environment_resource",
+      "path": "environment_resources/env_lab.json",
+      "status": "SCHEMA_VALID",
+      "source": "MAP_LAB.json",
+      "note": "Declared environment candidate assets; no physical registration."
+    },
+    "env_ground_floor": {
+      "family": "environment_resource",
+      "path": "environment_resources/env_ground_floor.json",
+      "status": "SCHEMA_VALID",
+      "source": "MAP_GROUND_FLOOR.json",
+      "note": "Declared environment candidate assets; no physical registration."
+    },
+    "env_site": {
+      "family": "environment_resource",
+      "path": "environment_resources/env_site.json",
+      "status": "SCHEMA_VALID",
+      "source": "MAP_SITE.json",
+      "note": "Declared environment candidate assets; no physical registration."
+    },
+    "grasping_verification_rule": {
+      "family": "verification_rule",
+      "path": "verification_rules/grasping_verification_rule.json",
+      "status": "SCHEMA_VALID",
+      "source": "grasping.example.json",
+      "note": "Illustrative verification rule; null tolerances or missing physical evidence may block admission."
+    },
+    "inspection_verification_rule": {
+      "family": "verification_rule",
+      "path": "verification_rules/inspection_verification_rule.json",
+      "status": "SCHEMA_VALID",
+      "source": "inspection.example.json",
+      "note": "Illustrative verification rule; null tolerances or missing physical evidence may block admission."
+    },
+    "manipulation_verification_rule": {
+      "family": "verification_rule",
+      "path": "verification_rules/manipulation_verification_rule.json",
+      "status": "SCHEMA_VALID",
+      "source": "manipulation.example.json",
+      "note": "Illustrative verification rule; null tolerances or missing physical evidence may block admission."
+    },
+    "navigation_verification_rule": {
+      "family": "verification_rule",
+      "path": "verification_rules/navigation_verification_rule.json",
+      "status": "SCHEMA_VALID",
+      "source": "navigation.example.json",
+      "note": "Illustrative verification rule; null tolerances or missing physical evidence may block admission."
+    },
+    "transport_verification_rule": {
+      "family": "verification_rule",
+      "path": "verification_rules/transport_verification_rule.json",
+      "status": "SCHEMA_VALID",
+      "source": "transport.example.json",
+      "note": "Illustrative verification rule; null tolerances or missing physical evidence may block admission."
+    },
+    "husky_fixed_state": {
+      "family": "robot_state",
+      "path": "robot_states/robot_state.husky_fixed.json",
+      "status": "SCHEMA_VALID",
+      "source": "examples/robot_state.husky_fixed.json",
+      "note": "Illustrative robot-state snapshot from robot_states/; not verified runtime evidence."
+    },
+    "navigation_task": {
+      "family": "task",
+      "path": "tasks/navigation.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "backbone_task_contracts_typed_data_v2_1",
+      "note": "Illustrative offline contract; not authenticated execution or admitted robot operation."
+    },
+    "transport_task": {
+      "family": "task",
+      "path": "tasks/transport.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "backbone_task_contracts_typed_data_v2_1",
+      "note": "Illustrative offline contract; not authenticated execution or admitted robot operation."
+    },
+    "inspection_task": {
+      "family": "task",
+      "path": "tasks/inspection.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "backbone_task_contracts_typed_data_v2_1",
+      "note": "Illustrative offline contract; not authenticated execution or admitted robot operation."
+    },
+    "start_command": {
+      "family": "command",
+      "path": "commands/start.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "backbone_task_contracts_typed_data_v2_1",
+      "note": "Illustrative offline contract; not authenticated execution or admitted robot operation."
+    },
+    "navigation_feedback_event": {
+      "family": "feedback",
+      "path": "feedback/event.navigation.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "backbone_task_contracts_typed_data_v2_1",
+      "note": "Illustrative offline contract; not authenticated execution or admitted robot operation."
+    },
+    "issue_policies_example": {
+      "family": "issue_policies",
+      "path": "issue_policies/issue_policies.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "backbone_task_contracts_typed_data_v2_1",
+      "note": "Illustrative offline contract; not authenticated execution or admitted robot operation."
+    },
+    "verification_policy_example": {
+      "family": "verification_policy",
+      "path": "verification_policies/verification_policy.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "backbone_task_contracts_typed_data_v2_1",
+      "note": "Illustrative offline contract; not authenticated execution or admitted robot operation."
+    },
+    "transport_destination_receipt_task": {
+      "family": "task",
+      "path": "tasks/transport.destination_receipt.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "v3.12 generated demonstration",
+      "note": "Requires evidence beyond empty-carrier observation; not an admitted transport task."
+    },
+    "transport_destination_receipt_rule": {
+      "family": "verification_rule",
+      "path": "verification_rules/transport_destination_receipt.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "v3.12 generated demonstration",
+      "note": "Positive delivery checks declared; no provider/evidence trust is presumed."
+    },
+    "composite_task": {
+      "family": "task",
+      "path": "tasks/composite.inspect_and_deliver.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "v3.13 composite task extension",
+      "note": "References exact inspection/transport revisions; not runtime admitted"
+    },
+    "composite_execution_bindings": {
+      "family": "composite_execution",
+      "path": "execution_bindings/composite.inspect_and_deliver.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "v3.13 composite execution extension",
+      "note": "Illustrative coordinator bindings, not trusted execution outcomes"
+    },
+    "composite_start_command": {
+      "family": "command",
+      "path": "commands/start.composite.example.json",
+      "status": "SCHEMA_VALID",
+      "source": "v3.13 composite task extension",
+      "note": "Coordinator review only; not motor command"
+    }
+  },
+  "notes": "All examples are schema-compatible offline declarations; no hardware, frame registration, or outcome is verified."
+}

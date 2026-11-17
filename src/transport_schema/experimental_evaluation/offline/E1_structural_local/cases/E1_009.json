@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_009",
+  "scenario": "schema_invalid_motion_enum",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/subsystems/mobile_base/motion_state",
+      "value": "FLYING"
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema invalid motion enum"
+}

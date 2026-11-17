@@ -1,0 +1,75 @@
+version: 1
+document_type: evidence_record
+schema_name: evidence_record.schema.json
+rule_modules:
+- evidence_record/core
+reviewed_inputs:
+  actor_id: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  capture_ended_at: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  capture_started_at: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data_type: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  decision: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  destination_zone_ref: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  issue_id: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  load_unit_ids: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  motion: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  motion.angular_radps: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  motion.linear_mps: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  motion.stable_duration_s: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  payload_id: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  pose: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  pose.frame_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.orientation: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.orientation.w: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.orientation.x: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.orientation.y: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.orientation.z: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.position: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.position.x: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.position.y: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  pose.position.z: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  request_id: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  resolution: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  sensor_ref: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  sha256: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  stage: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  uri: Required or conditional producer-owned field; supply authoritative value, never
+    synthesize.
+  schema_version: Producer-owned; no synthetic value or implied verification
+  event_id: Producer-owned; no synthetic value or implied verification
+  task_id: Producer-owned; no synthetic value or implied verification
+  task_revision: Producer-owned; no synthetic value or implied verification
+  execution_id: Producer-owned; no synthetic value or implied verification
+  robot_id: Producer-owned; no synthetic value or implied verification
+  event_at: Producer-owned; no synthetic value or implied verification
+  event_type: Producer-owned; no synthetic value or implied verification
+  captured_at: Producer-owned; no synthetic value or implied verification

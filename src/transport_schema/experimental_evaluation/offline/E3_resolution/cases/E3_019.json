@@ -1,0 +1,18 @@
+{
+  "case_id": "E3_019",
+  "scenario": "issue_policies_missing_policy_set_id",
+  "document_type": "issue_policies",
+  "fixture": "issue_policies.json",
+  "mode": "STRICT",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/policy_set_id"
+    }
+  ],
+  "inspect_paths": [
+    "/policy_set_id"
+  ],
+  "category": "abstention"
+}

@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_004",
+  "scenario": "secured_unknown",
+  "statuses": {
+    "loading_secured": "UNKNOWN"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_036",
+  "scenario": "check_source_stopped_missing",
+  "pathway": "gate",
+  "missing_checks": [
+    "source_stopped"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "context_version": "1.2",
+  "kind": "ROBOT_STATE_PROFILE_CONTEXT",
+  "robot_id": "tool_robot_01",
+  "profile_revision": "config_05",
+  "subsystems": {
+    "mobile_base": false,
+    "manipulators": [
+      "arm_01"
+    ],
+    "grippers": []
+  },
+  "dynamic_mounts": [
+    {
+      "mount_id": "arm_tool_flange",
+      "allowed_attachments": [
+        {
+          "attachment_id": "parallel_gripper_01",
+          "gripper_id": "tool_gripper_01"
+        },
+        {
+          "attachment_id": "inspection_camera_01"
+        }
+      ]
+    }
+  ],
+  "manipulator_joints": [
+    {
+      "manipulator_id": "arm_01",
+      "joint_names": [
+        "joint_1"
+      ]
+    }
+  ],
+  "power_sources": [
+    {
+      "power_id": "arm_supply",
+      "supply_type": "EXTERNAL"
+    }
+  ]
+}

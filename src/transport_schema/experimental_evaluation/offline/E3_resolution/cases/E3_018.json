@@ -1,0 +1,16 @@
+{
+  "case_id": "E3_018",
+  "scenario": "missing_optional_note",
+  "mode": "FLEXIBLE",
+  "include_optional": true,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/status_message"
+    }
+  ],
+  "inspect_paths": [
+    "/status_message"
+  ],
+  "use_registry": true
+}

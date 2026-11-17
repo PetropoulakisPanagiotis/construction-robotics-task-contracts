@@ -1,0 +1,25 @@
+{
+  "case_id": "E1_034",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "local_unknown_arm_consumer",
+  "category": "local_invalid",
+  "reason": "local unknown arm consumer",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/power_system/supply_connections",
+      "value": [
+        {
+          "consumer_ref": {
+            "kind": "subsystem",
+            "id": "arm_99"
+          },
+          "power_source_ids": [
+            "primary_battery"
+          ]
+        }
+      ]
+    }
+  ]
+}

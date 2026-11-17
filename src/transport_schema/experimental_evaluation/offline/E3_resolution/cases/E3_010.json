@@ -1,0 +1,15 @@
+{
+  "case_id": "E3_010",
+  "scenario": "missing_fault_status",
+  "mode": "STRICT",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/faults/status"
+    }
+  ],
+  "inspect_paths": [
+    "/faults/status"
+  ]
+}

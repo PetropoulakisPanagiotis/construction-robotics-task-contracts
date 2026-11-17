@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "environment_id": "ENV_LAB",
+  "revision": 1,
+  "topology_refs": [
+    "LAB_ROOM"
+  ],
+  "notes": "Converted from synthetic legacy map metadata; assets and frames are declarations only. No registration or TF established.",
+  "assets": {
+    "occupancy_2d": {
+      "type": "2d_occupancy_grid",
+      "uri": "assets/maps/lab/map.yaml",
+      "frame_id": "lab_f0_map",
+      "notes": "Synthetic Nav2-style occupancy grid. Its YAML file references the map.png image. Not a measured Husky map."
+    },
+    "pointcloud_3d": {
+      "type": "3d_pointcloud",
+      "uri": "assets/maps/lab/map.pcd",
+      "frame_id": "lab_f0_map",
+      "notes": "Synthetic PCD points. The declared frame is illustrative; registration/localization must be verified independently."
+    },
+    "semantic_segmentation": {
+      "type": "semantic_segmentation",
+      "uri": "assets/maps/lab/semantic.png",
+      "notes": "Synthetic semantic raster on the occupancy image pixel grid; not a safety or operational-permission mask."
+    },
+    "semantic_labels": {
+      "type": "semantic_label_legend",
+      "uri": "assets/maps/lab/semantic_labels.json",
+      "notes": "Human-readable semantic color legend and its example raster alignment metadata."
+    },
+    "scene_graph": {
+      "type": "scene_graph",
+      "uri": "assets/maps/lab/scene_graph.json",
+      "notes": "Synthetic zone relation graph; not a verified traversability or navigation graph."
+    },
+    "semantic_pixel_summary": {
+      "type": "semantic_pixel_summary",
+      "uri": "assets/maps/lab/semantic_pixel_summary.json",
+      "derived_from_refs": [
+        "semantic_segmentation",
+        "semantic_labels"
+      ],
+      "notes": "Illustrative pixel counts computed directly from semantic.png and semantic_labels.json; it is not a new map or a verification result."
+    }
+  }
+}

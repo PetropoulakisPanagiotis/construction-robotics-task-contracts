@@ -1,0 +1,1029 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot_profile/robot_profile.schema.json",
+  "title": "Robot profile with typed physical attachments and separated sensor frames",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.12"
+    },
+    "profile_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "robot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "robot_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "physical_properties": {
+          "type": "object",
+          "properties": {
+            "total_system_mass_kg": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "overall_dimensions_m": {
+              "type": "object",
+              "properties": {
+                "length": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "width": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "height": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "length",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "total_system_mass_kg",
+            "overall_dimensions_m"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "robot_type",
+        "physical_properties"
+      ],
+      "additionalProperties": false
+    },
+    "subsystems": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "mobile_base"
+            },
+            "manufacturer": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "model": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "drive_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/artifact.schema.json"
+              },
+              "minItems": 0
+            },
+            "frames": {
+              "type": "object",
+              "properties": {
+                "base_frame_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "footprint_frame_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "base_frame_id"
+              ],
+              "additionalProperties": false
+            },
+            "mobility": {
+              "type": "object",
+              "description": "Declared physical terrain capability of the installed base; support is not proof of route/environment suitability or operational validation. Omitted terrain categories are unknown.",
+              "properties": {
+                "supported_terrain_types": {
+                  "$ref": "../common/terrain_types.schema.json#/$defs/terrain_list"
+                },
+                "unsupported_terrain_types": {
+                  "$ref": "../common/terrain_types.schema.json#/$defs/terrain_list"
+                }
+              },
+              "required": [
+                "supported_terrain_types",
+                "unsupported_terrain_types"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "drive_type",
+            "frames",
+            "mobility"
+          ],
+          "additionalProperties": false
+        },
+        "manipulator": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "robotic_manipulator"
+            },
+            "manufacturer": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "model": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "degrees_of_freedom": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "max_payload_mass_kg": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "max_reach_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "max_payload_mass_kg",
+                "max_reach_m"
+              ],
+              "additionalProperties": false
+            },
+            "manipulator_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "joint_names": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/artifact.schema.json"
+              },
+              "minItems": 0
+            },
+            "frames": {
+              "type": "object",
+              "properties": {
+                "base_frame_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "tool_frame_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "workspace": {
+              "type": "object",
+              "description": "Optional kinematic workspace declaration relative to an explicit frame. Does not prove reachability/collision freedom.",
+              "properties": {
+                "reference_frame_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "representation": {
+                  "enum": [
+                    "kinematic_model",
+                    "external_reachability_model"
+                  ]
+                },
+                "artifacts": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "../common/artifact.schema.json"
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "reference_frame_id",
+                "representation"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "representation": {
+                        "const": "external_reachability_model"
+                      }
+                    },
+                    "required": [
+                      "representation"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "artifacts"
+                    ],
+                    "properties": {
+                      "artifacts": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "manipulator_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1,
+      "dependentRequired": {
+        "end_effector": [
+          "manipulator"
+        ]
+      }
+    },
+    "sensors": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/sensor.schema.json"
+      },
+      "minItems": 0
+    },
+    "power_system": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "battery_packs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "battery_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "chemistry": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "nominal_voltage_v": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rated_capacity_wh": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "usable_capacity_wh": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rated_max_discharge_current_a": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "artifacts": {
+                "type": "array",
+                "items": {
+                  "$ref": "../common/artifact.schema.json"
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "battery_id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "external_power_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifacts": {
+                "type": "array",
+                "items": {
+                  "$ref": "../common/artifact.schema.json"
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "source_id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "supply_connections": {
+          "type": "array",
+          "description": "Optional explicit relationships between declared power source IDs and functional subsystem IDs. Absence means power topology is not declared; it does not imply that equipment is unpowered.",
+          "items": {
+            "$ref": "../common/power_supply_connection.schema.json"
+          }
+        }
+      },
+      "required": [
+        "battery_packs",
+        "external_power_sources"
+      ],
+      "additionalProperties": false
+    },
+    "compute_systems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "compute_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "computer_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hostname": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "manufacturer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cpu": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "manufacturer": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "architecture": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "physical_cores": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "logical_threads": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "ram_gib": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gpus": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "gpu_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "model": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "gpu_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "storage": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "storage_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "capacity_gib": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "storage_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "../common/artifact.schema.json"
+            },
+            "minItems": 0
+          },
+          "network_interfaces": {
+            "type": "array",
+            "description": "Configured/discovered interfaces; addresses are inventory hints, not proof of reachability. No credentials.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "interface_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "connection_type": {
+                  "enum": [
+                    "ethernet",
+                    "wifi",
+                    "other",
+                    "unknown"
+                  ]
+                },
+                "network_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1,
+                  "description": "Human-readable network label; for Wi-Fi may be SSID. Not a hostname or an authentication secret."
+                },
+                "ip_addresses": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "interface_name",
+                "connection_type",
+                "network_name",
+                "ip_addresses"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "compute_id",
+          "computer_name",
+          "network_interfaces"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "base_motion_limits": {
+      "type": "object",
+      "properties": {
+        "max_linear_velocity_mps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_angular_velocity_radps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_linear_acceleration_mps2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_angular_acceleration_radps2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_linear_deceleration_mps2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_angular_deceleration_radps2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_linear_jerk_mps3": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_angular_jerk_radps3": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "max_linear_velocity_mps",
+        "max_angular_velocity_radps",
+        "max_linear_acceleration_mps2",
+        "max_angular_acceleration_radps2",
+        "max_linear_deceleration_mps2",
+        "max_angular_deceleration_radps2",
+        "max_linear_jerk_mps3",
+        "max_angular_jerk_radps3"
+      ],
+      "additionalProperties": false
+    },
+    "manipulator_motion_limits": {
+      "type": "object",
+      "properties": {
+        "max_tcp_linear_velocity_mps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_tcp_angular_velocity_radps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "max_tcp_linear_velocity_mps",
+        "max_tcp_angular_velocity_radps"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/artifact.schema.json"
+      },
+      "minItems": 0
+    },
+    "attachments": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "../attachments/profile_attachment.schema.json"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile_revision",
+    "robot_id",
+    "identity",
+    "subsystems",
+    "sensors",
+    "attachments",
+    "compute_systems",
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "subsystems": {
+            "required": [
+              "base"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "base_motion_limits"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "base_motion_limits"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "subsystems": {
+            "required": [
+              "manipulator"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "manipulator_motion_limits"
+        ]
+      }
+    }
+  ],
+  "description": "Canonical physical robot inventory. Operating permissions belong to a separately revisioned robot_operating_context contract."
+}

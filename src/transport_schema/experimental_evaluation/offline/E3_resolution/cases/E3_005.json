@@ -1,0 +1,15 @@
+{
+  "case_id": "E3_005",
+  "scenario": "missing_motion_state",
+  "mode": "ASSISTED",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/subsystems/mobile_base/motion_state"
+    }
+  ],
+  "inspect_paths": [
+    "/subsystems/mobile_base/motion_state"
+  ]
+}

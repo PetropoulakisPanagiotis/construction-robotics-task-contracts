@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_012",
+  "scenario": "delivery_handover_unknown",
+  "statuses": {
+    "delivery_handover": "UNKNOWN"
+  }
+}

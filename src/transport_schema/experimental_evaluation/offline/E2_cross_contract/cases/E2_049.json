@@ -1,0 +1,9 @@
+{
+  "case_id": "E2_049",
+  "scenario": "missing_context_companion",
+  "changes": {},
+  "omit": [
+    "operating_context"
+  ],
+  "mechanism": "L3"
+}

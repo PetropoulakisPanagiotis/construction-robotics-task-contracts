@@ -1,0 +1,75 @@
+# Reviewed producer-source responsibilities; no verification implied.
+version: 1
+document_type: verification_rule
+schema_name: verification_rule.schema.json
+rule_modules:
+- verification_rule/core
+reviewed_inputs:
+  completion.rules: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  completion.rules.ee_goal_orientation.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  completion.rules.ee_goal_position.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  completion.rules.goal_orientation.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  completion.rules.goal_position.enabled: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  completion.rules.gripper_position_reached.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  completion.rules.gripper_state_freshness.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  completion.rules.joint_goal_reached.default_tolerance.unit: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  completion.rules.joint_goal_reached.default_tolerance.value: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  completion.rules.joint_goal_reached.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  completion.rules.object_in_gripper.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  completion.rules.requested_data_present.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  completion.rules.robot_stopped.enabled: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  delivery.rules: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  delivery.rules.destination_handover.enabled: Required or conditional source-owned input; destination receipt must be independently verified.
+  delivery.rules.payload_at_destination.enabled: Required or conditional source-owned input; payload identity and destination require trusted evidence.
+  delivery.rules.payload_absent_from_carrier_after_unloading.enabled: Required or
+    conditional source-owned input; supply and validate from its authoritative contract
+    producer (no synthetic value).
+  loading.rules: Required or conditional source-owned input; supply and validate from
+    its authoritative contract producer (no synthetic value).
+  loading.rules.color.enabled: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  loading.rules.material.enabled: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  loading.rules.payload_in_transport_position.enabled: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  loading.rules.payload_presence.enabled: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  loading.rules.payload_quantity.enabled: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  loading.rules.payload_secured.enabled: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  loading.rules.payload_type.enabled: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  payload.category: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  payload.type: Required or conditional source-owned input; supply and validate from
+    its authoritative contract producer (no synthetic value).
+  schema_version: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  loading.rules.cosmetic_condition.enabled: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  loading.rules.cosmetic_condition.expected: Source-owned conditional verification data; request authoritative input, do not synthesize.

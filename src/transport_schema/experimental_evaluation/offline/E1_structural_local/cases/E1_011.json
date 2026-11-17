@@ -1,0 +1,14 @@
+{
+  "case_id": "E1_011",
+  "scenario": "schema_missing_orientation_w",
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/subsystems/mobile_base/localization/pose/orientation/w"
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema missing orientation w"
+}

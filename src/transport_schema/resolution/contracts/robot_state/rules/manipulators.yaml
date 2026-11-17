@@ -1,0 +1,8 @@
+version: 2
+document_type: robot_state
+schema_name: robot_state.schema.json
+rules:
+  subsystems.manipulators:
+    # Only a verified profile context can tell if this subsystem is required.
+    # Do not materialize empty arrays as 'no manipulators' from missing state.
+    on_missing: [{action: REQUEST_SOURCE}]

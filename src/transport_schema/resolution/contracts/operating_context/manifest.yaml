@@ -1,0 +1,9 @@
+# Reviewed contract binding: field requests never imply physical verification.
+version: 1
+document_type: operating_context
+schema_name: robot_operating_context.schema.json
+rule_modules:
+- operating_context/core
+reviewed_inputs:
+  schema_version: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).

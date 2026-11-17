@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.3",
+  "verification_rule_id": "inspection_evidence_example",
+  "task_type": "inspection",
+  "description": "Checks presence of requested raw sensor data or processing results with execution-linked evidence; does not establish semantic correctness or physical condition.",
+  "completion": {
+    "rules": {
+      "requested_data_present": {
+        "enabled": true
+      }
+    }
+  }
+}

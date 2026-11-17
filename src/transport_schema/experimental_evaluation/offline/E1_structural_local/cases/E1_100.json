@@ -1,0 +1,18 @@
+{
+  "case_id": "E1_100",
+  "kind": "task",
+  "fixture": "task.json",
+  "scenario": "local_recursive_child_task",
+  "category": "local_invalid",
+  "reason": "local recursive child task",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/steps/0/task_ref",
+      "value": {
+        "task_id": "inspect_and_deliver_demo_001",
+        "task_revision": 1
+      }
+    }
+  ]
+}

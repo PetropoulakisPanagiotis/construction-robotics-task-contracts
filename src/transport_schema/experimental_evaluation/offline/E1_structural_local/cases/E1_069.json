@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_069",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "local_missing_derived_asset",
+  "category": "local_invalid",
+  "reason": "local missing derived asset",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/assets/pointcloud_3d/derived_from_refs",
+      "value": [
+        "unlisted_asset"
+      ]
+    }
+  ]
+}

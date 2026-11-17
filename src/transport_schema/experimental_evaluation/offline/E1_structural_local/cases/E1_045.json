@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_045",
+  "kind": "capabilities",
+  "fixture": "capabilities.json",
+  "scenario": "local_navigation_self_dependency",
+  "category": "local_invalid",
+  "reason": "local navigation self dependency",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/capability_profiles/navigation/requires_capabilities",
+      "value": [
+        "navigation"
+      ]
+    }
+  ]
+}

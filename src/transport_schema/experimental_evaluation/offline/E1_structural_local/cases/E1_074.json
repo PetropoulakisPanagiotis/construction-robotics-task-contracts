@@ -1,0 +1,14 @@
+{
+  "case_id": "E1_074",
+  "kind": "spatial_registration",
+  "fixture": "spatial_registration.json",
+  "scenario": "schema_missing_source",
+  "category": "schema_invalid",
+  "reason": "schema missing source",
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/source"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backbone-contracts"
+version = "3.23.0"
+description = "Offline Backbone contracts: robot state, profiles, zones, maps, tasks, commands, feedback and evidence-gated verification"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4.20,<5", "PyYAML>=6,<7", "rfc3339-validator>=0.1.4,<0.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9", "tomli>=2; python_version < '3.11'"]
+
+[project.scripts]
+backbone-contract = "backbone_contracts.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src/transport_schema"}
+packages = ["examples", "backbone_contracts", "backbone_contracts.types", "backbone_contracts.creation", "backbone_contracts.cli_contracts", "backbone_contracts.models", "backbone_contracts.admission", "backbone_contracts.verification", "backbone_contracts.resolution", "backbone_contracts.resolution.contracts", "backbone_contracts.resolution.providers", "backbone_contracts.state", "backbone_contracts.storage", "backbone_contracts.validation", "backbone_contracts.validation.checks", "schema", "resolution", "validation_config", "validation_config.checks", "validation_config.companions"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+schema = ["**/*.schema.json"]
+examples = ["*.json", "**/*.json"]
+resolution = ["policies/*.yaml", "policies/selections/*.yaml", "contracts/*/manifest.yaml", "contracts/*/defaults.yaml", "contracts/*/rules/*.yaml", "sources/*.yaml"]
+"validation_config.checks" = ["*.yaml"]
+"validation_config.companions" = ["*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["src/transport_schema/tests", "gui/tests", "src/transport_schema/experimental_evaluation/test_offline.py"]

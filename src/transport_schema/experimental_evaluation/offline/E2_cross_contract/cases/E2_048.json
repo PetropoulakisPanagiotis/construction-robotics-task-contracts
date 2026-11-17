@@ -1,0 +1,9 @@
+{
+  "case_id": "E2_048",
+  "scenario": "missing_zone_companion",
+  "changes": {},
+  "omit": [
+    "zones"
+  ],
+  "mechanism": "L3"
+}

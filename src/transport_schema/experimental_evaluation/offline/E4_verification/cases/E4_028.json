@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_028",
+  "scenario": "check_destination_stopped_fail",
+  "pathway": "gate",
+  "statuses": {
+    "destination_stopped": "FAIL"
+  }
+}

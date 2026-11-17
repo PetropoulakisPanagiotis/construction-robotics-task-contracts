@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_027",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "valid_description_edit",
+  "category": "valid",
+  "reason": "valid description edit",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/power_system/description",
+      "value": "Offline illustrative declared power system"
+    }
+  ]
+}

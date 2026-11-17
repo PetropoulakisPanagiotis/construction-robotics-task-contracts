@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_018",
+  "scenario": "missing_delivery_check",
+  "missing_checks": [
+    "delivery_payload"
+  ]
+}

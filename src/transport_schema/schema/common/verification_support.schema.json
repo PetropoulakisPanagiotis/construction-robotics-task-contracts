@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/verification_support.schema.json",
+  "title": "Capability-local evidence supply declaration",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_providers": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence_provider.schema.json"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "evidence_providers"
+  ],
+  "additionalProperties": false
+}

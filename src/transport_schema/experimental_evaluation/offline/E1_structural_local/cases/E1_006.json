@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_006",
+  "scenario": "schema_malformed_timestamp",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/timestamp",
+      "value": "yesterday"
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema malformed timestamp"
+}

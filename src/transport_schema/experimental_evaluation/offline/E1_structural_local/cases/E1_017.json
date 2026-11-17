@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_017",
+  "scenario": "local_stopped_rotating",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/subsystems/mobile_base/velocity/angular_z_radps",
+      "value": 0.8
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "local_invalid",
+  "reason": "local stopped rotating"
+}

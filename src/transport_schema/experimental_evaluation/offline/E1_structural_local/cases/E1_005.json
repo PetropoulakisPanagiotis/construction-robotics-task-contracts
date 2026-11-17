@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_005",
+  "scenario": "schema_negative_sequence",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/sequence",
+      "value": -1
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema negative sequence"
+}

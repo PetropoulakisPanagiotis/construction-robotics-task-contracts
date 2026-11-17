@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "document_type": "task",
+  "schema_name": "task.schema.json",
+  "rules": {
+    "schema_version": {
+      "on_missing": [
+        {
+          "action": "REQUEST_SOURCE"
+        }
+      ]
+    },
+    "task_id": {
+      "on_missing": [
+        {
+          "action": "REQUEST_SOURCE"
+        }
+      ]
+    },
+    "task_revision": {
+      "on_missing": [
+        {
+          "action": "REQUEST_SOURCE"
+        }
+      ]
+    },
+    "task_type": {
+      "on_missing": [
+        {
+          "action": "REQUEST_SOURCE"
+        }
+      ]
+    },
+    "robot_id": {
+      "on_missing": [
+        {
+          "action": "REQUEST_SOURCE"
+        }
+      ]
+    },
+    "issue_policy_set_id": {
+      "on_missing": [
+        {
+          "action": "REQUEST_SOURCE"
+        }
+      ]
+    },
+    "steps": {
+      "on_missing": [
+        {
+          "action": "REQUEST_SOURCE"
+        }
+      ]
+    }
+  }
+}

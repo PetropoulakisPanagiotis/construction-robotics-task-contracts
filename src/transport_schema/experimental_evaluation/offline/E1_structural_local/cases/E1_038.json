@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_038",
+  "kind": "capabilities",
+  "fixture": "capabilities.json",
+  "scenario": "valid_capability_revision",
+  "category": "valid",
+  "reason": "valid capability revision",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/capability_revision",
+      "value": "offline_revision_B"
+    }
+  ]
+}

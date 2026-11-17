@@ -1,0 +1,1808 @@
+{
+  "experiment": "E3_resolution",
+  "dataset_sha256": "078b3b382b1d54a642a067b7c57d01708a5dfc99e77568f7b288f80a27ddfcd5",
+  "generated_at_utc": "2026-11-17T11:21:25.779485+00:00",
+  "backbone_module": "/home/tubvcms-re-ws05/Desktop/husky-main/ros2_ws/src/third_party/isarc_v2/src/transport_schema/backbone_contracts/__init__.py",
+  "runtime_admission": "NOT_ASSESSED",
+  "summary": {
+    "cases": 50,
+    "baseline_reproduced": 50,
+    "proposed_expected_match": 50,
+    "baseline_reproduction_rate": 1.0,
+    "proposed_expected_match_rate": 1.0,
+    "median_case_ms": 313.572,
+    "max_case_ms": 1590.755,
+    "evaluation_errors": [],
+    "disagreements": [],
+    "e3_resolution": {
+      "cases": 50,
+      "correct_candidate_and_snapshot": 50,
+      "abstention_cases": 30,
+      "correct_abstentions": 30,
+      "unsupported_field_assertions": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "E3_001",
+      "family": "E3_resolution",
+      "baseline": "VALID_SNAPSHOT",
+      "proposed": "VALID_SNAPSHOT",
+      "expected_baseline": "VALID_SNAPSHOT",
+      "expected_proposed": "VALID_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 1590.755,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": true,
+          "value": "husky_01"
+        }
+      },
+      "resolution_actions": [],
+      "document_type": "robot_state",
+      "mode": "STRICT",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_002",
+      "family": "E3_resolution",
+      "baseline": "VALID_SNAPSHOT",
+      "proposed": "VALID_SNAPSHOT",
+      "expected_baseline": "VALID_SNAPSHOT",
+      "expected_proposed": "VALID_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 669.857,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": true,
+          "value": "husky_01"
+        }
+      },
+      "resolution_actions": [],
+      "document_type": "robot_state",
+      "mode": "ASSISTED",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_003",
+      "family": "E3_resolution",
+      "baseline": "VALID_SNAPSHOT",
+      "proposed": "VALID_SNAPSHOT",
+      "expected_baseline": "VALID_SNAPSHOT",
+      "expected_proposed": "VALID_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 689.941,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": true,
+          "value": "husky_01"
+        }
+      },
+      "resolution_actions": [],
+      "document_type": "robot_state",
+      "mode": "FLEXIBLE",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_004",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:subsystems.mobile_base.motion_state",
+        "REQUEST_SOURCE:subsystems.mobile_base.motion_state"
+      ],
+      "elapsed_ms": 307.409,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/subsystems/mobile_base/motion_state": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "subsystems.mobile_base.motion_state",
+          "action": "MARK_UNKNOWN",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not allow action",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "subsystems.mobile_base.motion_state",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "STRICT",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_005",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:subsystems.mobile_base.motion_state",
+        "REQUEST_SOURCE:subsystems.mobile_base.motion_state"
+      ],
+      "elapsed_ms": 302.953,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/subsystems/mobile_base/motion_state": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "subsystems.mobile_base.motion_state",
+          "action": "MARK_UNKNOWN",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not allow action",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "subsystems.mobile_base.motion_state",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "ASSISTED",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_006",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "VALID_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "VALID_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:subsystems.mobile_base.motion_state"
+      ],
+      "elapsed_ms": 304.388,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/subsystems/mobile_base/motion_state": {
+          "present": true,
+          "value": "UNKNOWN"
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "subsystems.mobile_base.motion_state",
+          "action": "MARK_UNKNOWN",
+          "outcome": "APPLIED",
+          "source": "SYSTEM_EXPLICIT_UNKNOWN",
+          "note": "Recorded unknown status; not a physical measurement",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "FLEXIBLE",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_007",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:subsystems.mobile_base.localization.status",
+        "REQUEST_SOURCE:subsystems.mobile_base.localization.status"
+      ],
+      "elapsed_ms": 324.333,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/subsystems/mobile_base/localization/status": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "subsystems.mobile_base.localization.status",
+          "action": "MARK_UNKNOWN",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not allow action",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "subsystems.mobile_base.localization.status",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "STRICT",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_008",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:subsystems.mobile_base.localization.status",
+        "REQUEST_SOURCE:subsystems.mobile_base.localization.status"
+      ],
+      "elapsed_ms": 315.917,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/subsystems/mobile_base/localization/status": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "subsystems.mobile_base.localization.status",
+          "action": "MARK_UNKNOWN",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not allow action",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "subsystems.mobile_base.localization.status",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "ASSISTED",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_009",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:subsystems.mobile_base.localization.status",
+        "REQUEST_SOURCE:subsystems.mobile_base.localization.pose"
+      ],
+      "elapsed_ms": 303.945,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/subsystems/mobile_base/localization/status": {
+          "present": true,
+          "value": "UNKNOWN"
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "subsystems.mobile_base.localization.status",
+          "action": "MARK_UNKNOWN",
+          "outcome": "APPLIED",
+          "source": "SYSTEM_EXPLICIT_UNKNOWN",
+          "note": "Recorded unknown status; not a physical measurement",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "subsystems.mobile_base.localization.pose",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "FLEXIBLE",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_010",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ENUM_DEFAULT:faults.status",
+        "MARK_UNKNOWN:faults.status",
+        "REQUEST_SOURCE:faults.status"
+      ],
+      "elapsed_ms": 332.155,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/faults/status": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "faults.status",
+          "action": "ENUM_DEFAULT",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not permit source method",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "faults.status",
+          "action": "MARK_UNKNOWN",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not allow action",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "faults.status",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "STRICT",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_011",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ENUM_DEFAULT:faults.status",
+        "MARK_UNKNOWN:faults.status",
+        "REQUEST_SOURCE:faults.status"
+      ],
+      "elapsed_ms": 309.559,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/faults/status": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "faults.status",
+          "action": "ENUM_DEFAULT",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not permit source method",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "faults.status",
+          "action": "MARK_UNKNOWN",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not allow action",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "faults.status",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "ASSISTED",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_012",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ENUM_DEFAULT:faults.status"
+      ],
+      "elapsed_ms": 302.077,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/faults/status": {
+          "present": true,
+          "value": "UNKNOWN"
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "faults.status",
+          "action": "ENUM_DEFAULT",
+          "outcome": "APPLIED",
+          "source": "ENUM_DEFAULT:UNKNOWN_FAULT_STATUS:config_sha256=03f6a4c71f30a145e1b0abbda6a895a80044121daa41b26d8c31b3efe02d4aa6",
+          "note": "Value supplied as candidate; must pass final validation",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "FLEXIBLE",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_013",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:power.status",
+        "REQUEST_SOURCE:power.status"
+      ],
+      "elapsed_ms": 302.285,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/power/status": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "power.status",
+          "action": "MARK_UNKNOWN",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not allow action",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "power.status",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "STRICT",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_014",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:power.status",
+        "REQUEST_SOURCE:power.status"
+      ],
+      "elapsed_ms": 306.831,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/power/status": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "power.status",
+          "action": "MARK_UNKNOWN",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not allow action",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "power.status",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "ASSISTED",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_015",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "VALID_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "VALID_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "MARK_UNKNOWN:power.status"
+      ],
+      "elapsed_ms": 295.907,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/power/status": {
+          "present": true,
+          "value": "UNKNOWN"
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "power.status",
+          "action": "MARK_UNKNOWN",
+          "outcome": "APPLIED",
+          "source": "SYSTEM_EXPLICIT_UNKNOWN",
+          "note": "Recorded unknown status; not a physical measurement",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "FLEXIBLE",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_016",
+      "family": "E3_resolution",
+      "baseline": "VALID_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "VALID_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "FILE_LOOKUP:status_message",
+        "TEMPLATE:status_message",
+        "CONSTANT:status_message"
+      ],
+      "elapsed_ms": 300.329,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/status_message": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "status_message",
+          "action": "FILE_LOOKUP",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not permit source method",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "status_message",
+          "action": "TEMPLATE",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not permit source method",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        },
+        {
+          "path": "status_message",
+          "action": "CONSTANT",
+          "outcome": "NOT_PERMITTED",
+          "source": "POLICY",
+          "note": "Mode does not permit source method",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "STRICT",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_017",
+      "family": "E3_resolution",
+      "baseline": "VALID_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "VALID_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "FILE_LOOKUP:status_message"
+      ],
+      "elapsed_ms": 302.289,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/status_message": {
+          "present": true,
+          "value": "Reviewed offline registry note"
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "status_message",
+          "action": "FILE_LOOKUP",
+          "outcome": "APPLIED",
+          "source": "FILE_LOOKUP:FILE_STATUS_MESSAGE:resolution_notes/status_message.json:sha256=5e0c09fbfe07ec3af755452e243113360cda7419f14470f42cc922b99714ab10:config_sha256=0bcf66bd18d690f4c6c7641b303a43b3087cd64866900e3278ec9229cf001343",
+          "note": "Value supplied as candidate; must pass final validation",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "ASSISTED",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_018",
+      "family": "E3_resolution",
+      "baseline": "VALID_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "VALID_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "FILE_LOOKUP:status_message"
+      ],
+      "elapsed_ms": 298.161,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/status_message": {
+          "present": true,
+          "value": "Reviewed offline registry note"
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "status_message",
+          "action": "FILE_LOOKUP",
+          "outcome": "APPLIED",
+          "source": "FILE_LOOKUP:FILE_STATUS_MESSAGE:resolution_notes/status_message.json:sha256=5e0c09fbfe07ec3af755452e243113360cda7419f14470f42cc922b99714ab10:config_sha256=0bcf66bd18d690f4c6c7641b303a43b3087cd64866900e3278ec9229cf001343",
+          "note": "Value supplied as candidate; must pass final validation",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "robot_state",
+      "mode": "FLEXIBLE",
+      "category": "legacy_robot_state"
+    },
+    {
+      "case_id": "E3_019",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:policy_set_id"
+      ],
+      "elapsed_ms": 935.326,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/policy_set_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "policy_set_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "issue_policies",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_020",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:policy_set_id"
+      ],
+      "elapsed_ms": 623.406,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/policy_set_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "policy_set_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "issue_policies",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_021",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:policy_set_id"
+      ],
+      "elapsed_ms": 614.361,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/policy_set_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "policy_set_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "issue_policies",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_022",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:policies"
+      ],
+      "elapsed_ms": 303.395,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/policies": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "policies",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "issue_policies",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_023",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:policies"
+      ],
+      "elapsed_ms": 305.383,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/policies": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "policies",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "issue_policies",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_024",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:policies"
+      ],
+      "elapsed_ms": 305.628,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/policies": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "policies",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "issue_policies",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_025",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:event_id"
+      ],
+      "elapsed_ms": 937.776,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/event_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "event_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "feedback",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_026",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:event_id"
+      ],
+      "elapsed_ms": 614.409,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/event_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "event_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "feedback",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_027",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:event_id"
+      ],
+      "elapsed_ms": 612.341,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/event_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "event_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "feedback",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_028",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:robot_id"
+      ],
+      "elapsed_ms": 951.425,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "robot_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "capabilities",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_029",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:robot_id"
+      ],
+      "elapsed_ms": 654.482,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "robot_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "capabilities",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_030",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:robot_id"
+      ],
+      "elapsed_ms": 636.328,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "robot_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "capabilities",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_031",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:profile_revision"
+      ],
+      "elapsed_ms": 328.416,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/profile_revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "profile_revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "capabilities",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_032",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:profile_revision"
+      ],
+      "elapsed_ms": 310.31,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/profile_revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "profile_revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "capabilities",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_033",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:profile_revision"
+      ],
+      "elapsed_ms": 317.803,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/profile_revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "profile_revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "capabilities",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_034",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:revision"
+      ],
+      "elapsed_ms": 956.363,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "semantic_zones",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_035",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:revision"
+      ],
+      "elapsed_ms": 624.514,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "semantic_zones",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_036",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:revision"
+      ],
+      "elapsed_ms": 654.949,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "semantic_zones",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_037",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:topology"
+      ],
+      "elapsed_ms": 311.226,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/topology": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "topology",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "semantic_zones",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_038",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:topology"
+      ],
+      "elapsed_ms": 307.75,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/topology": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "topology",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "semantic_zones",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_039",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:topology"
+      ],
+      "elapsed_ms": 310.941,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/topology": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "topology",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "semantic_zones",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_040",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:task_id"
+      ],
+      "elapsed_ms": 939.68,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/task_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "task_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_041",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:task_id"
+      ],
+      "elapsed_ms": 603.929,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/task_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "task_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_042",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:task_id"
+      ],
+      "elapsed_ms": 616.545,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/task_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "task_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_043",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:robot_id"
+      ],
+      "elapsed_ms": 310.673,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "robot_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_044",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:robot_id"
+      ],
+      "elapsed_ms": 303.123,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "robot_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_045",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:robot_id"
+      ],
+      "elapsed_ms": 300.077,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "robot_id",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_046",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:task_revision"
+      ],
+      "elapsed_ms": 295.778,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/task_revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "task_revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "STRICT",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "STRICT",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_047",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:task_revision"
+      ],
+      "elapsed_ms": 292.878,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/task_revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "task_revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "ASSISTED",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "ASSISTED",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_048",
+      "family": "E3_resolution",
+      "baseline": "REJECT_SNAPSHOT",
+      "proposed": "REJECT_SNAPSHOT",
+      "expected_baseline": "REJECT_SNAPSHOT",
+      "expected_proposed": "REJECT_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REQUEST_SOURCE:task_revision"
+      ],
+      "elapsed_ms": 297.344,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/task_revision": {
+          "present": false
+        }
+      },
+      "resolution_actions": [
+        {
+          "path": "task_revision",
+          "action": "REQUEST_SOURCE",
+          "outcome": "REQUIRED_SOURCE",
+          "source": "SOURCE_REQUIRED",
+          "note": "Obtain from a trusted source; not filled automatically",
+          "policy_mode": "FLEXIBLE",
+          "policy_origin": "GLOBAL_DEFAULT"
+        }
+      ],
+      "document_type": "task",
+      "mode": "FLEXIBLE",
+      "category": "abstention"
+    },
+    {
+      "case_id": "E3_049",
+      "family": "E3_resolution",
+      "baseline": "VALID_SNAPSHOT",
+      "proposed": "VALID_SNAPSHOT",
+      "expected_baseline": "VALID_SNAPSHOT",
+      "expected_proposed": "VALID_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 904.401,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/policy_set_id": {
+          "present": true,
+          "value": "issues_demo_001"
+        }
+      },
+      "resolution_actions": [],
+      "document_type": "issue_policies",
+      "mode": "ASSISTED",
+      "category": "control"
+    },
+    {
+      "case_id": "E3_050",
+      "family": "E3_resolution",
+      "baseline": "VALID_SNAPSHOT",
+      "proposed": "VALID_SNAPSHOT",
+      "expected_baseline": "VALID_SNAPSHOT",
+      "expected_proposed": "VALID_SNAPSHOT",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 930.68,
+      "runtime_admission": "NOT_ASSESSED",
+      "observed_paths": {
+        "/robot_id": {
+          "present": true,
+          "value": "husky_01"
+        }
+      },
+      "resolution_actions": [],
+      "document_type": "capabilities",
+      "mode": "ASSISTED",
+      "category": "control"
+    }
+  ]
+}

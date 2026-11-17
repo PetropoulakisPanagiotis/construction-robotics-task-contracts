@@ -1,0 +1,13 @@
+{
+  "case_id": "E2_005",
+  "scenario": "missing_transport_capability",
+  "changes": {
+    "capabilities": [
+      {
+        "op": "remove",
+        "path": "/capability_profiles/material_transport"
+      }
+    ]
+  },
+  "omit": []
+}

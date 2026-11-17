@@ -1,0 +1,9 @@
+version: 2
+document_type: robot_state
+schema_name: robot_state.schema.json
+# Only when a profile context declares one or more dynamic mounts.
+# No rule guesses attachment identity or reports EMPTY without an observation.
+rules:
+  attachments:
+    on_missing:
+      - {action: REQUEST_SOURCE}

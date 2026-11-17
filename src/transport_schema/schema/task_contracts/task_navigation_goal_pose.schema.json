@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_contracts/task_navigation_goal_pose.schema.json",
+  "title": "Navigation goal pose with a navigation verification rule reference",
+  "type": "object",
+  "properties": {
+    "frame_id": {
+      "$ref": "task_pose.schema.json#/properties/frame_id"
+    },
+    "position": {
+      "$ref": "task_pose.schema.json#/properties/position"
+    },
+    "orientation": {
+      "$ref": "task_pose.schema.json#/properties/orientation"
+    },
+    "navigation_verification_rule_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    }
+  },
+  "required": [
+    "frame_id",
+    "position",
+    "orientation",
+    "navigation_verification_rule_id"
+  ],
+  "additionalProperties": false
+}

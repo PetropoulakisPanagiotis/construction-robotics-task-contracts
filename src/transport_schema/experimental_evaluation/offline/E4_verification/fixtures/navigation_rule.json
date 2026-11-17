@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.3",
+  "verification_rule_id": "navigation_goal_example",
+  "task_type": "navigation",
+  "description": "Illustrative navigation checks shared by source and destination goals. Null tolerances are intentionally UNKNOWN; real admission must supply verified values.",
+  "completion": {
+    "rules": {
+      "goal_position": {
+        "enabled": true,
+        "tolerance_m": null,
+        "axes": "xy"
+      },
+      "goal_orientation": {
+        "enabled": false,
+        "tolerance_rad": null,
+        "comparison": "yaw"
+      },
+      "robot_stopped": {
+        "enabled": true,
+        "linear_tolerance_mps": null,
+        "angular_tolerance_radps": null,
+        "min_stable_duration_s": null
+      }
+    }
+  }
+}

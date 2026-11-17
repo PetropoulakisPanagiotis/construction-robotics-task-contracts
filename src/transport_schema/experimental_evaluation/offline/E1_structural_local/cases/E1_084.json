@@ -1,0 +1,14 @@
+{
+  "case_id": "E1_084",
+  "kind": "feedback",
+  "fixture": "feedback.json",
+  "scenario": "schema_missing_event_id",
+  "category": "schema_invalid",
+  "reason": "schema missing event id",
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/event_id"
+    }
+  ]
+}

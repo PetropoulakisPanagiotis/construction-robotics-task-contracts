@@ -1,0 +1,24 @@
+{
+  "case_id": "E1_091",
+  "kind": "issue_policies",
+  "fixture": "issue_policies.json",
+  "scenario": "local_repeated_first_issue_policy",
+  "category": "local_invalid",
+  "reason": "local repeated first issue policy",
+  "changes": [
+    {
+      "op": "append",
+      "path": "/policies",
+      "value": {
+        "issue_code": "NAV_BLOCKED",
+        "severity": "recoverable",
+        "response": "bounded_retry",
+        "max_retries": 2,
+        "timeout_s": 60,
+        "applies_to_task_types": [
+          "navigation"
+        ]
+      }
+    }
+  ]
+}

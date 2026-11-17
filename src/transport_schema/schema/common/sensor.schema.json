@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/sensor.schema.json",
+  "title": "Robot-mounted sensor with separate attachment and frame references",
+  "type": "object",
+  "properties": {
+    "sensor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mount": {
+      "type": "object",
+      "properties": {
+        "parent_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "parent_ref"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "artifact.schema.json"
+      },
+      "minItems": 0
+    },
+    "frames": {
+      "type": "object",
+      "properties": {
+        "sensor_frame_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sensor_frame_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "sensor_id",
+    "type",
+    "mount",
+    "frames"
+  ],
+  "additionalProperties": false
+}

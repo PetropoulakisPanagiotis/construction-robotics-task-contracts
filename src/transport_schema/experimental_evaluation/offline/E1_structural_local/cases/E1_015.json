@@ -1,0 +1,20 @@
+{
+  "case_id": "E1_015",
+  "scenario": "local_scaled_quaternion",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/subsystems/mobile_base/localization/pose/orientation",
+      "value": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 0.5
+      }
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "local_invalid",
+  "reason": "local scaled quaternion"
+}

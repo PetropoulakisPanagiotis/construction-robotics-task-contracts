@@ -1,0 +1,8 @@
+{
+  "event_id": "pose_at_navigation_arrival_01",
+  "phase": "completion",
+  "checkpoint": "navigation_arrival",
+  "check_id": "goal_position",
+  "provider_id": "REPLACE_WITH_AUTHENTICATED_PROVIDER_ID",
+  "method": "REPLACE_WITH_DECLARED_METHOD"
+}

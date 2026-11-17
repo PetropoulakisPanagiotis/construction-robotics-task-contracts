@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_016",
+  "scenario": "context_wrong_robot",
+  "changes": {
+    "operating_context": [
+      {
+        "op": "set",
+        "path": "/robot_id",
+        "value": "another_robot"
+      }
+    ]
+  },
+  "omit": []
+}

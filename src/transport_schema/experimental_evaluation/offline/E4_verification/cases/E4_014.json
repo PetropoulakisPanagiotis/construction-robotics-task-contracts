@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_014",
+  "scenario": "destination_position_fail",
+  "statuses": {
+    "destination_position": "FAIL"
+  }
+}

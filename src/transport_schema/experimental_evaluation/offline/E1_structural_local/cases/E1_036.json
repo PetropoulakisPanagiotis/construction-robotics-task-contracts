@@ -1,0 +1,35 @@
+{
+  "case_id": "E1_036",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "local_unknown_arm_supply_in_list",
+  "category": "local_invalid",
+  "reason": "local unknown arm supply in list",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/power_system/supply_connections",
+      "value": [
+        {
+          "consumer_ref": {
+            "kind": "subsystem",
+            "id": "base"
+          },
+          "power_source_ids": [
+            "primary_battery"
+          ]
+        },
+        {
+          "consumer_ref": {
+            "kind": "subsystem",
+            "id": "arm_01"
+          },
+          "power_source_ids": [
+            "primary_battery",
+            "missing_arm_supply"
+          ]
+        }
+      ]
+    }
+  ]
+}

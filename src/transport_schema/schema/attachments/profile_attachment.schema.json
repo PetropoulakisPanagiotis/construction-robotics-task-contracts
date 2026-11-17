@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "attachments/profile_attachment.schema.json",
+  "title": "Supported installed attachment variants",
+  "oneOf": [
+    {
+      "$ref": "flat_platform.schema.json"
+    },
+    {
+      "$ref": "bucket.schema.json"
+    },
+    {
+      "$ref": "profile_gripper.schema.json"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_050",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "valid_zone_revision",
+  "category": "valid",
+  "reason": "valid zone revision",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/revision",
+      "value": 2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "task_id": "transport_demo_001",
+  "task_revision": 4,
+  "execution_id": "exec_transport_001",
+  "robot_id": "husky_01",
+  "event_id": "nav_to_source_01",
+  "event_at": "2026-10-29T17:00:20Z",
+  "event_type": "stage",
+  "stage": "navigating",
+  "stage_state": "RUNNING",
+  "message": "navigating running",
+  "data": {
+    "goal_error": {
+      "position_error_m": 0.8,
+      "orientation_error_rad": 0.12,
+      "error_frame_id": "lab_f0_map",
+      "observed_at": "2026-10-29T17:00:20Z"
+    },
+    "navigation_target": "source"
+  }
+}

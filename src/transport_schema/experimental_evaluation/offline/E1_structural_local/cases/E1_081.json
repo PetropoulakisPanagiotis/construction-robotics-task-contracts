@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_081",
+  "kind": "feedback",
+  "fixture": "feedback.json",
+  "scenario": "valid_original_feedback",
+  "category": "valid",
+  "reason": "valid original feedback",
+  "changes": []
+}

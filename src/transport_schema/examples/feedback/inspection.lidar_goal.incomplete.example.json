@@ -1,0 +1,57 @@
+[
+  {
+    "schema_version": "2.1",
+    "task_id": "inspect_lidar_goal_demo",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_inspection_lidar_demo",
+    "event_id": "lidar_record_pending",
+    "event_at": "2026-10-30T08:00:07Z",
+    "event_type": "observation",
+    "stage": "acquiring_data",
+    "message": "Acquired point_cloud from primary_lidar (illustrative record)",
+    "data": {
+      "request_id": "capture_primary_lidar_point_cloud_01",
+      "sensor_ref": "primary_lidar",
+      "data_type": "point_cloud",
+      "uri": "evidence/lidar_record_example.bin",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "observed_at": "2026-10-30T08:00:07Z",
+      "evidence_id": "cloud_001"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "inspect_lidar_goal_demo",
+    "task_revision": 4,
+    "execution_id": "exec_inspection_lidar_demo",
+    "robot_id": "husky_01",
+    "event_id": "inspection_lidar_goal_incomplete_example_stage_arrived",
+    "event_type": "stage",
+    "stage": "navigating",
+    "stage_state": "COMPLETED",
+    "message": "navigating completed",
+    "event_at": "2026-10-30T08:00:05Z",
+    "data": {
+      "goal_error": {
+        "position_error_m": 0.02,
+        "orientation_error_rad": 0.01,
+        "error_frame_id": "lab_f0_map",
+        "observed_at": "2026-10-30T08:00:05Z"
+      }
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "inspect_lidar_goal_demo",
+    "task_revision": 4,
+    "execution_id": "exec_inspection_lidar_demo",
+    "robot_id": "husky_01",
+    "event_id": "inspection_lidar_goal_incomplete_example_stage_acquire",
+    "event_type": "stage",
+    "stage": "acquiring_data",
+    "stage_state": "COMPLETED",
+    "message": "acquiring_data completed",
+    "event_at": "2026-10-30T08:00:08Z"
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "attachments/carrier.schema.json",
+  "title": "Common carrier attachment properties",
+  "allOf": [
+    {
+      "$ref": "../common/physical_attachment.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "roles": {
+          "type": "array",
+          "contains": {
+            "const": "payload_carrier"
+          }
+        },
+        "carrier_properties": {
+          "type": "object",
+          "properties": {
+            "carrier_geometry": {
+              "type": "object",
+              "properties": {
+                "length_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "width_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "height_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "length_m",
+                "width_m",
+                "height_m"
+              ],
+              "additionalProperties": false
+            },
+            "payload_limits": {
+              "type": "object",
+              "properties": {
+                "max_total_payload_mass_kg": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "max_payload_envelope_m": {
+                  "type": "object",
+                  "properties": {
+                    "length": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "width": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "height": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "length",
+                    "width",
+                    "height"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "max_total_payload_mass_kg",
+                "max_payload_envelope_m"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "carrier_geometry",
+            "payload_limits"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "carrier_properties"
+      ]
+    }
+  ]
+}

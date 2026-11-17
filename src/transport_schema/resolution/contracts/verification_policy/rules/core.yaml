@@ -1,0 +1,13 @@
+version: 2
+document_type: verification_policy
+schema_name: verification_policy.schema.json
+rules:
+  schema_version:
+    on_missing:
+    - action: REQUEST_SOURCE
+  policy_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  policy_revision:
+    on_missing:
+    - action: REQUEST_SOURCE

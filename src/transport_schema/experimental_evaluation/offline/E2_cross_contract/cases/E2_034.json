@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_034",
+  "scenario": "destination_goal_wrong_frame_alt",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/destination/arrival_pose/frame_id",
+        "value": "floor_c_map"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L3"
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "profile_context/robot_state_profile_context.schema.json",
+  "title": "Robot state profile context (offline adapter)",
+  "description": "Offline profile-context projection v1.2. Lists functional subsystems and optional independently identified power sources; not a physical attestation or full robot profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "context_version",
+    "kind",
+    "robot_id",
+    "profile_revision",
+    "subsystems",
+    "dynamic_mounts"
+  ],
+  "properties": {
+    "context_version": {
+      "const": "1.2"
+    },
+    "kind": {
+      "const": "ROBOT_STATE_PROFILE_CONTEXT"
+    },
+    "robot_id": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "profile_revision": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "subsystems": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mobile_base",
+        "manipulators",
+        "grippers"
+      ],
+      "properties": {
+        "mobile_base": {
+          "type": "boolean"
+        },
+        "manipulators": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common/common.schema.json#/$defs/identifier"
+          }
+        },
+        "grippers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common/common.schema.json#/$defs/identifier"
+          }
+        }
+      }
+    },
+    "dynamic_mounts": {
+      "type": "array",
+      "description": "Only changeable mounts. Fixed equipment belongs in the registered profile and has no per-snapshot attachment entry.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mount_id",
+          "allowed_attachments"
+        ],
+        "properties": {
+          "mount_id": {
+            "$ref": "../common/common.schema.json#/$defs/identifier"
+          },
+          "allowed_attachments": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attachment_id"
+              ],
+              "properties": {
+                "attachment_id": {
+                  "$ref": "../common/common.schema.json#/$defs/identifier"
+                },
+                "gripper_id": {
+                  "$ref": "../common/common.schema.json#/$defs/identifier",
+                  "description": "Optional gripper subsystem ID whose runtime state is required only when this attachment is reported mounted."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "manipulator_joints": {
+      "type": "array",
+      "description": "Optional declared joint-name lists from the offline registered profile-context revision. These enable an explicitly requested completeness check; do not infer hardware configuration from runtime observations.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "manipulator_id",
+          "joint_names"
+        ],
+        "properties": {
+          "manipulator_id": {
+            "$ref": "../common/common.schema.json#/$defs/identifier"
+          },
+          "joint_names": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "../common/common.schema.json#/$defs/identifier"
+            }
+          }
+        }
+      }
+    },
+    "power_sources": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Optional declared monitored supplies. Absence means no registered power source identities in this adapter, not proof that the robot has no electrical power. Profiles with power sources must use unique power_id.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "power_id",
+          "supply_type"
+        ],
+        "properties": {
+          "power_id": {
+            "$ref": "../common/common.schema.json#/$defs/identifier"
+          },
+          "supply_type": {
+            "type": "string",
+            "enum": [
+              "BATTERY",
+              "EXTERNAL",
+              "OTHER"
+            ]
+          }
+        }
+      }
+    },
+    "supply_connections": {
+      "type": "array",
+      "description": "Optional exact projection of the full profile supply relationships. These links do not attest installed wiring or live power availability.",
+      "items": {
+        "$ref": "../common/power_supply_connection.schema.json"
+      }
+    }
+  }
+}

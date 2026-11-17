@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/check_ids.schema.json",
+  "title": "Shared check identifier vocabulary by capability (not proof of available evidence)",
+  "$defs": {
+    "slam": {
+      "type": "string",
+      "enum": [
+        "pose_timestamp_freshness",
+        "pose_covariance",
+        "sensor_time_synchronization",
+        "transform_freshness",
+        "map_consistency"
+      ]
+    },
+    "localization": {
+      "type": "string",
+      "enum": [
+        "pose_timestamp_freshness",
+        "pose_covariance",
+        "transform_freshness",
+        "localization_status"
+      ]
+    },
+    "mapping": {
+      "type": "string",
+      "enum": [
+        "map_revision",
+        "map_frame_registration",
+        "map_update_freshness"
+      ]
+    },
+    "navigation": {
+      "type": "string",
+      "enum": [
+        "goal_position",
+        "goal_orientation",
+        "robot_stopped"
+      ]
+    },
+    "material_transport": {
+      "type": "string",
+      "enum": [
+        "payload_presence",
+        "payload_quantity",
+        "payload_type",
+        "color",
+        "material",
+        "payload_in_transport_position",
+        "payload_secured",
+        "payload_absent_from_carrier_after_unloading",
+        "cosmetic_condition",
+        "payload_at_destination",
+        "destination_handover"
+      ]
+    },
+    "inspection": {
+      "type": "string",
+      "enum": [
+        "requested_data_present"
+      ]
+    },
+    "manipulation": {
+      "type": "string",
+      "enum": [
+        "ee_goal_position",
+        "ee_goal_orientation",
+        "joint_goal_reached"
+      ]
+    },
+    "grasping": {
+      "type": "string",
+      "enum": [
+        "gripper_state_freshness",
+        "gripper_position_reached",
+        "object_in_gripper"
+      ]
+    },
+    "payload_assessment": {
+      "type": "string",
+      "enum": [
+        "payload_presence",
+        "payload_quantity",
+        "payload_type",
+        "color",
+        "material",
+        "unit_dimensions",
+        "unit_mass",
+        "payload_hazard_class",
+        "payload_container_type",
+        "load_handling_unit",
+        "payload_carrier_compatibility",
+        "payload_in_transport_position",
+        "payload_secured",
+        "payload_absent_from_carrier_after_unloading"
+      ]
+    }
+  }
+}

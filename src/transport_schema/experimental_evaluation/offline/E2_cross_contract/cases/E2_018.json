@@ -1,0 +1,8 @@
+{
+  "case_id": "E2_018",
+  "scenario": "missing_profile",
+  "changes": {},
+  "omit": [
+    "profile"
+  ]
+}

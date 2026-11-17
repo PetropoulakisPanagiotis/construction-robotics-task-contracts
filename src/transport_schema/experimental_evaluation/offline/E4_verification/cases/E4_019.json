@@ -1,0 +1,13 @@
+{
+  "case_id": "E4_019",
+  "scenario": "wrong_execution_id",
+  "observation_changes": {
+    "delivery_payload": [
+      {
+        "op": "set",
+        "path": "/execution_id",
+        "value": "other_execution"
+      }
+    ]
+  }
+}

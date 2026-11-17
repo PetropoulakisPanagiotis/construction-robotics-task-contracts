@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_004",
+  "scenario": "schema_invalid_schema_version",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/schema_version",
+      "value": "1.0"
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema invalid schema version"
+}

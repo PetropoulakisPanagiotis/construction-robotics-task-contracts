@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot_state/attachments/attachment.schema.json",
+  "title": "Dynamic mount attachment observation",
+  "description": "State of one registered changeable mount. UNKNOWN is neither empty nor attached. The installed attachment is not a payload. A claimed attachment ID does not verify the locking mechanism.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mount_id",
+    "status"
+  ],
+  "properties": {
+    "mount_id": {
+      "$ref": "../../common/common.schema.json#/$defs/identifier"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ATTACHED",
+        "EMPTY",
+        "UNKNOWN"
+      ]
+    },
+    "attachment_id": {
+      "$ref": "../../common/common.schema.json#/$defs/identifier"
+    },
+    "observed_at": {
+      "$ref": "../../common/common.schema.json#/$defs/timestamp"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ATTACHED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "attachment_id"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "attachment_id"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ATTACHED",
+              "EMPTY"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "observed_at"
+        ]
+      }
+    }
+  ]
+}

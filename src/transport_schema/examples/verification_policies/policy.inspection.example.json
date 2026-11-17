@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.3",
+  "policy_id": "policy_inspect_demo_001",
+  "policy_revision": 1,
+  "requirements": [
+    {
+      "requirement_id": "req_01_requested_data_present",
+      "target": {
+        "kind": "inspection_request",
+        "request_id": "capture_payload_camera_rgb_01",
+        "check_id": "requested_data_present"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "inspection:capture_payload_camera_rgb_01",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_02_requested_data_present",
+      "target": {
+        "kind": "inspection_request",
+        "request_id": "capture_payload_camera_depth_02",
+        "check_id": "requested_data_present"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "inspection:capture_payload_camera_depth_02",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_03_requested_data_present",
+      "target": {
+        "kind": "inspection_request",
+        "request_id": "inspect_cargo",
+        "check_id": "requested_data_present"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "inspection:inspect_cargo",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "gate": "task_completion",
+      "requirements": [
+        "req_01_requested_data_present",
+        "req_02_requested_data_present",
+        "req_03_requested_data_present"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_030",
+  "scenario": "destination_zone_missing_extra",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/destination/zone_ref",
+        "value": "MISSING_ZONE_Y"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L3"
+}

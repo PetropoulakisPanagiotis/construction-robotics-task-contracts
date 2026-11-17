@@ -1,0 +1,170 @@
+{
+  "E1_structural_local": {
+    "cases": 100,
+    "baseline_reproduced": 100,
+    "proposed_expected_match": 100,
+    "baseline_reproduction_rate": 1.0,
+    "proposed_expected_match_rate": 1.0,
+    "median_case_ms": 5.201,
+    "max_case_ms": 324.257,
+    "evaluation_errors": [],
+    "disagreements": [],
+    "expected_rejections": 75,
+    "baseline_false_accepts": 50,
+    "proposed_false_accepts": 0,
+    "baseline_unknown_as_valid": 0,
+    "proposed_unknown_as_valid": 0,
+    "e1_detection": {
+      "valid_controls": 25,
+      "invalid_cases": 75,
+      "schema_invalid": 25,
+      "schema_valid_local_invalid": 50,
+      "baseline": {
+        "detected_invalid": 25,
+        "invalid_detection_rate": 0.3333,
+        "false_accepts": 50,
+        "false_acceptance_rate": 0.6667,
+        "false_rejects": 0,
+        "false_rejection_rate": 0.0
+      },
+      "proposed": {
+        "detected_invalid": 75,
+        "invalid_detection_rate": 1.0,
+        "false_accepts": 0,
+        "false_acceptance_rate": 0.0,
+        "false_rejects": 0,
+        "false_rejection_rate": 0.0
+      }
+    },
+    "e1_by_contract": {
+      "capabilities": {
+        "cases": 12,
+        "invalid": 8,
+        "baseline_detected": 1,
+        "proposed_detected": 8
+      },
+      "environment_resource": {
+        "cases": 10,
+        "invalid": 7,
+        "baseline_detected": 2,
+        "proposed_detected": 7
+      },
+      "feedback": {
+        "cases": 8,
+        "invalid": 5,
+        "baseline_detected": 2,
+        "proposed_detected": 5
+      },
+      "issue_policies": {
+        "cases": 4,
+        "invalid": 3,
+        "baseline_detected": 1,
+        "proposed_detected": 3
+      },
+      "robot_profile": {
+        "cases": 12,
+        "invalid": 8,
+        "baseline_detected": 2,
+        "proposed_detected": 8
+      },
+      "robot_state": {
+        "cases": 24,
+        "invalid": 23,
+        "baseline_detected": 12,
+        "proposed_detected": 23
+      },
+      "semantic_zones": {
+        "cases": 12,
+        "invalid": 8,
+        "baseline_detected": 1,
+        "proposed_detected": 8
+      },
+      "spatial_registration": {
+        "cases": 10,
+        "invalid": 7,
+        "baseline_detected": 2,
+        "proposed_detected": 7
+      },
+      "task": {
+        "cases": 8,
+        "invalid": 6,
+        "baseline_detected": 2,
+        "proposed_detected": 6
+      }
+    }
+  },
+  "E2_cross_contract": {
+    "cases": 50,
+    "baseline_reproduced": 50,
+    "proposed_expected_match": 50,
+    "baseline_reproduction_rate": 1.0,
+    "proposed_expected_match_rate": 1.0,
+    "median_case_ms": 1835.44,
+    "max_case_ms": 2760.022,
+    "evaluation_errors": [],
+    "disagreements": [],
+    "expected_rejections": 36,
+    "baseline_false_accepts": 36,
+    "proposed_false_accepts": 0,
+    "baseline_unknown_as_valid": 14,
+    "proposed_unknown_as_valid": 0,
+    "e2_screening": {
+      "incompatible_cases": 36,
+      "unresolved_cases": 14,
+      "l3_projection_is_standalone": false,
+      "l1_l2": {
+        "detected_incompatibilities": 0,
+        "false_accepts": 36,
+        "correct_unresolved": 0
+      },
+      "l3_diagnostic_projection": {
+        "detected_incompatibilities": 24,
+        "false_accepts": 0,
+        "correct_unresolved": 14
+      },
+      "l1_l4_full": {
+        "detected_incompatibilities": 36,
+        "false_accepts": 0,
+        "correct_unresolved": 14
+      }
+    }
+  },
+  "E3_resolution": {
+    "cases": 50,
+    "baseline_reproduced": 50,
+    "proposed_expected_match": 50,
+    "baseline_reproduction_rate": 1.0,
+    "proposed_expected_match_rate": 1.0,
+    "median_case_ms": 313.572,
+    "max_case_ms": 1590.755,
+    "evaluation_errors": [],
+    "disagreements": [],
+    "e3_resolution": {
+      "cases": 50,
+      "correct_candidate_and_snapshot": 50,
+      "abstention_cases": 30,
+      "correct_abstentions": 30,
+      "unsupported_field_assertions": 0
+    }
+  },
+  "E4_verification": {
+    "cases": 50,
+    "baseline_reproduced": 50,
+    "proposed_expected_match": 50,
+    "baseline_reproduction_rate": 1.0,
+    "proposed_expected_match_rate": 1.0,
+    "median_case_ms": 4.811,
+    "max_case_ms": 1511.631,
+    "evaluation_errors": [],
+    "disagreements": [],
+    "e4_outcomes": {
+      "gate_cases": 42,
+      "task_outcome_cases": 8,
+      "insufficient_evidence_cases": 44,
+      "reported_completed_for_insufficient_cases": 44,
+      "proposed_false_completion": 0,
+      "sufficient_assessment_cases": 6,
+      "correctly_accepted_sufficient": 6
+    }
+  }
+}

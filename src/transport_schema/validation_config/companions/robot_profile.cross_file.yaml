@@ -1,0 +1,5 @@
+# Explicit opt-in to required companion checks; no runtime admission.
+version: 1
+document_type: robot_profile
+required_companions:
+- capabilities

@@ -1,0 +1,9 @@
+# Optional example: not loaded automatically; callers must opt in.
+version: 1
+document_type: robot_state
+resolution_policy:
+  default: STRICT
+  overrides:
+    subsystems.mobile_base.motion_state: ASSISTED
+    subsystems.mobile_base.localization.status: FLEXIBLE
+    status_message: ASSISTED

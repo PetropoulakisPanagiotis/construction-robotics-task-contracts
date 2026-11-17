@@ -1,0 +1,17 @@
+# Missing source-owned references must be supplied, not guessed.
+version: 2
+document_type: capabilities
+schema_name: capabilities.schema.json
+rules:
+  robot_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  profile_revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  capability_revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  capability_profiles:
+    on_missing:
+    - action: REQUEST_SOURCE

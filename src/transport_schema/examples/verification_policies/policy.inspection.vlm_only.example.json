@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.3",
+  "policy_id": "policy_inspect_vlm_only_demo",
+  "policy_revision": 1,
+  "requirements": [
+    {
+      "requirement_id": "req_vlm_result",
+      "target": {
+        "kind": "inspection_request",
+        "request_id": "answer_cargo_question",
+        "check_id": "requested_data_present"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "inspection:answer_cargo_question",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "gate": "task_completion",
+      "requirements": [
+        "req_vlm_result"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    }
+  ]
+}

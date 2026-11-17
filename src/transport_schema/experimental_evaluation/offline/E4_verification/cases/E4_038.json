@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_038",
+  "scenario": "check_loading_type_missing",
+  "pathway": "gate",
+  "missing_checks": [
+    "loading_type"
+  ]
+}

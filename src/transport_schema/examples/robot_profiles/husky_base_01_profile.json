@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.12",
+  "profile_revision": "config_10_remove_observed_carrier",
+  "robot_id": "husky_base_01",
+  "identity": {
+    "robot_type": "mobile_robot",
+    "manufacturer": "Clearpath Robotics",
+    "model": "Husky UGV",
+    "physical_properties": {
+      "total_system_mass_kg": null,
+      "overall_dimensions_m": {
+        "length": null,
+        "width": null,
+        "height": null
+      }
+    }
+  },
+  "subsystems": {
+    "base": {
+      "type": "mobile_base",
+      "manufacturer": "Clearpath Robotics",
+      "model": "Husky UGV",
+      "drive_type": "skid_steer",
+      "artifacts": [
+        {
+          "kind": "controller_configuration",
+          "uri": "assets/config/control/base_control.yaml"
+        }
+      ],
+      "frames": {
+        "base_frame_id": null,
+        "footprint_frame_id": null
+      },
+      "mobility": {
+        "supported_terrain_types": [
+          "flat_floor",
+          "uneven_terrain"
+        ],
+        "unsupported_terrain_types": [
+          "stairs"
+        ]
+      }
+    }
+  },
+  "sensors": [
+    {
+      "sensor_id": "primary_lidar",
+      "type": "3d_lidar",
+      "manufacturer": "Ouster",
+      "model": null,
+      "mount": {
+        "parent_ref": "base"
+      },
+      "artifacts": [
+        {
+          "kind": "sensor_configuration",
+          "uri": "assets/config/sensors/primary_lidar.yaml"
+        },
+        {
+          "kind": "sensor_calibration",
+          "uri": "assets/calibration/primary_lidar_extrinsics.yaml"
+        }
+      ],
+      "frames": {
+        "sensor_frame_id": null
+      }
+    },
+    {
+      "sensor_id": "base_camera",
+      "type": "rgbd_camera",
+      "manufacturer": "Intel RealSense",
+      "model": "D455",
+      "mount": {
+        "parent_ref": "base"
+      },
+      "artifacts": [
+        {
+          "kind": "sensor_configuration",
+          "uri": "assets/config/sensors/base_camera.yaml"
+        },
+        {
+          "kind": "sensor_calibration",
+          "uri": "assets/calibration/base_camera.yaml"
+        }
+      ],
+      "frames": {
+        "sensor_frame_id": null
+      }
+    },
+    {
+      "sensor_id": "base_imu",
+      "type": "imu",
+      "manufacturer": null,
+      "model": null,
+      "mount": {
+        "parent_ref": "base"
+      },
+      "artifacts": [
+        {
+          "kind": "sensor_configuration",
+          "uri": "assets/config/sensors/base_imu.yaml"
+        },
+        {
+          "kind": "sensor_calibration",
+          "uri": "assets/calibration/base_imu.yaml",
+          "optional": true
+        }
+      ],
+      "frames": {
+        "sensor_frame_id": null
+      }
+    },
+    {
+      "sensor_id": "wheel_encoders",
+      "type": "wheel_encoder",
+      "manufacturer": null,
+      "model": null,
+      "mount": {
+        "parent_ref": "base"
+      },
+      "artifacts": [],
+      "frames": {
+        "sensor_frame_id": null
+      }
+    }
+  ],
+  "power_system": {
+    "description": "Declared battery and external-power hardware only; live charge, measured current and remaining-runtime estimates belong in robot state.",
+    "battery_packs": [
+      {
+        "battery_id": "primary_battery",
+        "description": "Example primary battery inventory entry; exact pack identity and electrical ratings require inspection or trusted records.",
+        "chemistry": null,
+        "nominal_voltage_v": null,
+        "rated_capacity_wh": null,
+        "usable_capacity_wh": null,
+        "rated_max_discharge_current_a": null
+      }
+    ],
+    "external_power_sources": []
+  },
+  "compute_systems": [
+    {
+      "compute_id": "onboard_computer_01",
+      "computer_name": "Primary onboard computer",
+      "hostname": null,
+      "description": "Logical processing host for declared capabilities; manufacturer, CPU, RAM, GPU and storage must be verified.",
+      "manufacturer": null,
+      "model": null,
+      "cpu": {
+        "name": null,
+        "manufacturer": null,
+        "model": null,
+        "architecture": null,
+        "physical_cores": null,
+        "logical_threads": null
+      },
+      "ram_gib": null,
+      "gpus": null,
+      "storage": null,
+      "artifacts": [],
+      "network_interfaces": [
+        {
+          "interface_name": null,
+          "connection_type": "unknown",
+          "network_name": null,
+          "ip_addresses": []
+        }
+      ]
+    }
+  ],
+  "base_motion_limits": {
+    "max_linear_velocity_mps": null,
+    "max_angular_velocity_radps": null,
+    "max_linear_acceleration_mps2": null,
+    "max_angular_acceleration_radps2": null,
+    "max_linear_deceleration_mps2": null,
+    "max_angular_deceleration_radps2": null,
+    "max_linear_jerk_mps3": null,
+    "max_angular_jerk_radps3": null
+  },
+  "artifacts": [
+    {
+      "kind": "robot_description",
+      "uri": "assets/description/husky.urdf.xacro"
+    },
+    {
+      "kind": "capability_profile",
+      "uri": "assets/capabilities/capabilities.json",
+      "revision": "cap_cfg_12_inspection_sources"
+    }
+  ],
+  "attachments": {
+    "husky_flat_platform_v1": {
+      "attachment_id": "husky_flat_platform_v1",
+      "type": "flat_platform",
+      "roles": [
+        "payload_carrier"
+      ],
+      "mount": {
+        "parent_ref": "base"
+      },
+      "carrier_properties": {
+        "carrier_geometry": {
+          "length_m": null,
+          "width_m": null,
+          "height_m": null
+        },
+        "payload_limits": {
+          "max_total_payload_mass_kg": null,
+          "max_payload_envelope_m": {
+            "length": null,
+            "width": null,
+            "height": null
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "schema_version": "2.1",
+    "event_id": "rgb_record_01",
+    "task_id": "inspect_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_inspection_001",
+    "event_at": "2026-10-29T17:01:00Z",
+    "event_type": "observation",
+    "stage": "acquiring_data",
+    "message": "RGB capture candidate: data presence verified only against bytes and digest",
+    "data": {
+      "request_id": "capture_payload_camera_rgb_01",
+      "sensor_ref": "payload_camera",
+      "data_type": "rgb",
+      "uri": "evidence/inspection_rgb.bin",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "observed_at": "2026-10-29T17:01:00Z",
+      "evidence_id": "rgb_001"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "event_id": "depth_record_01",
+    "task_id": "inspect_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_inspection_001",
+    "event_at": "2026-10-29T17:01:00.100Z",
+    "event_type": "observation",
+    "stage": "acquiring_data",
+    "message": "Depth capture candidate: actual evidence file/digest must be checked",
+    "data": {
+      "request_id": "capture_payload_camera_depth_02",
+      "sensor_ref": "payload_camera",
+      "data_type": "depth",
+      "uri": "evidence/inspection_depth.bin",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "observed_at": "2026-10-29T17:01:00.020Z",
+      "evidence_id": "depth_001"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "event_id": "vlm_result_01",
+    "task_id": "inspect_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_inspection_001",
+    "event_at": "2026-10-29T17:01:20Z",
+    "event_type": "observation",
+    "stage": "acquiring_data",
+    "message": "Illustrative VLM assessment, not verified physical condition",
+    "data": {
+      "request_id": "inspect_cargo",
+      "source_ref": "cargo_vlm",
+      "produced_at": "2026-10-29T17:01:19Z",
+      "input_evidence_refs": [
+        "rgb_001",
+        "depth_001"
+      ],
+      "outputs": [
+        {
+          "data_type": "string",
+          "payload": "Two cardboard boxes are visible."
+        },
+        {
+          "data_type": "image",
+          "evidence_ref": "vlm_image_001"
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "inspect_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_inspection_001",
+    "robot_id": "husky_01",
+    "event_id": "inspection_two_sources_example_stage_acquire",
+    "event_type": "stage",
+    "stage": "acquiring_data",
+    "stage_state": "COMPLETED",
+    "message": "acquiring_data completed",
+    "event_at": "2026-10-29T17:02:00Z"
+  }
+]

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zone extent (draft extension, standalone)",
+  "description": "Validate a single authoritative extent only. Coordinates are in the zone geometry_frame_id. Geometric validity requires additional checks. Illustrative geometry only; validation does not establish map registration, clearance or robot feasibility.",
+  "oneOf": [
+    {
+      "title": "2D polygon",
+      "type": "object",
+      "required": [
+        "geometry_type",
+        "footprint_xy_m"
+      ],
+      "properties": {
+        "geometry_type": {
+          "const": "polygon_2d"
+        },
+        "footprint_xy_m": {
+          "$ref": "#/$defs/xy_polygon"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "title": "Extruded polygon (2.5D)",
+      "type": "object",
+      "required": [
+        "geometry_type",
+        "footprint_xy_m",
+        "z_min_m",
+        "z_max_m"
+      ],
+      "properties": {
+        "geometry_type": {
+          "const": "extruded_polygon"
+        },
+        "footprint_xy_m": {
+          "$ref": "#/$defs/xy_polygon"
+        },
+        "z_min_m": {
+          "type": "number"
+        },
+        "z_max_m": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "title": "Closed triangular mesh volume (3D)",
+      "type": "object",
+      "required": [
+        "geometry_type",
+        "vertices_xyz_m",
+        "faces"
+      ],
+      "properties": {
+        "geometry_type": {
+          "const": "mesh_3d"
+        },
+        "vertices_xyz_m": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/xyz_point"
+          },
+          "minItems": 4
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/face"
+          },
+          "minItems": 4
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "xy_point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "xyz_point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "xy_polygon": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/xy_point"
+      },
+      "minItems": 3,
+      "description": "Ordered boundary vertices, no repeated closing point, no holes in this draft."
+    },
+    "face": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        }
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Outward-oriented triangle of zero-based indices into vertices_xyz_m."
+    }
+  },
+  "$id": "semantic_zones/zone_extent.schema.json"
+}

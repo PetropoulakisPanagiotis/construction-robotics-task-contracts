@@ -1,0 +1,73 @@
+# Backbone Information Contracts
+
+Revisioned information contracts, offline validation, information resolution, and evidence-based task outcome assessment for the Information Backbone for Robotic Construction (IBRC). The library does not command robots or replace robot-local safety.
+
+## Repository structure
+
+```text
+.
+├── docs/                   # Published documentation site and examples
+├── scripts/                # Supporting visualization utilities
+├── gui/                    # Local browser workbench and its tests
+├── src/
+│   └── transport_schema/  # Contracts package, schemas, fixtures, experiments, tests
+├── pyproject.toml          # Package and pytest configuration
+├── .gitignore
+└── README.md
+```
+
+The public Python import name remains `backbone_contracts`; only its source location changed. Contract schemas, examples, demo fixtures, local registry, resolution settings, test suite, and offline experimental evaluation remain together under `src/transport_schema/`.
+
+## Installation
+
+From the repository root (Python 3.10+):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test]'
+# Run the offline tests without auto-loading ROS 2 pytest plugins:
+bash scripts/test_contracts.sh -q
+```
+
+## Optional ROS 2 environment dependencies
+
+If the virtual environment can see ROS 2 Humble packages and `pip check` reports missing
+`jinja2` or `typeguard` for `generate-parameter-library-py`, install the optional helpers:
+
+```bash
+python -m pip install -e '.[ros-env]'
+python -m pip check
+```
+
+The `ros-env` extra installs Jinja2, typeguard, and lark. They are not dependencies of
+the standalone contract library. For the offline Backbone test suite, use
+`scripts/test_contracts.sh` to prevent automatic loading of unrelated ROS 2 pytest
+plugins. This is not a command for running ROS launch/integration tests.
+
+## Command-line validation
+
+```bash
+backbone-contract --help
+backbone-contract validate robot_state \
+  src/transport_schema/examples/robot_states/robot_state.husky_fixed.json
+```
+
+## Local GUI
+
+```bash
+python gui/server.py --port 8766
+```
+
+Open `http://127.0.0.1:8766/` in the local browser. The GUI binds only to localhost. Its demo documents are read from `src/transport_schema/demo/`.
+
+## Offline experiments
+
+```bash
+python -m experimental_evaluation.run --experiment all --strict
+bash scripts/test_contracts.sh -q gui/tests src/transport_schema/experimental_evaluation/test_offline.py
+```
+
+The frozen E1--E4 cases are under `src/transport_schema/experimental_evaluation/offline/`; evaluation reports are written to its `results/offline/` directory.
+
+For detailed contract semantics, safety limitations, and data examples, see [the contract library guide](src/transport_schema/README.md) and the [offline evaluation guide](src/transport_schema/experimental_evaluation/README.md). The [documentation website](docs/index.html) is independent of the local GUI.

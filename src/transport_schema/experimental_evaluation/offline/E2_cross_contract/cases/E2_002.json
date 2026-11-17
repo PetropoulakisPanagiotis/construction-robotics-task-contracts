@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_002",
+  "scenario": "robot_id_mismatch",
+  "changes": {
+    "profile": [
+      {
+        "op": "set",
+        "path": "/robot_id",
+        "value": "different_robot"
+      }
+    ]
+  },
+  "omit": []
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_006",
+  "scenario": "missing_source_zone",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/source/zone_ref",
+        "value": "ZONE_NOT_FOUND"
+      }
+    ]
+  },
+  "omit": []
+}

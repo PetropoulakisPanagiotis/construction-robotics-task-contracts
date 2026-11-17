@@ -1,0 +1,30 @@
+version: 1
+document_type: verification_policy
+schema_name: verification_policy.schema.json
+rule_modules:
+- verification_policy/core
+reviewed_inputs:
+  schema_version: Producer-owned; no synthetic value or implied verification
+  policy_id: Producer-owned; no synthetic value or implied verification
+  policy_revision: Producer-owned; no synthetic value or implied verification
+  gates: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  gates[].completion: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  gates[].gate: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  gates[].requirements: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].checkpoint: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].depends_on: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].handling: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].handling.level: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].required_verifiers: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].required_verifiers[].actor_id: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].required_verifiers[].robot_id: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].required_verifiers[].type: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].requirement_id: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].target: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].target.check_id: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].target.goal: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].target.kind: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].target.load_unit_id: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].target.phase: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  requirements[].target.request_id: Source-owned conditional verification data; request authoritative input, do not synthesize.

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.11",
+  "robot_id": "arm_inspection_only_01",
+  "profile_revision": "example_config_03_v654",
+  "capability_revision": "example_cap_04_inspection_sources",
+  "capability_profiles": {
+    "inspection": {
+      "description": "Sensor data acquisition only: requested RGB, depth or point-cloud data; no semantic analysis or condition verdict is implied.",
+      "compute_bindings": [
+        {
+          "compute_ref": "onboard_computer_01",
+          "roles": [
+            "inspection_processing_host"
+          ]
+        }
+      ],
+      "verification_support": {
+        "description": "Checks that requested sensor data records were returned; it does not verify scene semantics or physical conditions.",
+        "evidence_providers": [
+          {
+            "provider_id": "inspection_record_checker",
+            "method": "record_completeness_check",
+            "description": "Checks that each requested data type has a captured, execution-linked record; not a semantic inspection result.",
+            "supported_checks": [
+              "requested_data_present"
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "evidence_record_check"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "kind": "inspection_configuration",
+          "uri": "assets/config/inspection.yaml"
+        }
+      ],
+      "data_sources": [
+        {
+          "source_id": "inspection_camera",
+          "source_type": "sensor",
+          "sensor_refs": [
+            "inspection_camera"
+          ],
+          "output_types": [
+            "rgb"
+          ]
+        }
+      ]
+    }
+  }
+}

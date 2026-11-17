@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot_state/robot_state.schema.json",
+  "title": "Robot State v2.12 — map-independent localization observations",
+  "description": "Generic robot-state snapshot with at least one functional subsystem; each reported base, manipulator or gripper requires control_state. Optional top-level power; status and motion are independent; controller ENABLED is not task admission. STANDBY means healthy but not immediately execution-ready; READY does not grant task admission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "robot_id",
+    "profile_revision",
+    "sequence",
+    "timestamp",
+    "operational_state",
+    "subsystems",
+    "faults"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.12"
+    },
+    "robot_id": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "profile_revision": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "sequence": {
+      "$ref": "../common/common.schema.json#/$defs/sequence"
+    },
+    "timestamp": {
+      "$ref": "../common/common.schema.json#/$defs/timestamp"
+    },
+    "operational_state": {
+      "type": "string",
+      "enum": [
+        "STANDBY",
+        "READY",
+        "EXECUTING",
+        "PAUSED",
+        "FAULT",
+        "ESTOP",
+        "UNKNOWN"
+      ]
+    },
+    "status_message": {
+      "$ref": "../common/common.schema.json#/$defs/non_empty_string"
+    },
+    "subsystems": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mobile_base": {
+          "$ref": "subsystems/mobile_base.schema.json"
+        },
+        "manipulators": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "subsystems/manipulator.schema.json"
+          }
+        },
+        "grippers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "subsystems/gripper.schema.json"
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "power": {
+      "$ref": "power.schema.json",
+      "description": "Optional power report. Absence is not evidence that power is healthy or sufficient for any task."
+    },
+    "faults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "KNOWN",
+            "UNKNOWN"
+          ]
+        },
+        "active": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "severity"
+            ],
+            "properties": {
+              "code": {
+                "$ref": "../common/common.schema.json#/$defs/issue_code"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "WARNING",
+                  "ERROR",
+                  "CRITICAL"
+                ]
+              },
+              "message": {
+                "$ref": "../common/common.schema.json#/$defs/non_empty_string"
+              },
+              "subsystem_ref": {
+                "$ref": "../common/common.schema.json#/$defs/identifier"
+              }
+            }
+          }
+        },
+        "observed_at": {
+          "$ref": "../common/common.schema.json#/$defs/timestamp"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "KNOWN"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "active",
+              "observed_at"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "active"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "attachments": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Current status of declared runtime-changeable mounts only. Omit for a robot without dynamic mounts; when declared, profile context requires a report per mount. ATTACHED is a report, not proof of mechanical locking.",
+      "items": {
+        "$ref": "attachments/attachment.schema.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "E1_064",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "schema_missing_assets",
+  "category": "schema_invalid",
+  "reason": "schema missing assets",
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/assets"
+    }
+  ]
+}

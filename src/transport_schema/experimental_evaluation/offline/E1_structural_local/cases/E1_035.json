@@ -1,0 +1,34 @@
+{
+  "case_id": "E1_035",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "local_duplicate_consumer_connections",
+  "category": "local_invalid",
+  "reason": "local duplicate consumer connections",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/power_system/supply_connections",
+      "value": [
+        {
+          "consumer_ref": {
+            "kind": "subsystem",
+            "id": "base"
+          },
+          "power_source_ids": [
+            "primary_battery"
+          ]
+        },
+        {
+          "consumer_ref": {
+            "kind": "subsystem",
+            "id": "base"
+          },
+          "power_source_ids": [
+            "primary_battery"
+          ]
+        }
+      ]
+    }
+  ]
+}

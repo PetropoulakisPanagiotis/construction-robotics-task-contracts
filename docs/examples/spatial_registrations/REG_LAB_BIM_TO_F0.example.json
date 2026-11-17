@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "registration_id": "REG_LAB_BIM_TO_F0",
+  "revision": 1,
+  "source": {
+    "resource_type": "bim_model",
+    "resource_id": "LAB_BIM",
+    "resource_revision": "LAB_BIM_REV_01",
+    "frame_id": "bim_world"
+  },
+  "target": {
+    "resource_type": "environment_resource",
+    "resource_id": "ENV_LAB",
+    "resource_revision": 1,
+    "asset_id": "occupancy_2d",
+    "frame_id": "lab_f0_map"
+  },
+  "transform": {
+    "convention": "TARGET_FROM_SOURCE",
+    "translation_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "verification": {
+    "status": "PROPOSED",
+    "method": "illustrative_placeholder_not_measured",
+    "evidence_refs": []
+  }
+}

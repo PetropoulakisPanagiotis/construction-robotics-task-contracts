@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "attachments/bucket.schema.json",
+  "title": "Bucket attachment",
+  "allOf": [
+    {
+      "$ref": "carrier.schema.json"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "bucket"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

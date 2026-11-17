@@ -1,0 +1,52 @@
+{
+  "context_version": "1.2",
+  "kind": "ROBOT_STATE_PROFILE_CONTEXT",
+  "robot_id": "mobile_manipulator_demo",
+  "profile_revision": "config_01",
+  "subsystems": {
+    "mobile_base": true,
+    "manipulators": [
+      "arm_01"
+    ],
+    "grippers": []
+  },
+  "dynamic_mounts": [],
+  "power_sources": [
+    {
+      "power_id": "base_battery",
+      "supply_type": "BATTERY"
+    },
+    {
+      "power_id": "arm_battery",
+      "supply_type": "BATTERY"
+    }
+  ],
+  "manipulator_joints": [
+    {
+      "manipulator_id": "arm_01",
+      "joint_names": [
+        "joint_1"
+      ]
+    }
+  ],
+  "supply_connections": [
+    {
+      "consumer_ref": {
+        "kind": "subsystem",
+        "id": "base"
+      },
+      "power_source_ids": [
+        "base_battery"
+      ]
+    },
+    {
+      "consumer_ref": {
+        "kind": "subsystem",
+        "id": "arm_01"
+      },
+      "power_source_ids": [
+        "arm_battery"
+      ]
+    }
+  ]
+}

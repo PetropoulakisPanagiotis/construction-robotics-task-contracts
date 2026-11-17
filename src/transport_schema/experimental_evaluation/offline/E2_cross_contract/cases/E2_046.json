@@ -1,0 +1,9 @@
+{
+  "case_id": "E2_046",
+  "scenario": "missing_profile_companion_alternate",
+  "changes": {},
+  "omit": [
+    "profile"
+  ],
+  "mechanism": "L3"
+}

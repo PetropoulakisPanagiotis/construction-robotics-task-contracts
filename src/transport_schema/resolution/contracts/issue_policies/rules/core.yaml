@@ -1,0 +1,13 @@
+version: 2
+document_type: issue_policies
+schema_name: issue_policies.schema.json
+rules:
+  schema_version:
+    on_missing:
+    - action: REQUEST_SOURCE
+  policy_set_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  policies:
+    on_missing:
+    - action: REQUEST_SOURCE

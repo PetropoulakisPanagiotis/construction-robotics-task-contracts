@@ -1,0 +1,18 @@
+{
+  "case_id": "E1_080",
+  "kind": "spatial_registration",
+  "fixture": "spatial_registration.json",
+  "scenario": "local_rms_slightly_above_max",
+  "category": "local_invalid",
+  "reason": "local rms slightly above max",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/verification/metrics",
+      "value": {
+        "rms_position_error_m": 0.201,
+        "max_position_error_m": 0.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "E2_001": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_002": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ROBOT"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_003": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CAPABILITIES_ROBOT"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_004": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.PROFILE_REVISION"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_005": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CAPABILITY"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_006": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ZONE_UNKNOWN"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_007": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ZONE_UNKNOWN"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_008": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ZONE_OPERATION"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L4"
+  },
+  "E2_009": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ZONE_OPERATION"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L4"
+  },
+  "E2_010": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.GOAL_FRAME_MISMATCH"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_011": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.GOAL_FRAME_MISMATCH"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_012": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CARRIER_UNKNOWN"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_013": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.PAYLOAD_CAPACITY_EXCEEDED"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L4"
+  },
+  "E2_014": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.PAYLOAD_MASS"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L4"
+  },
+  "E2_015": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.PAYLOAD_LIMIT_UNKNOWN"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L4"
+  },
+  "E2_016": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CONTEXT_ROBOT"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_017": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CONTEXT_PROFILE"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_018": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.PROFILE_REQUIRED"
+    ],
+    "ground_truth_basis": "identity, reference, operation, map frame or declared capacity",
+    "mechanism": "L3"
+  },
+  "E2_019": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ROBOT"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_020": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CAPABILITIES_ROBOT"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_021": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.PROFILE_REVISION"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_022": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CONTEXT_ROBOT"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_023": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CONTEXT_PROFILE"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_024": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CONTEXT_ZONE"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  },
+  "E2_025": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CONTEXT_ZONE"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  },
+  "E2_026": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CONTEXT_ZONE"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  },
+  "E2_027": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CARRIER_UNKNOWN"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_028": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CARRIER_UNKNOWN"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_029": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ZONE_UNKNOWN"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_030": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ZONE_UNKNOWN"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_031": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ZONE_OPERATION"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  },
+  "E2_032": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.ZONE_OPERATION"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  },
+  "E2_033": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.GOAL_FRAME_MISMATCH"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_034": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.GOAL_FRAME_MISMATCH"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_035": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CROSS_MAP_TRANSITION_UNSUPPORTED"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  },
+  "E2_036": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.CAPABILITY"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_037": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.PAYLOAD_CAPACITY_EXCEEDED"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; Illustrative carrier limit, not Husky hardware rating",
+    "mechanism": "L4"
+  },
+  "E2_038": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.PAYLOAD_CAPACITY_EXCEEDED"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; Illustrative carrier limit, not Husky hardware rating",
+    "mechanism": "L4"
+  },
+  "E2_039": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.PAYLOAD_CAPACITY_EXCEEDED"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; Illustrative carrier limit, not Husky hardware rating",
+    "mechanism": "L4"
+  },
+  "E2_040": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.PAYLOAD_CAPACITY_EXCEEDED"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; Illustrative carrier limit, not Husky hardware rating",
+    "mechanism": "L4"
+  },
+  "E2_041": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; Illustrative carrier limit, not Husky hardware rating",
+    "mechanism": "L4"
+  },
+  "E2_042": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; Illustrative carrier limit, not Husky hardware rating",
+    "mechanism": "L4"
+  },
+  "E2_043": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; Illustrative carrier limit, not Husky hardware rating",
+    "mechanism": "L4"
+  },
+  "E2_044": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.PAYLOAD_MASS"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  },
+  "E2_045": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.PAYLOAD_LIMIT_UNKNOWN"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  },
+  "E2_046": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.PROFILE_REQUIRED"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_047": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.CAPABILITIES_REQUIRED"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_048": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.ZONES_REQUIRED"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_049": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.CONTEXT_MISSING"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L3"
+  },
+  "E2_050": {
+    "baseline": "VALID",
+    "proposed": "REVIEW_REQUIRED",
+    "required_findings": [
+      "TASK.PAYLOAD_LIMIT_UNKNOWN"
+    ],
+    "ground_truth_basis": "Controlled individual contract references, declared permissions or illustrative static limits; ",
+    "mechanism": "L4"
+  }
+}

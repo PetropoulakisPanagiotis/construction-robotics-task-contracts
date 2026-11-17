@@ -1,0 +1,26 @@
+# Missing source/target/transform/evidence are never fabricated.
+version: 2
+document_type: spatial_registration
+schema_name: spatial_registration.schema.json
+rules:
+  schema_version:
+    on_missing:
+    - action: REQUEST_SOURCE
+  registration_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  source:
+    on_missing:
+    - action: REQUEST_SOURCE
+  target:
+    on_missing:
+    - action: REQUEST_SOURCE
+  transform:
+    on_missing:
+    - action: REQUEST_SOURCE
+  verification:
+    on_missing:
+    - action: REQUEST_SOURCE

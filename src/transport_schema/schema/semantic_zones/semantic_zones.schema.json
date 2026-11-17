@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "semantic_zones/semantic_zones.schema.json",
+  "title": "Semantic topology and operational zones (draft example)",
+  "description": "BOT-style labels, frame-bound geometry-source identity and zone permissions. No ontology entailment, registration or permission proof.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "revision",
+    "validated",
+    "topology",
+    "zones"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "5.3-draft"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "validated": {
+      "type": "boolean"
+    },
+    "topology": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/topology_node"
+      }
+    },
+    "zones": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/zone"
+      }
+    },
+    "bim_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_ref",
+        "revision_ref",
+        "frame_id"
+      ],
+      "properties": {
+        "model_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "revision_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "topology_node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "contains_refs"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "bot:Site",
+            "bot:Building",
+            "bot:Storey",
+            "bot:Space",
+            "bot:Zone"
+          ]
+        },
+        "contains_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "bim_entity_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "room_functions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "environment_characteristics": {
+          "$ref": "#/$defs/environment_characteristics"
+        }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "allowed_operations",
+        "extent",
+        "topology_ref",
+        "geometry_frame_id",
+        "geometry_resource_ref"
+      ],
+      "properties": {
+        "class": {
+          "const": "bot:Zone"
+        },
+        "allowed_operations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "loading",
+              "unloading",
+              "inspection",
+              "transit"
+            ]
+          }
+        },
+        "extent": {
+          "$ref": "zone_extent.schema.json"
+        },
+        "topology_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "geometry_frame_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry_resource_ref": {
+          "$ref": "../spatial_registration/spatial_registration.schema.json#/$defs/endpoint"
+        }
+      }
+    },
+    "environment_characteristics": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "setting": {
+          "enum": [
+            "indoor",
+            "outdoor",
+            "mixed"
+          ]
+        },
+        "terrain_types": {
+          "$ref": "../common/terrain_types.schema.json#/$defs/terrain_list"
+        },
+        "surface_materials": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

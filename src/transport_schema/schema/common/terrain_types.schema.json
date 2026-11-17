@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/terrain_types.schema.json",
+  "title": "Terrain categories (declaration, not experimental verification)",
+  "$defs": {
+    "terrain_type": {
+      "type": "string",
+      "enum": [
+        "flat_floor",
+        "uneven_terrain",
+        "sloped_floor",
+        "stairs"
+      ]
+    },
+    "terrain_list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/terrain_type"
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    }
+  }
+}

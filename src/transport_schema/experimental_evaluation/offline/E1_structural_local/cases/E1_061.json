@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_061",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "valid_original_resource",
+  "category": "valid",
+  "reason": "valid original resource",
+  "changes": []
+}

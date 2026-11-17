@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_011",
+  "scenario": "delivery_handover_fail",
+  "statuses": {
+    "delivery_handover": "FAIL"
+  }
+}

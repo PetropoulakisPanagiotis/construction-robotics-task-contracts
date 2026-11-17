@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operating_context/robot_operating_context.schema.json",
+  "title": "Separately revisioned robot operating context",
+  "description": "Declared rooms/zones only; current permissions and physical admission require runtime checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "robot_id",
+    "profile_revision",
+    "revision",
+    "allowed_room_refs",
+    "authorized_zone_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "robot_id": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "profile_revision": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "revision": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "allowed_room_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "authorized_zone_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

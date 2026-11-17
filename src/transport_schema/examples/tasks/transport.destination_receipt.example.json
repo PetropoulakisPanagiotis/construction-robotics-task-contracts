@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.8",
+  "task_revision": 4,
+  "robot_id": "husky_01",
+  "issue_policy_set_id": "issues_demo_001",
+  "task_id": "transport_destination_receipt_demo_001",
+  "task_type": "transport",
+  "load_handling_mode": "human_assisted",
+  "destination_receipt_required": true,
+  "source": {
+    "zone_ref": "MATERIAL_ZONE_00",
+    "arrival_pose": {
+      "frame_id": "lab_f0_map",
+      "position": {
+        "x": 2.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      "orientation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "navigation_verification_rule_id": "navigation_goal_example"
+    }
+  },
+  "destination": {
+    "zone_ref": "MATERIAL_ZONE_W12",
+    "arrival_pose": {
+      "frame_id": "lab_f0_map",
+      "position": {
+        "x": 8.4,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "orientation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "navigation_verification_rule_id": "navigation_goal_example"
+    }
+  },
+  "payload": {
+    "payload_id": "bricks_001",
+    "carrier_ref": "husky_flat_platform_v1",
+    "load_units": [
+      {
+        "load_unit_id": "bricks_unit_01",
+        "category": "material",
+        "type": "brick",
+        "quantity": 2,
+        "color": "red",
+        "verification_rule_id": "transport_destination_receipt_example"
+      }
+    ],
+    "total_mass_kg": null,
+    "retention": {
+      "method": "straps",
+      "description": "Declared strap plan; not verified by appearance",
+      "confirmation_required": true
+    }
+  },
+  "verification_policy_ref": {
+    "policy_id": "policy_transport_destination_receipt_demo_001",
+    "policy_revision": 1
+  }
+}

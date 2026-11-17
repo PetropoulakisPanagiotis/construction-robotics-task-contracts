@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_057",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "local_invalid_extrusion_heights",
+  "category": "local_invalid",
+  "reason": "local invalid extrusion heights",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/zones/MATERIAL_ZONE_W12/extent/z_min_m",
+      "value": 3.0
+    }
+  ]
+}

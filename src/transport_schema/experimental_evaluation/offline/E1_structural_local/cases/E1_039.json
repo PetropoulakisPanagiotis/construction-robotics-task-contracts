@@ -1,0 +1,32 @@
+{
+  "case_id": "E1_039",
+  "kind": "capabilities",
+  "fixture": "capabilities.json",
+  "scenario": "valid_simple_footprint",
+  "category": "valid",
+  "reason": "valid simple footprint",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/capability_profiles/navigation/navigation_footprint/polygon_xy_m",
+      "value": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

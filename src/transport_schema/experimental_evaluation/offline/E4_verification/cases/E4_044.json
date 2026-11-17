@@ -1,0 +1,6 @@
+{
+  "case_id": "E4_044",
+  "scenario": "missing_feedback",
+  "pathway": "outcome",
+  "feedback_omit_all": true
+}

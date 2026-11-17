@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_048",
+  "kind": "capabilities",
+  "fixture": "capabilities.json",
+  "scenario": "local_transport_self_dependency",
+  "category": "local_invalid",
+  "reason": "local transport self dependency",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/capability_profiles/material_transport/requires_capabilities",
+      "value": [
+        "material_transport"
+      ]
+    }
+  ]
+}

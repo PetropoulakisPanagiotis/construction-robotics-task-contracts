@@ -1,0 +1,6 @@
+{
+  "case_id": "E4_045",
+  "scenario": "missing_last_event",
+  "pathway": "outcome",
+  "feedback_remove_index": -1
+}

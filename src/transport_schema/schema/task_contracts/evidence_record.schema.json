@@ -1,0 +1,800 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_contracts/evidence_record.schema.json",
+  "title": "Execution-linked evidence, separate from task feedback",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "task_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "execution_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "robot_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "event_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_type": {
+      "enum": [
+        "pose",
+        "motion",
+        "sensor_record",
+        "delivery_receipt",
+        "issue_resolution",
+        "human_decision",
+        "acquisition_interval"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "navigating",
+        "loading",
+        "unloading",
+        "acquiring_data"
+      ]
+    },
+    "provider_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pose": {
+      "$ref": "task_pose.schema.json"
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "linear_mps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "angular_radps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stable_duration_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "linear_mps",
+        "angular_radps",
+        "stable_duration_s"
+      ],
+      "additionalProperties": false
+    },
+    "sensor_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "data_type": {
+      "enum": [
+        "rgb",
+        "depth",
+        "point_cloud"
+      ]
+    },
+    "uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "issue_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "resolution": {
+      "enum": [
+        "RESOLVED",
+        "UNRESOLVED"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "APPROVE",
+        "REJECT"
+      ]
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "payload_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "destination_zone_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "load_unit_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      }
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "capture_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capture_ended_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "task_id",
+    "task_revision",
+    "execution_id",
+    "robot_id",
+    "event_at",
+    "event_type",
+    "captured_at"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "event_type": {
+          "const": "pose"
+        }
+      },
+      "required": [
+        "pose"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "provider_id"
+            ]
+          },
+          {
+            "required": [
+              "motion"
+            ]
+          },
+          {
+            "required": [
+              "sensor_ref"
+            ]
+          },
+          {
+            "required": [
+              "data_type"
+            ]
+          },
+          {
+            "required": [
+              "uri"
+            ]
+          },
+          {
+            "required": [
+              "sha256"
+            ]
+          },
+          {
+            "required": [
+              "issue_id"
+            ]
+          },
+          {
+            "required": [
+              "resolution"
+            ]
+          },
+          {
+            "required": [
+              "decision"
+            ]
+          },
+          {
+            "required": [
+              "actor_id"
+            ]
+          },
+          {
+            "required": [
+              "payload_id"
+            ]
+          },
+          {
+            "required": [
+              "destination_zone_ref"
+            ]
+          },
+          {
+            "required": [
+              "load_unit_ids"
+            ]
+          },
+          {
+            "required": [
+              "request_id"
+            ]
+          },
+          {
+            "required": [
+              "capture_started_at"
+            ]
+          },
+          {
+            "required": [
+              "capture_ended_at"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "properties": {
+        "event_type": {
+          "const": "motion"
+        }
+      },
+      "required": [
+        "motion"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "provider_id"
+            ]
+          },
+          {
+            "required": [
+              "pose"
+            ]
+          },
+          {
+            "required": [
+              "sensor_ref"
+            ]
+          },
+          {
+            "required": [
+              "data_type"
+            ]
+          },
+          {
+            "required": [
+              "uri"
+            ]
+          },
+          {
+            "required": [
+              "sha256"
+            ]
+          },
+          {
+            "required": [
+              "issue_id"
+            ]
+          },
+          {
+            "required": [
+              "resolution"
+            ]
+          },
+          {
+            "required": [
+              "decision"
+            ]
+          },
+          {
+            "required": [
+              "actor_id"
+            ]
+          },
+          {
+            "required": [
+              "payload_id"
+            ]
+          },
+          {
+            "required": [
+              "destination_zone_ref"
+            ]
+          },
+          {
+            "required": [
+              "load_unit_ids"
+            ]
+          },
+          {
+            "required": [
+              "request_id"
+            ]
+          },
+          {
+            "required": [
+              "capture_started_at"
+            ]
+          },
+          {
+            "required": [
+              "capture_ended_at"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "properties": {
+        "event_type": {
+          "const": "sensor_record"
+        }
+      },
+      "required": [
+        "sensor_ref",
+        "data_type",
+        "uri",
+        "sha256"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "stage"
+            ]
+          },
+          {
+            "required": [
+              "provider_id"
+            ]
+          },
+          {
+            "required": [
+              "pose"
+            ]
+          },
+          {
+            "required": [
+              "motion"
+            ]
+          },
+          {
+            "required": [
+              "issue_id"
+            ]
+          },
+          {
+            "required": [
+              "resolution"
+            ]
+          },
+          {
+            "required": [
+              "decision"
+            ]
+          },
+          {
+            "required": [
+              "actor_id"
+            ]
+          },
+          {
+            "required": [
+              "payload_id"
+            ]
+          },
+          {
+            "required": [
+              "destination_zone_ref"
+            ]
+          },
+          {
+            "required": [
+              "load_unit_ids"
+            ]
+          },
+          {
+            "required": [
+              "request_id"
+            ]
+          },
+          {
+            "required": [
+              "capture_started_at"
+            ]
+          },
+          {
+            "required": [
+              "capture_ended_at"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "properties": {
+        "event_type": {
+          "const": "delivery_receipt"
+        },
+        "stage": {
+          "const": "unloading"
+        }
+      },
+      "required": [
+        "stage",
+        "payload_id",
+        "destination_zone_ref",
+        "actor_id",
+        "load_unit_ids"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "provider_id"
+            ]
+          },
+          {
+            "required": [
+              "pose"
+            ]
+          },
+          {
+            "required": [
+              "motion"
+            ]
+          },
+          {
+            "required": [
+              "sensor_ref"
+            ]
+          },
+          {
+            "required": [
+              "data_type"
+            ]
+          },
+          {
+            "required": [
+              "uri"
+            ]
+          },
+          {
+            "required": [
+              "sha256"
+            ]
+          },
+          {
+            "required": [
+              "issue_id"
+            ]
+          },
+          {
+            "required": [
+              "resolution"
+            ]
+          },
+          {
+            "required": [
+              "decision"
+            ]
+          },
+          {
+            "required": [
+              "request_id"
+            ]
+          },
+          {
+            "required": [
+              "capture_started_at"
+            ]
+          },
+          {
+            "required": [
+              "capture_ended_at"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "properties": {
+        "event_type": {
+          "const": "issue_resolution"
+        }
+      },
+      "required": [
+        "issue_id",
+        "resolution",
+        "actor_id"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "stage"
+            ]
+          },
+          {
+            "required": [
+              "provider_id"
+            ]
+          },
+          {
+            "required": [
+              "pose"
+            ]
+          },
+          {
+            "required": [
+              "motion"
+            ]
+          },
+          {
+            "required": [
+              "sensor_ref"
+            ]
+          },
+          {
+            "required": [
+              "data_type"
+            ]
+          },
+          {
+            "required": [
+              "uri"
+            ]
+          },
+          {
+            "required": [
+              "sha256"
+            ]
+          },
+          {
+            "required": [
+              "decision"
+            ]
+          },
+          {
+            "required": [
+              "payload_id"
+            ]
+          },
+          {
+            "required": [
+              "destination_zone_ref"
+            ]
+          },
+          {
+            "required": [
+              "load_unit_ids"
+            ]
+          },
+          {
+            "required": [
+              "request_id"
+            ]
+          },
+          {
+            "required": [
+              "capture_started_at"
+            ]
+          },
+          {
+            "required": [
+              "capture_ended_at"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "properties": {
+        "event_type": {
+          "const": "human_decision"
+        }
+      },
+      "required": [
+        "issue_id",
+        "decision",
+        "actor_id"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "stage"
+            ]
+          },
+          {
+            "required": [
+              "provider_id"
+            ]
+          },
+          {
+            "required": [
+              "pose"
+            ]
+          },
+          {
+            "required": [
+              "motion"
+            ]
+          },
+          {
+            "required": [
+              "sensor_ref"
+            ]
+          },
+          {
+            "required": [
+              "data_type"
+            ]
+          },
+          {
+            "required": [
+              "uri"
+            ]
+          },
+          {
+            "required": [
+              "sha256"
+            ]
+          },
+          {
+            "required": [
+              "resolution"
+            ]
+          },
+          {
+            "required": [
+              "payload_id"
+            ]
+          },
+          {
+            "required": [
+              "destination_zone_ref"
+            ]
+          },
+          {
+            "required": [
+              "load_unit_ids"
+            ]
+          },
+          {
+            "required": [
+              "request_id"
+            ]
+          },
+          {
+            "required": [
+              "capture_started_at"
+            ]
+          },
+          {
+            "required": [
+              "capture_ended_at"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "properties": {
+        "event_type": {
+          "const": "acquisition_interval"
+        }
+      },
+      "required": [
+        "request_id",
+        "sensor_ref",
+        "data_type",
+        "uri",
+        "sha256",
+        "capture_started_at",
+        "capture_ended_at"
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "stage"
+            ]
+          },
+          {
+            "required": [
+              "provider_id"
+            ]
+          },
+          {
+            "required": [
+              "pose"
+            ]
+          },
+          {
+            "required": [
+              "motion"
+            ]
+          },
+          {
+            "required": [
+              "issue_id"
+            ]
+          },
+          {
+            "required": [
+              "resolution"
+            ]
+          },
+          {
+            "required": [
+              "decision"
+            ]
+          },
+          {
+            "required": [
+              "actor_id"
+            ]
+          },
+          {
+            "required": [
+              "payload_id"
+            ]
+          },
+          {
+            "required": [
+              "destination_zone_ref"
+            ]
+          },
+          {
+            "required": [
+              "load_unit_ids"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

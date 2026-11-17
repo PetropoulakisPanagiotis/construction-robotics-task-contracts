@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_037",
+  "kind": "capabilities",
+  "fixture": "capabilities.json",
+  "scenario": "valid_original_capabilities",
+  "category": "valid",
+  "reason": "valid original capabilities",
+  "changes": []
+}

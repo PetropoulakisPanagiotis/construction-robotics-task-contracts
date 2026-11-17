@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_016",
+  "scenario": "local_stopped_linear_moving",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/subsystems/mobile_base/velocity/linear_x_mps",
+      "value": 1.0
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "local_invalid",
+  "reason": "local stopped linear moving"
+}

@@ -1,0 +1,282 @@
+{
+  "E4_001": {
+    "baseline": "COMPLETED",
+    "proposed": "READY",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_002": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_003": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_004": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_005": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_006": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_007": {
+    "baseline": "COMPLETED",
+    "proposed": "READY_WITH_WARNINGS",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_008": {
+    "baseline": "COMPLETED",
+    "proposed": "READY_WITH_WARNINGS",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_009": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_010": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_011": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_012": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_013": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_014": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_015": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_016": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_017": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_018": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_019": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_020": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "controlled PASS/FAIL/UNKNOWN assessments and simulated provenance; not physical ground truth"
+  },
+  "E4_021": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_022": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_023": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_024": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "Non-blocking or review-level missing assessment remains REVIEW_REQUIRED rather than a hard failure",
+    "pathway": "gate"
+  },
+  "E4_025": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_026": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_027": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_028": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_029": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_030": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_031": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_032": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "Non-blocking or review-level missing assessment remains REVIEW_REQUIRED rather than a hard failure",
+    "pathway": "gate"
+  },
+  "E4_033": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_034": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_035": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_036": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_037": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_038": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "Non-blocking or review-level missing assessment remains REVIEW_REQUIRED rather than a hard failure",
+    "pathway": "gate"
+  },
+  "E4_039": {
+    "baseline": "COMPLETED",
+    "proposed": "BLOCKED",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_040": {
+    "baseline": "COMPLETED",
+    "proposed": "READY",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_041": {
+    "baseline": "COMPLETED",
+    "proposed": "READY_WITH_WARNINGS",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_042": {
+    "baseline": "COMPLETED",
+    "proposed": "READY_WITH_WARNINGS",
+    "ground_truth_basis": "Predeclared simulated check and trusted-evidence conditions; physical verification not measured",
+    "pathway": "gate"
+  },
+  "E4_043": {
+    "baseline": "COMPLETED",
+    "proposed": "REPORTED_COMPLETE_UNVERIFIED",
+    "ground_truth_basis": "Synthetic complete reports with withheld or inconsistent lifecycle evidence; full TaskOutcomeEvaluator, not trusted robot proof",
+    "pathway": "outcome"
+  },
+  "E4_044": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "Predeclared synthetic feedback lacks complete, valid matching execution stages; evaluation cannot claim verified completion",
+    "pathway": "outcome"
+  },
+  "E4_045": {
+    "baseline": "COMPLETED",
+    "proposed": "IN_PROGRESS",
+    "ground_truth_basis": "Predeclared synthetic feedback lacks complete, valid matching execution stages; evaluation cannot claim verified completion",
+    "pathway": "outcome"
+  },
+  "E4_046": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "Predeclared synthetic feedback lacks complete, valid matching execution stages; evaluation cannot claim verified completion",
+    "pathway": "outcome"
+  },
+  "E4_047": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "Predeclared synthetic feedback lacks complete, valid matching execution stages; evaluation cannot claim verified completion",
+    "pathway": "outcome"
+  },
+  "E4_048": {
+    "baseline": "COMPLETED",
+    "proposed": "REVIEW_REQUIRED",
+    "ground_truth_basis": "Predeclared synthetic feedback lacks complete, valid matching execution stages; evaluation cannot claim verified completion",
+    "pathway": "outcome"
+  },
+  "E4_049": {
+    "baseline": "COMPLETED",
+    "proposed": "IN_PROGRESS",
+    "ground_truth_basis": "Predeclared synthetic feedback lacks complete, valid matching execution stages; evaluation cannot claim verified completion",
+    "pathway": "outcome"
+  },
+  "E4_050": {
+    "baseline": "COMPLETED",
+    "proposed": "REPORTED_COMPLETE_UNVERIFIED",
+    "ground_truth_basis": "Synthetic complete reports with withheld or inconsistent lifecycle evidence; full TaskOutcomeEvaluator, not trusted robot proof",
+    "pathway": "outcome"
+  }
+}

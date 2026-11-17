@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.4",
+  "verification_rule_id": "manipulation_pose_completion_example",
+  "task_type": "manipulation",
+  "description": "Only end-effector goal pose and/or joint goal completion. Fresh joint states, collision checking and stopped-base prerequisites remain runtime requirements.",
+  "completion": {
+    "rules": {
+      "ee_goal_position": {
+        "enabled": true,
+        "tolerance_m": null
+      },
+      "ee_goal_orientation": {
+        "enabled": true,
+        "tolerance_rad": null,
+        "comparison": "quaternion_angular_distance"
+      },
+      "joint_goal_reached": {
+        "enabled": false,
+        "default_tolerance": null,
+        "joint_tolerances": {}
+      }
+    }
+  }
+}

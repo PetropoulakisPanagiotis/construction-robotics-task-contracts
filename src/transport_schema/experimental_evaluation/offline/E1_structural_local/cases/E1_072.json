@@ -1,0 +1,19 @@
+{
+  "case_id": "E1_072",
+  "kind": "spatial_registration",
+  "fixture": "spatial_registration.json",
+  "scenario": "valid_translation",
+  "category": "valid",
+  "reason": "valid translation",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/transform/translation_m",
+      "value": [
+        1.0,
+        0.2,
+        0.0
+      ]
+    }
+  ]
+}

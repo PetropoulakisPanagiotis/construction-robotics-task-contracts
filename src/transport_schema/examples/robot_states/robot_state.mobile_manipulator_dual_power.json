@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.12",
+  "robot_id": "mobile_manipulator_demo",
+  "profile_revision": "config_01",
+  "sequence": 42,
+  "timestamp": "2026-10-19T12:00:00Z",
+  "operational_state": "PAUSED",
+  "status_message": "Synthetic dual-battery mobile-manipulator example; not installed-hardware evidence",
+  "subsystems": {
+    "mobile_base": {
+      "motion_state": "STOPPED",
+      "localization": {
+        "status": "OK",
+        "pose": {
+          "position": {
+            "x_m": 3.42,
+            "y_m": -0.81,
+            "z_m": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.706825181105366,
+            "w": 0.7073882691671998
+          }
+        },
+        "frame_id": "lab_f0_map",
+        "observed_at": "2026-10-19T12:00:00Z"
+      },
+      "velocity": {
+        "status": "KNOWN",
+        "linear_x_mps": 0.0,
+        "angular_z_radps": 0.0,
+        "observed_at": "2026-10-19T12:00:00Z"
+      },
+      "control_state": "ENABLED"
+    },
+    "manipulators": [
+      {
+        "manipulator_id": "arm_01",
+        "motion_state": "STOPPED",
+        "joints": [
+          {
+            "joint_name": "joint_1",
+            "joint_type": "REVOLUTE",
+            "position": 0.4,
+            "position_unit": "RAD",
+            "velocity": 0.0,
+            "velocity_unit": "RAD_PER_S"
+          }
+        ],
+        "observed_at": "2026-10-19T12:00:00Z",
+        "joint_state_status": "KNOWN",
+        "control_state": "ENABLED"
+      }
+    ]
+  },
+  "power": {
+    "status": "DEGRADED",
+    "sources": [
+      {
+        "power_id": "base_battery",
+        "supply_type": "BATTERY",
+        "status": "OK",
+        "charge_percent": 82.0,
+        "observed_at": "2026-10-19T12:00:00Z"
+      },
+      {
+        "power_id": "arm_battery",
+        "supply_type": "BATTERY",
+        "status": "CRITICAL",
+        "charge_percent": 7.0,
+        "observed_at": "2026-10-19T12:00:00Z"
+      }
+    ]
+  },
+  "faults": {
+    "status": "KNOWN",
+    "active": [],
+    "observed_at": "2026-10-19T12:00:00Z"
+  }
+}

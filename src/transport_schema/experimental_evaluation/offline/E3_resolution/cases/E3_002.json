@@ -1,0 +1,10 @@
+{
+  "case_id": "E3_002",
+  "scenario": "complete_state",
+  "mode": "ASSISTED",
+  "include_optional": false,
+  "changes": [],
+  "inspect_paths": [
+    "/robot_id"
+  ]
+}

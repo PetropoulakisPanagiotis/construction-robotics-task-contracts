@@ -1,0 +1,14 @@
+version: 2
+document_type: robot_state
+schema_name: robot_state.schema.json
+rules:
+  # The entire power section is optional, even for a profile declaring sources.
+  # Do not fabricate battery telemetry, timestamps, or a power-health assessment.
+  power.status:
+    when_present: power
+    on_missing:
+      - {action: MARK_UNKNOWN, value: UNKNOWN}
+      - {action: REQUEST_SOURCE}
+  power.sources:
+    when_present: power
+    on_missing: [{action: REQUEST_SOURCE}]

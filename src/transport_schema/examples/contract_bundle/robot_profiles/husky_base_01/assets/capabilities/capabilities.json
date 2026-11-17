@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.11",
+  "capability_revision": "cap_cfg_12_inspection_sources",
+  "robot_id": "husky_base_01",
+  "profile_revision": "config_10_remove_observed_carrier",
+  "capability_profiles": {
+    "slam": {
+      "description": "Combined mapping and localization producer; output availability depends on synchronized sensors, calibration and runtime health.",
+      "provides": [
+        "localization",
+        "mapping"
+      ],
+      "sensor_bindings": [
+        {
+          "sensor_ref": "primary_lidar",
+          "roles": [
+            "range_observations"
+          ]
+        },
+        {
+          "sensor_ref": "base_imu",
+          "roles": [
+            "inertial_input"
+          ]
+        },
+        {
+          "sensor_ref": "wheel_encoders",
+          "roles": [
+            "wheel_odometry"
+          ]
+        }
+      ],
+      "compute_bindings": [
+        {
+          "compute_ref": "onboard_computer_01",
+          "roles": [
+            "slam_processing_host"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "slam_configuration",
+          "uri": "assets/config/slam.yaml"
+        }
+      ],
+      "verification_support": {
+        "description": "Potential quality signals for the combined estimator; declaration does not establish an operational monitor or accuracy. This provider declares potential monitoring evidence, not verification success.",
+        "evidence_providers": [
+          {
+            "provider_id": "slam_quality_reader",
+            "method": "state_quality_check",
+            "description": "Reads runtime quality/monitoring signals for slam; freshness, provenance and validity require runtime checks.",
+            "supported_checks": [
+              "pose_timestamp_freshness",
+              "pose_covariance",
+              "sensor_time_synchronization",
+              "transform_freshness",
+              "map_consistency"
+            ]
+          }
+        ]
+      }
+    },
+    "localization": {
+      "description": "Localization service used to estimate the robot pose; if provided_by is present, the referenced producer owns its sensor and compute bindings.",
+      "provided_by": "slam",
+      "verification_support": {
+        "description": "Localization quality signals for monitoring, not navigation task-success criteria. This provider declares potential monitoring evidence, not verification success.",
+        "evidence_providers": [
+          {
+            "provider_id": "localization_quality_reader",
+            "method": "state_quality_check",
+            "description": "Reads runtime quality/monitoring signals for localization; freshness, provenance and validity require runtime checks.",
+            "supported_checks": [
+              "pose_timestamp_freshness",
+              "pose_covariance",
+              "transform_freshness",
+              "localization_status"
+            ]
+          }
+        ]
+      },
+      "frames": {
+        "odom_frame_id": null
+      }
+    },
+    "mapping": {
+      "description": "Mapping service producing navigation map assets; a provided_by reference does not imply maps have been validated.",
+      "provided_by": "slam",
+      "supported_map_types": [
+        "2d_occupancy_grid",
+        "3d_point_cloud_map",
+        "3d_octomap"
+      ],
+      "verification_support": {
+        "description": "Map quality and registration indicators; producing a map does not verify its fitness for navigation. This provider declares potential monitoring evidence, not verification success.",
+        "evidence_providers": [
+          {
+            "provider_id": "mapping_quality_reader",
+            "method": "state_quality_check",
+            "description": "Reads runtime quality/monitoring signals for mapping; freshness, provenance and validity require runtime checks.",
+            "supported_checks": [
+              "map_revision",
+              "map_frame_registration",
+              "map_update_freshness"
+            ]
+          }
+        ]
+      }
+    },
+    "navigation": {
+      "description": "Framework-independent navigation; live obstacle sensing, local control, and effective robot/carrier/payload footprint remain separate checks.",
+      "requires_capabilities": [
+        "localization"
+      ],
+      "sensor_bindings": [
+        {
+          "sensor_ref": "primary_lidar",
+          "roles": [
+            "obstacle_observations"
+          ]
+        }
+      ],
+      "compute_bindings": [
+        {
+          "compute_ref": "onboard_computer_01",
+          "roles": [
+            "navigation_processing_host"
+          ]
+        }
+      ],
+      "navigation_footprint": {
+        "description": "Navigation collision envelope for the active robot configuration; polygon and vertical height must be verified, including any mounted equipment.",
+        "frame_id": null,
+        "polygon_xy_m": null,
+        "height_m": null,
+        "clearance_margin_m": null,
+        "requires_runtime_envelope_check": true
+      },
+      "verification_support": {
+        "description": "Potential evidence sources for a future navigation-task verification rule. Goal/tolerances come from the task; state freshness and frame consistency must be checked.",
+        "evidence_providers": [
+          {
+            "provider_id": "goal_pose_comparator",
+            "method": "pose_comparison",
+            "description": "Compares goal and observed pose in a verified common frame; does not declare arrival by itself.",
+            "supported_checks": [
+              "goal_position",
+              "goal_orientation"
+            ],
+            "requires_capabilities": [
+              "localization"
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "goal_evaluation"
+                ]
+              }
+            ]
+          },
+          {
+            "provider_id": "base_motion_reader",
+            "method": "state_motion_check",
+            "description": "Measured base velocity and angular velocity support a stationary-arrival assessment. Runtime data freshness is a precondition, not a removed completion rule.",
+            "supported_checks": [
+              "robot_stopped"
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "motion_state_evaluation"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "kind": "navigation_configuration",
+          "uri": "assets/config/navigation.yaml"
+        }
+      ],
+      "traversability": {
+        "supported_terrain_types": [
+          "flat_floor"
+        ]
+      },
+      "obstacle_handling": {
+        "supported_behaviors": [
+          "static_obstacle_avoidance",
+          "dynamic_obstacle_reactive_avoidance"
+        ]
+      }
+    },
+    "material_transport": {
+      "description": "Material transport using an approved installed carrier, human-assisted handling and explicit evidence-based handovers.",
+      "requires_capabilities": [
+        "navigation",
+        "payload_assessment"
+      ],
+      "carrier_selection_rule": "exactly_one_active",
+      "carrier_refs": [
+        "husky_flat_platform_v1"
+      ],
+      "carrier_handling": {
+        "husky_flat_platform_v1": {
+          "direct_payload_allowed": true,
+          "supported_load_handling_units": [
+            "bucket",
+            "box",
+            "crate",
+            "toolbox",
+            "tray"
+          ],
+          "supported_retention_methods": [
+            "straps"
+          ]
+        }
+      },
+      "load_handling_modes": [
+        "human_assisted"
+      ],
+      "payload_admission": {
+        "prohibited_hazard_classes": [
+          "explosive",
+          "radioactive",
+          "corrosive",
+          "biohazardous"
+        ]
+      },
+      "compute_bindings": [
+        {
+          "compute_ref": "onboard_computer_01",
+          "roles": [
+            "transport_coordination_host"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "transport_configuration",
+          "uri": "assets/config/transport.yaml"
+        }
+      ]
+    },
+    "inspection": {
+      "description": "Sensor data acquisition only: requested RGB, depth or point-cloud data; no semantic analysis or condition verdict is implied.",
+      "compute_bindings": [
+        {
+          "compute_ref": "onboard_computer_01",
+          "roles": [
+            "inspection_processing_host"
+          ]
+        }
+      ],
+      "verification_support": {
+        "description": "Checks that requested sensor data records were returned; it does not verify scene semantics or physical conditions.",
+        "evidence_providers": [
+          {
+            "provider_id": "inspection_record_checker",
+            "method": "record_completeness_check",
+            "description": "Checks that each requested data type has a captured, execution-linked record; not a semantic inspection result.",
+            "supported_checks": [
+              "requested_data_present"
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "evidence_record_check"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "kind": "inspection_configuration",
+          "uri": "assets/config/inspection.yaml"
+        }
+      ],
+      "data_sources": [
+        {
+          "source_id": "base_camera",
+          "source_type": "sensor",
+          "sensor_refs": [
+            "base_camera"
+          ],
+          "output_types": [
+            "rgb",
+            "depth"
+          ]
+        },
+        {
+          "source_id": "primary_lidar",
+          "source_type": "sensor",
+          "sensor_refs": [
+            "primary_lidar"
+          ],
+          "output_types": [
+            "point_cloud"
+          ]
+        }
+      ]
+    },
+    "payload_assessment": {
+      "description": "Payload-facing observations and human-assisted load assessment. Visual estimates never independently establish mass, material, hidden contents, hazards or secure retention.",
+      "verification_support": {
+        "description": "Potential payload evidence producers, including RGB-D observations and human securing attestations. Provider declarations are not accepted evidence or verification PASS.",
+        "evidence_providers": [
+          {
+            "provider_id": "carrier_rgbd_payload_assessor",
+            "method": "rgbd_payload_assessment",
+            "description": "One logical RGB-D assessment pipeline for visible payload presence, candidate class/color, object counting and estimated visible geometry. It combines image/depth acquisition with software inference; occlusions and uncertainty may prevent a result. It cannot establish mass, hidden contents, material, hazards or secure retention.",
+            "supported_checks": [
+              "payload_presence",
+              "payload_type",
+              "color",
+              "payload_quantity",
+              "unit_dimensions"
+            ],
+            "sensor_bindings": [
+              {
+                "sensor_ref": "base_camera",
+                "roles": [
+                  "image_capture",
+                  "depth_capture",
+                  "payload_observation",
+                  "object_counting",
+                  "geometry_estimation"
+                ]
+              }
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "model_inference",
+                  "object_counting",
+                  "geometry_processing"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "kind": "verification_configuration",
+                "uri": "assets/config/payload_verification.yaml"
+              }
+            ]
+          },
+          {
+            "provider_id": "transport_position_visual_observation",
+            "method": "vlm_assessment",
+            "description": "Candidate visual observations of load position and carrier emptiness only; not secure retention or delivery proof.",
+            "supported_checks": [
+              "payload_in_transport_position",
+              "payload_absent_from_carrier_after_unloading"
+            ],
+            "sensor_bindings": [
+              {
+                "sensor_ref": "base_camera",
+                "roles": [
+                  "image_capture",
+                  "payload_observation"
+                ]
+              }
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "model_inference"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "kind": "verification_configuration",
+                "uri": "assets/config/payload_verification.yaml"
+              }
+            ]
+          },
+          {
+            "provider_id": "human_loading_and_handover",
+            "method": "human_attestation",
+            "description": "Human confirmation of secured loading; unloading observation is NOT proof of verified destination delivery.",
+            "supported_checks": [
+              "payload_secured"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

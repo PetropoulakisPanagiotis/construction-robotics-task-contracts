@@ -1,0 +1,4 @@
+# Offline validation policy; local/structural checks are never disabled.
+version: 1
+document_type: verification_rule
+required_companions: []

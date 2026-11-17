@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.11",
+  "robot_id": "arm_demo_01",
+  "profile_revision": "example_config_03_v654",
+  "capability_revision": "example_cap_04_inspection_sources",
+  "capability_profiles": {
+    "inspection": {
+      "description": "Sensor data acquisition only: requested RGB, depth or point-cloud data; no semantic analysis or condition verdict is implied.",
+      "compute_bindings": [
+        {
+          "compute_ref": "onboard_computer_01",
+          "roles": [
+            "inspection_processing_host"
+          ]
+        }
+      ],
+      "verification_support": {
+        "description": "Checks that requested sensor data records were returned; it does not verify scene semantics or physical conditions.",
+        "evidence_providers": [
+          {
+            "provider_id": "inspection_record_checker",
+            "method": "record_completeness_check",
+            "description": "Checks that each requested data type has a captured, execution-linked record; not a semantic inspection result.",
+            "supported_checks": [
+              "requested_data_present"
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "evidence_record_check"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "kind": "inspection_configuration",
+          "uri": "assets/config/inspection.yaml"
+        }
+      ],
+      "data_sources": [
+        {
+          "source_id": "inspection_camera",
+          "source_type": "sensor",
+          "sensor_refs": [
+            "inspection_camera"
+          ],
+          "output_types": [
+            "rgb"
+          ]
+        }
+      ]
+    },
+    "manipulation": {
+      "description": "Illustrative arm joint/pose goal capability. Does not assert deployed motion planner or collision avoidance.",
+      "manipulator_ref": "arm_01",
+      "supported_motion_modes": [
+        "joint_goal",
+        "pose_goal"
+      ],
+      "supported_planning_features": [],
+      "compute_bindings": [
+        {
+          "compute_ref": "onboard_computer_01",
+          "roles": [
+            "motion_planning_host"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "motion_planning_configuration",
+          "uri": "assets/config/arm_planning.yaml"
+        }
+      ],
+      "verification_support": {
+        "evidence_providers": [
+          {
+            "provider_id": "arm_pose_checker",
+            "method": "pose_comparison",
+            "description": "Compare commanded and measured end-effector poses after validated TF/forward-kinematics and frame resolution.",
+            "supported_checks": [
+              "ee_goal_position",
+              "ee_goal_orientation"
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "pose_evaluation"
+                ]
+              }
+            ]
+          },
+          {
+            "provider_id": "arm_joint_state_reader",
+            "method": "joint_state_check",
+            "description": "Compare measured joint state and velocities; status and freshness must be checked at runtime.",
+            "supported_checks": [
+              "joint_goal_reached"
+            ],
+            "compute_bindings": [
+              {
+                "compute_ref": "onboard_computer_01",
+                "roles": [
+                  "joint_state_evaluation"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "grasping": {
+      "description": "Illustrative supported grasp operations for a declared gripper; grasping is not assumed installed or safe without hardware/scene validation.",
+      "requires_capabilities": [
+        "manipulation"
+      ],
+      "manipulator_ref": "arm_01",
+      "end_effector_ref": "gripper_01",
+      "supported_grasp_modes": [
+        "parallel_gripper"
+      ],
+      "compute_bindings": [
+        {
+          "compute_ref": "onboard_computer_01",
+          "roles": [
+            "grasp_coordination_host"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "kind": "grasp_configuration",
+          "uri": "assets/config/grasp.yaml"
+        }
+      ],
+      "verification_support": {
+        "evidence_providers": [
+          {
+            "provider_id": "gripper_state_reader",
+            "method": "gripper_feedback_check",
+            "description": "Only provides gripper status/position/freshness; closure is not proof of captured object.",
+            "supported_checks": [
+              "gripper_state_freshness",
+              "gripper_position_reached"
+            ]
+          },
+          {
+            "provider_id": "grasp_human_review",
+            "method": "human_attestation",
+            "description": "Authorized human inspection or suitably verified independent evidence is needed for grasp identity and retention.",
+            "supported_checks": [
+              "object_in_gripper"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

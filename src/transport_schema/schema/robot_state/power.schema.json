@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot_state/power.schema.json",
+  "title": "Optional robot-wide multi-source power report",
+  "description": "Top-level robot-wide power status is a derived assessment; each source carries identity, type, status and independent timestamp. Multiple batteries and mixed battery/external supply are represented by multiple entries, not HYBRID. This report does not establish task admission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "sources"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "DEGRADED",
+        "CRITICAL",
+        "UNKNOWN"
+      ],
+      "description": "Producer assessment, not independent physical measurement; may be DEGRADED when a nonessential source is CRITICAL. UNKNOWN is not permission to operate."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "power_id",
+          "supply_type",
+          "status",
+          "observed_at"
+        ],
+        "properties": {
+          "power_id": {
+            "$ref": "../common/common.schema.json#/$defs/identifier"
+          },
+          "supply_type": {
+            "type": "string",
+            "enum": [
+              "BATTERY",
+              "EXTERNAL",
+              "OTHER"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEGRADED",
+              "CRITICAL",
+              "UNKNOWN"
+            ]
+          },
+          "charge_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Battery-only reported charge; no inferred reading."
+          },
+          "observed_at": {
+            "$ref": "../common/common.schema.json#/$defs/timestamp"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "supply_type": {
+                  "const": "BATTERY"
+                }
+              },
+              "required": [
+                "supply_type"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "charge_percent"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

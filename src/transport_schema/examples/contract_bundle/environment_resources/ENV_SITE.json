@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "revision": 1,
+  "topology_refs": [
+    "LAB_SITE"
+  ],
+  "assets": {
+    "occupancy_2d": {
+      "type": "2d_occupancy_grid",
+      "uri": "assets/maps/site/map.yaml",
+      "frame_id": "site_map",
+      "notes": "Synthetic site occupancy grid; covers an example portion of the site, not a verified operational area."
+    }
+  },
+  "environment_id": "ENV_SITE"
+}

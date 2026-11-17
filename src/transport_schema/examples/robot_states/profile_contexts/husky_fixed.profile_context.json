@@ -1,0 +1,18 @@
+{
+  "context_version": "1.2",
+  "kind": "ROBOT_STATE_PROFILE_CONTEXT",
+  "robot_id": "husky_01",
+  "profile_revision": "config_02",
+  "subsystems": {
+    "mobile_base": true,
+    "manipulators": [],
+    "grippers": []
+  },
+  "dynamic_mounts": [],
+  "power_sources": [
+    {
+      "power_id": "base_battery",
+      "supply_type": "BATTERY"
+    }
+  ]
+}

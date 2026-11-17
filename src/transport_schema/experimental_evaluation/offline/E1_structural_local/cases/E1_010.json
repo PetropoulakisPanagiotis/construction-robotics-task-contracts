@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_010",
+  "scenario": "schema_invalid_power_percent",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/power/sources/0/charge_percent",
+      "value": 120
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema invalid power percent"
+}

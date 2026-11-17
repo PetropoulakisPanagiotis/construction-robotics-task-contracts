@@ -1,0 +1,28 @@
+{
+  "case_id": "E1_056",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "local_zero_area_zone",
+  "category": "local_invalid",
+  "reason": "local zero area zone",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/zones/MATERIAL_ZONE_00/extent/footprint_xy_m",
+      "value": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0",
+  "load_demo": [
+    "robot_profile/husky_01.json",
+    "capabilities/husky_01.json",
+    "operating_context/husky_01.json",
+    "semantic_zones/zones.json",
+    "environment_resource/lab.json",
+    "environment_resource/ground_floor.json",
+    "environment_resource/site.json",
+    "spatial_registration/lab_bim_to_map.json",
+    "issue_policies/issues.json",
+    "tasks/navigation.json",
+    "tasks/transport.json",
+    "tasks/inspection.json",
+    "tasks/composite.json",
+    "verification_policy/navigation.json",
+    "verification_policy/transport.json",
+    "verification_policy/inspection.json",
+    "verification_rule/navigation.json",
+    "verification_rule/transport.json",
+    "verification_rule/inspection.json",
+    "verification_rule/manipulation.json",
+    "verification_rule/grasping.json",
+    "command/start_navigation.json",
+    "feedback/navigation_progress.json",
+    "evidence_record/navigation_pose.json",
+    "composite_execution/inspect_and_deliver.json",
+    "robot_state/husky_01.json",
+    "advanced/review.json",
+    "configuration/resolution_selection.json",
+    "configuration/resolution_rules.json",
+    "verification_rule/transport_destination_receipt.json"
+  ],
+  "templates": [
+    {
+      "id": "tasks_navigation",
+      "kind": "task",
+      "path": "tasks/navigation.json",
+      "title": "Navigation task",
+      "group": "Tasks",
+      "description": "Predefined navigation task example; update its identity, robot, resources and policy before use.",
+      "filename": "new_navigation.json"
+    },
+    {
+      "id": "tasks_transport",
+      "kind": "task",
+      "path": "tasks/transport.json",
+      "title": "Transport task",
+      "group": "Tasks",
+      "description": "Predefined transport task example; update its identity, robot, resources and policy before use.",
+      "filename": "new_transport.json"
+    },
+    {
+      "id": "tasks_inspection",
+      "kind": "task",
+      "path": "tasks/inspection.json",
+      "title": "Inspection task",
+      "group": "Tasks",
+      "description": "Predefined inspection task example; update its identity, robot, resources and policy before use.",
+      "filename": "new_inspection.json"
+    },
+    {
+      "id": "tasks_composite",
+      "kind": "task",
+      "path": "tasks/composite.json",
+      "title": "Composite task",
+      "group": "Tasks",
+      "description": "Predefined composite task example; update its identity, robot, resources and policy before use.",
+      "filename": "new_composite.json"
+    },
+    {
+      "id": "screening_transport_over_capacity",
+      "kind": "task",
+      "path": "screening/transport.capacity_exceeded.fixture.json",
+      "title": "Capacity screening — exceeding load (fixture)",
+      "group": "Tasks",
+      "description": "Fictional 30 kg transport load; pair with the capacity fixture profile (20 kg limit). Not Husky hardware data or execution permission.",
+      "filename": "transport_capacity_fixture.json"
+    },
+    {
+      "id": "screening_profile_capacity",
+      "kind": "robot_profile",
+      "path": "screening/robot_profile.capacity.fixture.json",
+      "title": "Capacity screening — carrier profile (fixture)",
+      "group": "Robot & environment",
+      "description": "Fictional carrier capacity of 20 kg. Load alongside the matching capacity transport task. Not measured or verified hardware.",
+      "filename": "robot_profile_capacity_fixture.json"
+    },
+    {
+      "id": "robot_profile_husky_01",
+      "kind": "robot_profile",
+      "path": "robot_profile/husky_01.json",
+      "title": "Robot profile",
+      "group": "Robot & environment",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_husky_01.json"
+    },
+    {
+      "id": "robot_state_husky_01",
+      "kind": "robot_state",
+      "path": "robot_state/husky_01.json",
+      "title": "Robot state",
+      "group": "Robot & environment",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_husky_01.json"
+    },
+    {
+      "id": "capabilities_husky_01",
+      "kind": "capabilities",
+      "path": "capabilities/husky_01.json",
+      "title": "Robot capabilities",
+      "group": "Robot & environment",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_husky_01.json"
+    },
+    {
+      "id": "operating_context_husky_01",
+      "kind": "operating_context",
+      "path": "operating_context/husky_01.json",
+      "title": "Operating context",
+      "group": "Robot & environment",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_husky_01.json"
+    },
+    {
+      "id": "semantic_zones_zones",
+      "kind": "semantic_zones",
+      "path": "semantic_zones/zones.json",
+      "title": "Semantic zones",
+      "group": "Robot & environment",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_zones.json"
+    },
+    {
+      "id": "environment_resource_lab",
+      "kind": "environment_resource",
+      "path": "environment_resource/lab.json",
+      "title": "Environment resource",
+      "group": "Robot & environment",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_lab.json"
+    },
+    {
+      "id": "spatial_registration_lab_bim_to_map",
+      "kind": "spatial_registration",
+      "path": "spatial_registration/lab_bim_to_map.json",
+      "title": "Spatial registration",
+      "group": "Robot & environment",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_lab_bim_to_map.json"
+    },
+    {
+      "id": "verification_policy_transport",
+      "kind": "verification_policy",
+      "path": "verification_policy/transport.json",
+      "title": "Verification policy (transport)",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_transport.json"
+    },
+    {
+      "id": "verification_policy_navigation",
+      "kind": "verification_policy",
+      "path": "verification_policy/navigation.json",
+      "title": "Verification policy (navigation)",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_navigation.json"
+    },
+    {
+      "id": "verification_policy_inspection",
+      "kind": "verification_policy",
+      "path": "verification_policy/inspection.json",
+      "title": "Verification policy (inspection)",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_inspection.json"
+    },
+    {
+      "id": "issue_policies_issues",
+      "kind": "issue_policies",
+      "path": "issue_policies/issues.json",
+      "title": "Issue policies",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_issues.json"
+    },
+    {
+      "id": "verification_rule_navigation",
+      "kind": "verification_rule",
+      "path": "verification_rule/navigation.json",
+      "title": "Navigation verification rule",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_navigation.json"
+    },
+    {
+      "id": "verification_rule_transport",
+      "kind": "verification_rule",
+      "path": "verification_rule/transport.json",
+      "title": "Transport verification rule",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_transport.json"
+    },
+    {
+      "id": "verification_rule_inspection",
+      "kind": "verification_rule",
+      "path": "verification_rule/inspection.json",
+      "title": "Inspection verification rule",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_inspection.json"
+    },
+    {
+      "id": "verification_rule_manipulation",
+      "kind": "verification_rule",
+      "path": "verification_rule/manipulation.json",
+      "title": "Manipulation verification rule",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_manipulation.json"
+    },
+    {
+      "id": "verification_rule_grasping",
+      "kind": "verification_rule",
+      "path": "verification_rule/grasping.json",
+      "title": "Grasping verification rule",
+      "group": "Policies & verification",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_grasping.json"
+    },
+    {
+      "id": "configuration_resolution_selection",
+      "kind": "resolution_selection",
+      "path": "configuration/resolution_selection.json",
+      "title": "Resolution selection",
+      "group": "Configuration",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_resolution_selection.json"
+    },
+    {
+      "id": "configuration_resolution_rules",
+      "kind": "resolution_rules",
+      "path": "configuration/resolution_rules.json",
+      "title": "Resolution rules",
+      "group": "Configuration",
+      "description": "Editable illustrative draft; verify identifiers, references and assumptions.",
+      "filename": "new_resolution_rules.json"
+    },
+    {
+      "id": "command_start_navigation",
+      "kind": "command",
+      "path": "command/start_navigation.json",
+      "title": "START command",
+      "group": "Advanced · execution & evidence",
+      "description": "Offline example only; no authenticated observation or review authority.",
+      "filename": "new_start_navigation.json"
+    },
+    {
+      "id": "feedback_navigation_progress",
+      "kind": "feedback",
+      "path": "feedback/navigation_progress.json",
+      "title": "Feedback event",
+      "group": "Advanced · execution & evidence",
+      "description": "Offline example only; no authenticated observation or review authority.",
+      "filename": "new_navigation_progress.json"
+    },
+    {
+      "id": "evidence_record_navigation_pose",
+      "kind": "evidence_record",
+      "path": "evidence_record/navigation_pose.json",
+      "title": "Evidence record",
+      "group": "Advanced · execution & evidence",
+      "description": "Offline example only; no authenticated observation or review authority.",
+      "filename": "new_navigation_pose.json"
+    },
+    {
+      "id": "composite_execution_inspect_and_deliver",
+      "kind": "composite_execution",
+      "path": "composite_execution/inspect_and_deliver.json",
+      "title": "Composite execution bindings",
+      "group": "Advanced · execution & evidence",
+      "description": "Offline example only; no authenticated observation or review authority.",
+      "filename": "new_inspect_and_deliver.json"
+    },
+    {
+      "id": "advanced_review",
+      "kind": "review",
+      "path": "advanced/review.json",
+      "title": "Human verification review",
+      "group": "Advanced · execution & evidence",
+      "description": "Offline example only; no authenticated observation or review authority.",
+      "filename": "new_review.json"
+    },
+    {
+      "id": "advanced_evidence_binding",
+      "kind": "evidence_binding",
+      "path": "advanced/evidence_binding.json",
+      "title": "Evidence binding (embedded fragment)",
+      "group": "Advanced · execution & evidence",
+      "description": "Offline example only; no authenticated observation or review authority.",
+      "filename": "new_evidence_binding.json"
+    },
+    {
+      "id": "verification_rule_transport_destination_receipt",
+      "kind": "verification_rule",
+      "path": "verification_rule/transport_destination_receipt.json",
+      "title": "Transport destination receipt rule",
+      "group": "Policies & verification",
+      "description": "Transport rule referenced by the example transport policy; not proof of delivery.",
+      "filename": "new_transport_destination_receipt.json"
+    }
+  ]
+}

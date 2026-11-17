@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resolution/robot_state/robot_state_defaults.schema.json",
+  "title": "Robot-state restricted descriptive defaults",
+  "type": "object",
+  "required": [
+    "version",
+    "document_type",
+    "defaults"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "defaults": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "method",
+              "target_path",
+              "value"
+            ],
+            "properties": {
+              "method": {
+                "const": "CONSTANT"
+              },
+              "target_path": {
+                "const": "status_message"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "\\S"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "method",
+              "target_path",
+              "template"
+            ],
+            "properties": {
+              "method": {
+                "const": "TEMPLATE"
+              },
+              "target_path": {
+                "const": "status_message"
+              },
+              "template": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "\\S"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "method",
+              "target_path",
+              "value"
+            ],
+            "properties": {
+              "method": {
+                "const": "ENUM_DEFAULT"
+              },
+              "target_path": {
+                "const": "faults.status"
+              },
+              "value": {
+                "const": "UNKNOWN"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minProperties": 1
+    },
+    "document_type": {
+      "const": "robot_state"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "../resolution_defaults.schema.json"
+    }
+  ]
+}

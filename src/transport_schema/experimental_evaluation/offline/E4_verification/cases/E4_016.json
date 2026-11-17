@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_016",
+  "scenario": "loading_presence_unknown",
+  "statuses": {
+    "loading_presence": "UNKNOWN"
+  }
+}

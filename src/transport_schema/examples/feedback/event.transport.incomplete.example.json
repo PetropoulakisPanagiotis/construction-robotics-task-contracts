@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.1",
+  "event_id": "count_load_01",
+  "task_id": "transport_demo_001",
+  "task_revision": 4,
+  "robot_id": "husky_01",
+  "execution_id": "exec_transport_001",
+  "event_at": "2026-10-29T17:01:00Z",
+  "event_type": "observation",
+  "stage": "loading",
+  "message": "payload_quantity",
+  "data": {
+    "load_unit_id": "bricks_unit_01",
+    "check_id": "payload_quantity",
+    "value": 2,
+    "observed_at": "2026-10-29T17:01:00Z",
+    "provider_id": "carrier_rgbd_payload_assessor"
+  }
+}

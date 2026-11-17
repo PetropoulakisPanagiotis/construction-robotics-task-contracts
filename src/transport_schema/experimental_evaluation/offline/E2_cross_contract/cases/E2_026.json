@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_026",
+  "scenario": "both_zones_unauthorized",
+  "changes": {
+    "operating_context": [
+      {
+        "op": "set",
+        "path": "/authorized_zone_refs",
+        "value": []
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L4"
+}

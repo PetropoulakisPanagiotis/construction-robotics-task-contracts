@@ -1,0 +1,4 @@
+# Offline validation policy; local/structural checks are never disabled.
+version: 1
+document_type: operating_context
+required_companions: []

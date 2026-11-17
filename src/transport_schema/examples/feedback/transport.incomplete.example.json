@@ -1,0 +1,129 @@
+[
+  {
+    "schema_version": "2.1",
+    "event_id": "count_load_01",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_at": "2026-10-29T17:01:00Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "payload_quantity",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "payload_quantity",
+      "value": 2,
+      "observed_at": "2026-10-29T17:01:00Z",
+      "provider_id": "carrier_rgbd_payload_assessor"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "event_id": "secure_load_01",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_at": "2026-10-29T17:02:00Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "payload_secured",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "payload_secured",
+      "value": true,
+      "observed_at": "2026-10-29T17:02:00Z",
+      "method": "human_inspection",
+      "actor_id": "operator_01"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "event_id": "empty_carrier_01",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_at": "2026-10-29T17:03:00Z",
+    "event_type": "observation",
+    "stage": "unloading",
+    "message": "payload_absent_from_carrier_after_unloading",
+    "data": {
+      "check_id": "payload_absent_from_carrier_after_unloading",
+      "value": true,
+      "observed_at": "2026-10-29T17:03:00Z",
+      "provider_id": "transport_position_visual_observation"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_transport_001",
+    "robot_id": "husky_01",
+    "event_id": "transport_incomplete_example_stage_0",
+    "event_type": "stage",
+    "stage": "navigating",
+    "stage_state": "COMPLETED",
+    "message": "navigating completed",
+    "event_at": "2026-10-29T17:00:55Z",
+    "data": {
+      "goal_error": {
+        "position_error_m": 0.02,
+        "orientation_error_rad": 0.01,
+        "error_frame_id": "lab_f0_map",
+        "observed_at": "2026-10-29T17:00:55Z"
+      },
+      "navigation_target": "source"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_transport_001",
+    "robot_id": "husky_01",
+    "event_id": "transport_incomplete_example_stage_1",
+    "event_type": "stage",
+    "stage": "loading",
+    "stage_state": "COMPLETED",
+    "message": "loading completed",
+    "event_at": "2026-10-29T17:02:00Z"
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_transport_001",
+    "robot_id": "husky_01",
+    "event_id": "transport_incomplete_example_stage_2",
+    "event_type": "stage",
+    "stage": "navigating",
+    "stage_state": "COMPLETED",
+    "message": "navigating completed",
+    "event_at": "2026-10-29T17:02:55Z",
+    "data": {
+      "goal_error": {
+        "position_error_m": 0.02,
+        "orientation_error_rad": 0.01,
+        "error_frame_id": "lab_f0_map",
+        "observed_at": "2026-10-29T17:02:55Z"
+      },
+      "navigation_target": "destination"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_transport_001",
+    "robot_id": "husky_01",
+    "event_id": "transport_incomplete_example_stage_3",
+    "event_type": "stage",
+    "stage": "unloading",
+    "stage_state": "COMPLETED",
+    "message": "unloading completed",
+    "event_at": "2026-10-29T17:03:30Z"
+  }
+]

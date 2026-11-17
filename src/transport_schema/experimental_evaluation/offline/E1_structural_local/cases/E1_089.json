@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_089",
+  "kind": "issue_policies",
+  "fixture": "issue_policies.json",
+  "scenario": "valid_original_issue_policies",
+  "category": "valid",
+  "reason": "valid original issue policies",
+  "changes": []
+}

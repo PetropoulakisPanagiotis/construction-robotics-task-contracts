@@ -1,0 +1,22 @@
+{
+  "case_id": "E2_044",
+  "scenario": "unknown_mass_explicit_limit",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/payload/total_mass_kg",
+        "value": null
+      }
+    ],
+    "profile": [
+      {
+        "op": "set",
+        "path": "/attachments/husky_flat_platform_v1/carrier_properties/payload_limits/max_total_payload_mass_kg",
+        "value": 12
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L4"
+}

@@ -1,0 +1,773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_contracts/task.schema.json",
+  "title": "Navigation, transport, inspection and composite task contracts",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.8",
+        "1.9"
+      ]
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "task_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "task_type": {
+      "enum": [
+        "navigation",
+        "transport",
+        "inspection",
+        "composite"
+      ]
+    },
+    "robot_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "issue_policy_set_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "goal_zone_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "load_handling_mode": {
+      "enum": [
+        "human_assisted",
+        "autonomous"
+      ]
+    },
+    "destination_receipt_required": {
+      "const": true
+    },
+    "target_zone_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "goal_pose": {
+      "$ref": "task_navigation_goal_pose.schema.json"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "zone_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "arrival_pose": {
+          "$ref": "task_navigation_goal_pose.schema.json"
+        }
+      },
+      "required": [
+        "zone_ref",
+        "arrival_pose"
+      ],
+      "additionalProperties": false
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "zone_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "arrival_pose": {
+          "$ref": "task_navigation_goal_pose.schema.json"
+        }
+      },
+      "required": [
+        "zone_ref",
+        "arrival_pose"
+      ],
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "payload_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "carrier_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "load_units": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "load_unit_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "color": {
+                "type": "string",
+                "minLength": 1
+              },
+              "material": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contents": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "resource_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "quantity"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "hazard_class": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "unit_mass_kg": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "verification_rule_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              }
+            },
+            "required": [
+              "load_unit_id",
+              "category",
+              "quantity",
+              "verification_rule_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total_mass_kg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "retention": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "enum": [
+                "straps",
+                "latches",
+                "container_lock",
+                "other",
+                "unknown"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "confirmation_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "method",
+            "confirmation_required"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "payload_id",
+        "carrier_ref",
+        "load_units",
+        "retention"
+      ],
+      "additionalProperties": false
+    },
+    "acquisition": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "at_current_pose",
+            "at_robot_goal"
+          ]
+        },
+        "robot_goal_pose": {
+          "$ref": "task_navigation_goal_pose.schema.json"
+        },
+        "sensor_requests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "request_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "sensor_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "data_type": {
+                "enum": [
+                  "rgb",
+                  "depth",
+                  "point_cloud"
+                ]
+              },
+              "capture_duration_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "verification_rule_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              }
+            },
+            "required": [
+              "request_id",
+              "sensor_ref",
+              "data_type",
+              "verification_rule_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "at_robot_goal"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "robot_goal_pose"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "at_current_pose"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "robot_goal_pose"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Inspection positioning and optional explicit raw sensor captures. Processing requests can acquire inputs through their declared source."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "task_ref": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "task_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "task_revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "task_id",
+              "task_revision"
+            ]
+          },
+          "depends_on": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            }
+          }
+        },
+        "required": [
+          "step_id",
+          "task_ref",
+          "depends_on"
+        ]
+      }
+    },
+    "verification_policy_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "policy_revision"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "policy_revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "analysis_requests": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Requests to named processing sources from the inspection capability. Each carries an independent verification-rule reference.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "verification_rule_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          }
+        },
+        "required": [
+          "request_id",
+          "source_ref",
+          "verification_rule_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "task_revision",
+    "task_type",
+    "robot_id",
+    "issue_policy_set_id"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "navigation"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "goal_pose",
+          "verification_policy_ref"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "payload"
+              ]
+            },
+            {
+              "required": [
+                "acquisition"
+              ]
+            },
+            {
+              "required": [
+                "source"
+              ]
+            },
+            {
+              "required": [
+                "destination"
+              ]
+            },
+            {
+              "required": [
+                "target_zone_ref"
+              ]
+            },
+            {
+              "required": [
+                "load_handling_mode"
+              ]
+            },
+            {
+              "required": [
+                "destination_receipt_required"
+              ]
+            },
+            {
+              "required": [
+                "steps"
+              ]
+            },
+            {
+              "required": [
+                "analysis_requests"
+              ]
+            }
+          ]
+        },
+        "allOf": [
+          {
+            "properties": {
+              "schema_version": {
+                "const": "1.8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "transport"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "source",
+          "destination",
+          "payload",
+          "load_handling_mode",
+          "destination_receipt_required",
+          "verification_policy_ref"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "goal_pose"
+              ]
+            },
+            {
+              "required": [
+                "acquisition"
+              ]
+            },
+            {
+              "required": [
+                "goal_zone_ref"
+              ]
+            },
+            {
+              "required": [
+                "target_zone_ref"
+              ]
+            },
+            {
+              "required": [
+                "steps"
+              ]
+            },
+            {
+              "required": [
+                "analysis_requests"
+              ]
+            }
+          ]
+        },
+        "allOf": [
+          {
+            "properties": {
+              "schema_version": {
+                "const": "1.8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "inspection"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "acquisition",
+          "verification_policy_ref"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "goal_pose"
+              ]
+            },
+            {
+              "required": [
+                "payload"
+              ]
+            },
+            {
+              "required": [
+                "source"
+              ]
+            },
+            {
+              "required": [
+                "destination"
+              ]
+            },
+            {
+              "required": [
+                "goal_zone_ref"
+              ]
+            },
+            {
+              "required": [
+                "load_handling_mode"
+              ]
+            },
+            {
+              "required": [
+                "destination_receipt_required"
+              ]
+            },
+            {
+              "required": [
+                "steps"
+              ]
+            }
+          ]
+        },
+        "allOf": [
+          {
+            "properties": {
+              "schema_version": {
+                "const": "1.8"
+              }
+            }
+          },
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "acquisition": {
+                    "required": [
+                      "sensor_requests"
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "analysis_requests"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "composite"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "steps"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "1.9"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "goal_pose"
+              ]
+            },
+            {
+              "required": [
+                "source"
+              ]
+            },
+            {
+              "required": [
+                "destination"
+              ]
+            },
+            {
+              "required": [
+                "payload"
+              ]
+            },
+            {
+              "required": [
+                "acquisition"
+              ]
+            },
+            {
+              "required": [
+                "load_handling_mode"
+              ]
+            },
+            {
+              "required": [
+                "destination_receipt_required"
+              ]
+            },
+            {
+              "required": [
+                "target_zone_ref"
+              ]
+            },
+            {
+              "required": [
+                "goal_zone_ref"
+              ]
+            },
+            {
+              "required": [
+                "verification_policy_ref"
+              ]
+            },
+            {
+              "required": [
+                "analysis_requests"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

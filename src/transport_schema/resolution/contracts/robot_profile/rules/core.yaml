@@ -1,0 +1,29 @@
+# Missing required source-owned fields are never synthesized.
+version: 2
+document_type: robot_profile
+schema_name: robot_profile.schema.json
+rules:
+  robot_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  profile_revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  identity:
+    on_missing:
+    - action: REQUEST_SOURCE
+  subsystems:
+    on_missing:
+    - action: REQUEST_SOURCE
+  sensors:
+    on_missing:
+    - action: REQUEST_SOURCE
+  attachments:
+    on_missing:
+    - action: REQUEST_SOURCE
+  compute_systems:
+    on_missing:
+    - action: REQUEST_SOURCE
+  artifacts:
+    on_missing:
+    - action: REQUEST_SOURCE

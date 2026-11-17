@@ -1,0 +1,32 @@
+{
+  "case_id": "E1_051",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "valid_zone_polygon_shift",
+  "category": "valid",
+  "reason": "valid zone polygon shift",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/zones/MATERIAL_ZONE_00/extent/footprint_xy_m",
+      "value": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}

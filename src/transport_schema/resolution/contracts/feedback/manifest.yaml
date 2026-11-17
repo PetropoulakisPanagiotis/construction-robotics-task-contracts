@@ -1,0 +1,83 @@
+version: 1
+document_type: feedback
+schema_name: feedback.schema.json
+rule_modules:
+- feedback/core
+reviewed_inputs:
+  data: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  data.actor_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.check_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.data_type: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.goal_error: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.goal_error.error_frame_id: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  data.goal_error.observed_at: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  data.goal_error.orientation_error_rad: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  data.goal_error.orientation_error_xyz_rad.x: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  data.goal_error.orientation_error_xyz_rad.y: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  data.goal_error.orientation_error_xyz_rad.z: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  data.goal_error.position_error_m: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  data.goal_error.position_error_xyz_m.x: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  data.goal_error.position_error_xyz_m.y: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  data.goal_error.position_error_xyz_m.z: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  data.input_evidence_refs: Producer-owned input; supply from the authoritative contract
+    producer, never synthesize.
+  data.issue_code: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.issue_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.load_unit_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.observed_at: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.provider_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.request_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.sensor_ref: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.sha256: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  data.uri: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  data.value: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  stage: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  stage_state: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  schema_version: Producer-owned; no synthetic value or implied verification
+  event_id: Producer-owned; no synthetic value or implied verification
+  task_id: Producer-owned; no synthetic value or implied verification
+  task_revision: Producer-owned; no synthetic value or implied verification
+  execution_id: Producer-owned; no synthetic value or implied verification
+  robot_id: Producer-owned; no synthetic value or implied verification
+  event_at: Producer-owned; no synthetic value or implied verification
+  event_type: Producer-owned; no synthetic value or implied verification
+  message: Producer-owned; no synthetic value or implied verification
+  data.source_ref: Producer-owned input; supply from the authoritative contract producer,
+    never synthesize.
+  data.produced_at: Producer-owned input; supply from the authoritative contract producer,
+    never synthesize.
+  data.outputs: Producer-owned input; supply from the authoritative contract producer,
+    never synthesize.
+  data.outputs[].data_type: Producer-owned input; supply from the authoritative contract
+    producer, never synthesize.
+  data.outputs[].payload: Producer-owned input; supply from the authoritative contract
+    producer, never synthesize.
+  data.outputs[].evidence_ref: Producer-owned input; supply from the authoritative
+    contract producer, never synthesize.

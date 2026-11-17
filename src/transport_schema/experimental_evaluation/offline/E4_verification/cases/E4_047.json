@@ -1,0 +1,12 @@
+{
+  "case_id": "E4_047",
+  "scenario": "wrong_revision_last",
+  "pathway": "outcome",
+  "feedback_changes": [
+    {
+      "op": "set",
+      "path": "/1/task_revision",
+      "value": 999
+    }
+  ]
+}

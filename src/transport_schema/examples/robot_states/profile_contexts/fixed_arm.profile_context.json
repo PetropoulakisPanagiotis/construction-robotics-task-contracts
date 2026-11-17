@@ -1,0 +1,30 @@
+{
+  "context_version": "1.2",
+  "kind": "ROBOT_STATE_PROFILE_CONTEXT",
+  "robot_id": "arm_fixed_01",
+  "profile_revision": "config_04",
+  "subsystems": {
+    "mobile_base": false,
+    "manipulators": [
+      "arm_01"
+    ],
+    "grippers": [
+      "fixed_gripper_01"
+    ]
+  },
+  "dynamic_mounts": [],
+  "manipulator_joints": [
+    {
+      "manipulator_id": "arm_01",
+      "joint_names": [
+        "joint_1"
+      ]
+    }
+  ],
+  "power_sources": [
+    {
+      "power_id": "arm_supply",
+      "supply_type": "EXTERNAL"
+    }
+  ]
+}

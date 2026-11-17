@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_003",
+  "scenario": "secured_fail",
+  "statuses": {
+    "loading_secured": "FAIL"
+  }
+}

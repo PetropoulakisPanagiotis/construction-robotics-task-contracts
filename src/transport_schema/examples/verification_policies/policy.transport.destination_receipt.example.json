@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.3",
+  "policy_id": "policy_transport_destination_receipt_demo_001",
+  "policy_revision": 1,
+  "requirements": [
+    {
+      "requirement_id": "req_01_goal_position",
+      "target": {
+        "kind": "navigation_goal",
+        "goal": "source",
+        "check_id": "goal_position"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_source_arrival",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_02_goal_orientation",
+      "target": {
+        "kind": "navigation_goal",
+        "goal": "source",
+        "check_id": "goal_orientation"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_source_arrival",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_03_robot_stopped",
+      "target": {
+        "kind": "navigation_goal",
+        "goal": "source",
+        "check_id": "robot_stopped"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_source_arrival",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_04_goal_position",
+      "target": {
+        "kind": "navigation_goal",
+        "goal": "destination",
+        "check_id": "goal_position"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_destination_arrival",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_05_goal_orientation",
+      "target": {
+        "kind": "navigation_goal",
+        "goal": "destination",
+        "check_id": "goal_orientation"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_destination_arrival",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_06_robot_stopped",
+      "target": {
+        "kind": "navigation_goal",
+        "goal": "destination",
+        "check_id": "robot_stopped"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_destination_arrival",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_07_payload_presence",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "loading",
+        "check_id": "payload_presence"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_loading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_08_payload_quantity",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "loading",
+        "check_id": "payload_quantity"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_loading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_09_payload_type",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "loading",
+        "check_id": "payload_type"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_loading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_10_color",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "loading",
+        "check_id": "color"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_loading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_11_payload_in_transport_position",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "loading",
+        "check_id": "payload_in_transport_position"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_loading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_12_payload_secured",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "loading",
+        "check_id": "payload_secured"
+      },
+      "required_verifiers": [
+        {
+          "type": "human",
+          "actor_id": "operator_01"
+        }
+      ],
+      "checkpoint": "after_loading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_13_payload_absent_from_carrier_after_unloading",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "delivery",
+        "check_id": "payload_absent_from_carrier_after_unloading"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_unloading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_14_payload_at_destination",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "delivery",
+        "check_id": "payload_at_destination"
+      },
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "husky_01"
+        }
+      ],
+      "checkpoint": "after_unloading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "req_15_destination_handover",
+      "target": {
+        "kind": "load_unit",
+        "load_unit_id": "bricks_unit_01",
+        "phase": "delivery",
+        "check_id": "destination_handover"
+      },
+      "required_verifiers": [
+        {
+          "type": "human",
+          "actor_id": "operator_01"
+        }
+      ],
+      "checkpoint": "after_unloading",
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "gate": "before_loading",
+      "requirements": [
+        "req_01_goal_position",
+        "req_02_goal_orientation",
+        "req_03_robot_stopped"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    },
+    {
+      "gate": "before_unloading",
+      "requirements": [
+        "req_04_goal_position",
+        "req_05_goal_orientation",
+        "req_06_robot_stopped"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    },
+    {
+      "gate": "loaded_travel",
+      "requirements": [
+        "req_07_payload_presence",
+        "req_08_payload_quantity",
+        "req_09_payload_type",
+        "req_10_color",
+        "req_11_payload_in_transport_position",
+        "req_12_payload_secured"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    },
+    {
+      "gate": "task_completion",
+      "requirements": [
+        "req_13_payload_absent_from_carrier_after_unloading",
+        "req_14_payload_at_destination",
+        "req_15_destination_handover"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    }
+  ]
+}

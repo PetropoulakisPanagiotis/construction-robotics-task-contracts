@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/evidence_provider.schema.json",
+  "title": "Potential evidence-provider declaration (not task verification)",
+  "type": "object",
+  "properties": {
+    "provider_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "enum": [
+        "vlm_assessment",
+        "object_counting",
+        "rgbd_geometry",
+        "human_attestation",
+        "pose_comparison",
+        "state_quality_check",
+        "state_motion_check",
+        "record_completeness_check",
+        "joint_state_check",
+        "gripper_feedback_check",
+        "rgbd_payload_assessment"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supported_checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "requires_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sensor_bindings": {
+      "$ref": "bindings.schema.json#/$defs/sensor_bindings"
+    },
+    "compute_bindings": {
+      "$ref": "bindings.schema.json#/$defs/compute_bindings"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "artifact.schema.json"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "provider_id",
+    "method",
+    "description",
+    "supported_checks"
+  ],
+  "additionalProperties": false
+}

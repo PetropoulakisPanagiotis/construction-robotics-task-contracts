@@ -1,0 +1,12 @@
+{
+  "case_id": "E3_050",
+  "scenario": "capabilities_complete_control",
+  "document_type": "capabilities",
+  "fixture": "capabilities.json",
+  "mode": "ASSISTED",
+  "changes": [],
+  "inspect_paths": [
+    "/robot_id"
+  ],
+  "category": "control"
+}

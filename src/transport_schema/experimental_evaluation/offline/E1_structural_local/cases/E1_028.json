@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_028",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "valid_add_distinct_power",
+  "category": "valid",
+  "reason": "valid add distinct power",
+  "changes": [
+    {
+      "op": "append",
+      "path": "/power_system/battery_packs",
+      "value": {
+        "battery_id": "backup_battery"
+      }
+    }
+  ]
+}

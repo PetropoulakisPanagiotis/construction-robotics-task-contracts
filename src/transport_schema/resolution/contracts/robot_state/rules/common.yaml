@@ -1,0 +1,26 @@
+version: 2
+document_type: robot_state
+schema_name: robot_state.schema.json
+rules:
+  robot_id:
+    on_missing: [{action: REQUEST_SOURCE}]
+  profile_revision:
+    on_missing:
+      - {method: REGISTRY_LOOKUP, source: ACTIVE_PROFILE_REVISION}
+      - {action: REQUEST_SOURCE}
+  sequence:
+    on_missing: [{action: REQUEST_SOURCE}]
+  timestamp:
+    on_missing: [{action: REQUEST_SOURCE}]
+  operational_state:
+    on_missing: [{action: REQUEST_SOURCE}]
+  faults:
+    on_missing: [{action: REQUEST_SOURCE}]
+  # Non-observational, optional descriptive metadata only.
+  # Validated YAML source file -> bounded template -> reviewed constant.
+  status_message:
+    optional: true
+    on_missing:
+      - {method: FILE_LOOKUP, source: FILE_STATUS_MESSAGE}
+      - {method: TEMPLATE, source: ROBOT_STATUS_NOTE}
+      - {method: CONSTANT, source: DEFAULT_STATUS_MESSAGE}

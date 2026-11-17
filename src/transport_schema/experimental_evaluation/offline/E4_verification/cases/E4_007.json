@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_007",
+  "scenario": "cosmetic_fail",
+  "statuses": {
+    "loading_cosmetic": "FAIL"
+  }
+}

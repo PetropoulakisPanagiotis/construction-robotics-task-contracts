@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_030",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "schema_invalid_subsystems_type",
+  "category": "schema_invalid",
+  "reason": "schema invalid subsystems type",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/subsystems",
+      "value": []
+    }
+  ]
+}

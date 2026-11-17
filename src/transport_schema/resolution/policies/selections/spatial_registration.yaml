@@ -1,0 +1,6 @@
+# Explicit optional policy selection, never implicit admission.
+version: 1
+document_type: spatial_registration
+resolution_policy:
+  default: ASSISTED
+  overrides: {}

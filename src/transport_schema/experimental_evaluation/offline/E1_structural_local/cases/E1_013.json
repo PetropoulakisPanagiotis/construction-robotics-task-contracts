@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_013",
+  "scenario": "schema_extra_velocity_field",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/subsystems/mobile_base/velocity/unknown",
+      "value": 1
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema extra velocity field"
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "robot_id": "arm_inspection_only_01",
+  "profile_revision": "example_config_03_v654",
+  "revision": "context_01",
+  "allowed_room_refs": [],
+  "authorized_zone_refs": []
+}

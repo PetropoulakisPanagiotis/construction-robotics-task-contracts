@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_008",
+  "scenario": "source_zone_loading_prohibited",
+  "changes": {
+    "zones": [
+      {
+        "op": "set",
+        "path": "/zones/MATERIAL_ZONE_00/allowed_operations",
+        "value": []
+      }
+    ]
+  },
+  "omit": []
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_023",
+  "scenario": "operating_profile_revision_stale",
+  "changes": {
+    "operating_context": [
+      {
+        "op": "set",
+        "path": "/profile_revision",
+        "value": "config_01"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L3"
+}

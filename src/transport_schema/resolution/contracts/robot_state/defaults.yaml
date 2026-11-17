@@ -1,0 +1,18 @@
+# Reviewed, non-observational fallbacks. These cannot fill measured robot state.
+version: 1
+document_type: robot_state
+defaults:
+  ROBOT_STATUS_NOTE:
+    method: TEMPLATE
+    target_path: status_message
+    template: 'No additional status information supplied for robot {robot_id} (generated note)'
+
+  DEFAULT_STATUS_MESSAGE:
+    method: CONSTANT
+    target_path: status_message
+    value: 'No additional status information supplied (generated note)'
+
+  UNKNOWN_FAULT_STATUS:
+    method: ENUM_DEFAULT
+    target_path: faults.status
+    value: UNKNOWN

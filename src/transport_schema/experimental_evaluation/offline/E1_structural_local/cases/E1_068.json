@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_068",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "local_asset_self_derivation",
+  "category": "local_invalid",
+  "reason": "local asset self derivation",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/assets/occupancy_2d/derived_from_refs",
+      "value": [
+        "occupancy_2d"
+      ]
+    }
+  ]
+}

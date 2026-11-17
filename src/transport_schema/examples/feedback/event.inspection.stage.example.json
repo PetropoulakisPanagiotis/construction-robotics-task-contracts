@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.1",
+  "task_id": "inspect_demo_001",
+  "task_revision": 4,
+  "execution_id": "exec_inspection_001",
+  "robot_id": "husky_01",
+  "event_id": "inspection_acquisition_running_01",
+  "event_at": "2026-10-29T17:00:30Z",
+  "event_type": "stage",
+  "stage": "acquiring_data",
+  "stage_state": "RUNNING",
+  "message": "acquiring_data running"
+}

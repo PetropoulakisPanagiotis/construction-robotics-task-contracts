@@ -1,0 +1,21 @@
+{
+  "case_id": "E2_013",
+  "scenario": "mass_over_capacity",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/payload/total_mass_kg",
+        "value": 30.0
+      }
+    ],
+    "profile": [
+      {
+        "op": "set",
+        "path": "/attachments/husky_flat_platform_v1/carrier_properties/payload_limits/max_total_payload_mass_kg",
+        "value": 20.0
+      }
+    ]
+  },
+  "omit": []
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "E1_077",
+  "kind": "spatial_registration",
+  "fixture": "spatial_registration.json",
+  "scenario": "local_scaled_rotation_quaternion",
+  "category": "local_invalid",
+  "reason": "local scaled rotation quaternion",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/transform/rotation_xyzw",
+      "value": [
+        0,
+        0,
+        0,
+        0.5
+      ]
+    }
+  ]
+}

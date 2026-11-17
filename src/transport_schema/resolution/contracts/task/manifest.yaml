@@ -1,0 +1,180 @@
+version: 1
+document_type: task
+schema_name: task.schema.json
+rule_modules:
+- task/core
+reviewed_inputs:
+  acquisition: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  acquisition.mode: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  acquisition.robot_goal_pose: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  acquisition.robot_goal_pose.frame_id: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.navigation_verification_rule_id: Required or conditional
+    producer-owned field; supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.orientation: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.orientation.w: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.orientation.x: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.orientation.y: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.orientation.z: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.position: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.position.x: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.position.y: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  acquisition.robot_goal_pose.position.z: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  acquisition.sensor_requests: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  acquisition.sensor_requests[].data_type: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  acquisition.sensor_requests[].request_id: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  acquisition.sensor_requests[].sensor_ref: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  acquisition.sensor_requests[].verification_rule_id: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  destination: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  destination.arrival_pose: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  destination.arrival_pose.frame_id: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.navigation_verification_rule_id: Required or conditional
+    producer-owned field; supply authoritative value, never synthesize.
+  destination.arrival_pose.orientation: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.orientation.w: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.orientation.x: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.orientation.y: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.orientation.z: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.position: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.position.x: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.position.y: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.arrival_pose.position.z: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  destination.zone_ref: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  destination_receipt_required: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  goal_pose: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  goal_pose.frame_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.navigation_verification_rule_id: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  goal_pose.orientation: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.orientation.w: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.orientation.x: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.orientation.y: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.orientation.z: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.position: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.position.x: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.position.y: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  goal_pose.position.z: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  load_handling_mode: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  payload: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  payload.carrier_ref: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  payload.load_units: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  payload.load_units[].category: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  payload.load_units[].contents[].category: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  payload.load_units[].contents[].quantity: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  payload.load_units[].load_unit_id: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  payload.load_units[].quantity: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  payload.load_units[].verification_rule_id: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  payload.payload_id: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  payload.retention: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  payload.retention.confirmation_required: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  payload.retention.method: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  source: Required or conditional producer-owned field; supply authoritative value,
+    never synthesize.
+  source.arrival_pose: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  source.arrival_pose.frame_id: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  source.arrival_pose.navigation_verification_rule_id: Required or conditional producer-owned
+    field; supply authoritative value, never synthesize.
+  source.arrival_pose.orientation: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  source.arrival_pose.orientation.w: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  source.arrival_pose.orientation.x: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  source.arrival_pose.orientation.y: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  source.arrival_pose.orientation.z: Required or conditional producer-owned field;
+    supply authoritative value, never synthesize.
+  source.arrival_pose.position: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  source.arrival_pose.position.x: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  source.arrival_pose.position.y: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  source.arrival_pose.position.z: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  source.zone_ref: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  schema_version: Producer-owned; no synthetic value or implied verification
+  task_id: Producer-owned; no synthetic value or implied verification
+  task_revision: Producer-owned; no synthetic value or implied verification
+  task_type: Producer-owned; no synthetic value or implied verification
+  robot_id: Producer-owned; no synthetic value or implied verification
+  issue_policy_set_id: Producer-owned; no synthetic value or implied verification
+  steps: Composite child references require authoritative immutable task revisions.
+  steps[].step_id: Stable step occurrence identity, not a generated robot command.
+  steps[].task_ref.task_id: Exact child task identity.
+  steps[].task_ref.task_revision: Exact immutable child task revision.
+  steps[].depends_on: Explicit prerequisite steps without inferred execution.
+  steps[].task_ref: Immutable child-task reference, no inferred identities.
+  verification_policy_ref: Source-owned conditional verification data; request authoritative
+    input, do not synthesize.
+  verification_policy_ref.policy_id: Source-owned conditional verification data; request
+    authoritative input, do not synthesize.
+  verification_policy_ref.policy_revision: Source-owned conditional verification data;
+    request authoritative input, do not synthesize.
+  analysis_requests: Producer-owned input; supply from the authoritative contract
+    producer, never synthesize.
+  analysis_requests[].request_id: Producer-owned input; supply from the authoritative
+    contract producer, never synthesize.
+  analysis_requests[].source_ref: Producer-owned input; supply from the authoritative
+    contract producer, never synthesize.
+  analysis_requests[].verification_rule_id: Producer-owned input; supply from the
+    authoritative contract producer, never synthesize.

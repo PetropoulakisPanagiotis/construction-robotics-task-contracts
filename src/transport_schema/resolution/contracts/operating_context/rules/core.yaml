@@ -1,0 +1,20 @@
+# Missing source-owned references must be supplied, not guessed.
+version: 2
+document_type: operating_context
+schema_name: robot_operating_context.schema.json
+rules:
+  robot_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  profile_revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  allowed_room_refs:
+    on_missing:
+    - action: REQUEST_SOURCE
+  authorized_zone_refs:
+    on_missing:
+    - action: REQUEST_SOURCE

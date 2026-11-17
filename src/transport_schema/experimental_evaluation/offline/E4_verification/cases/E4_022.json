@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_022",
+  "scenario": "check_source_stopped_fail",
+  "pathway": "gate",
+  "statuses": {
+    "source_stopped": "FAIL"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "E1_073",
+  "kind": "spatial_registration",
+  "fixture": "spatial_registration.json",
+  "scenario": "valid_unit_yaw",
+  "category": "valid",
+  "reason": "valid unit yaw",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/transform/rotation_xyzw",
+      "value": [
+        0,
+        0,
+        0.6,
+        0.8
+      ]
+    }
+  ]
+}

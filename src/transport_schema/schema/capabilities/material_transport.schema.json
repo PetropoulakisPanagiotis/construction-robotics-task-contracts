@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capabilities/material_transport.schema.json",
+  "title": "material_transport capability",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sensor_bindings": {
+      "$ref": "../common/bindings.schema.json#/$defs/sensor_bindings"
+    },
+    "compute_bindings": {
+      "$ref": "../common/bindings.schema.json#/$defs/compute_bindings"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/artifact.schema.json"
+      },
+      "minItems": 0
+    },
+    "carrier_selection_rule": {
+      "enum": [
+        "exactly_one_active"
+      ]
+    },
+    "carrier_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "carrier_handling": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "direct_payload_allowed": {
+            "type": "boolean"
+          },
+          "supported_load_handling_units": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "supported_retention_methods": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "direct_payload_allowed",
+          "supported_load_handling_units"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "load_handling_modes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "payload_admission": {
+      "type": "object",
+      "properties": {
+        "prohibited_hazard_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "prohibited_hazard_classes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "description",
+    "carrier_refs",
+    "carrier_handling",
+    "load_handling_modes"
+  ],
+  "additionalProperties": false
+}

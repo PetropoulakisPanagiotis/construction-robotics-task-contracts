@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_071",
+  "kind": "spatial_registration",
+  "fixture": "spatial_registration.json",
+  "scenario": "valid_original_registration",
+  "category": "valid",
+  "reason": "valid original registration",
+  "changes": []
+}

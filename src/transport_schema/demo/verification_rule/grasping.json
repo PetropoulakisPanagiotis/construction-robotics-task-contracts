@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.3",
+  "verification_rule_id": "grasp_hold_example",
+  "task_type": "grasping",
+  "description": "Gripper feedback and object-in-gripper observations only. This does not establish secure retention or handling safety; those require independent runtime controls.",
+  "completion": {
+    "rules": {
+      "gripper_state_freshness": {
+        "enabled": true,
+        "max_age_s": null
+      },
+      "gripper_position_reached": {
+        "enabled": false
+      },
+      "object_in_gripper": {
+        "enabled": true
+      }
+    }
+  }
+}

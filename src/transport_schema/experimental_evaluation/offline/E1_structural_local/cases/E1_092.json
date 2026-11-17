@@ -1,0 +1,26 @@
+{
+  "case_id": "E1_092",
+  "kind": "issue_policies",
+  "fixture": "issue_policies.json",
+  "scenario": "local_different_policy_same_code",
+  "category": "local_invalid",
+  "reason": "local different policy same code",
+  "changes": [
+    {
+      "op": "append",
+      "path": "/policies",
+      "value": {
+        "issue_code": "NAV_BLOCKED",
+        "severity": "requires_human",
+        "response": "hold_for_human",
+        "timeout_s": 120,
+        "authorized_actor_ids": [
+          "operator_01"
+        ],
+        "applies_to_task_types": [
+          "transport"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+version: 1
+document_type: issue_policies
+schema_name: issue_policies.schema.json
+rule_modules:
+- issue_policies/core
+reviewed_inputs:
+  policies[].authorized_actor_ids: Required or conditional producer-owned field; supply
+    authoritative value, never synthesize.
+  policies[].issue_code: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  policies[].max_retries: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  policies[].response: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  policies[].severity: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  policies[].timeout_s: Required or conditional producer-owned field; supply authoritative
+    value, never synthesize.
+  schema_version: Producer-owned; no synthetic value or implied verification
+  policy_set_id: Producer-owned; no synthetic value or implied verification
+  policies: Producer-owned; no synthetic value or implied verification

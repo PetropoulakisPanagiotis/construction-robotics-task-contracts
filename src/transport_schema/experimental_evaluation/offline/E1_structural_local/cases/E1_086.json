@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_086",
+  "kind": "feedback",
+  "fixture": "feedback.json",
+  "scenario": "local_future_goal_error_observation",
+  "category": "local_invalid",
+  "reason": "local future goal error observation",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/data/goal_error/observed_at",
+      "value": "2026-10-29T18:00:00Z"
+    }
+  ]
+}

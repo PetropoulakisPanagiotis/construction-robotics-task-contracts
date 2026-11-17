@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_017",
+  "scenario": "context_wrong_profile_revision",
+  "changes": {
+    "operating_context": [
+      {
+        "op": "set",
+        "path": "/profile_revision",
+        "value": "wrong_revision"
+      }
+    ]
+  },
+  "omit": []
+}

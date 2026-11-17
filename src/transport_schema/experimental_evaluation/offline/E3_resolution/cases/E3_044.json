@@ -1,0 +1,18 @@
+{
+  "case_id": "E3_044",
+  "scenario": "task_missing_robot_id",
+  "document_type": "task",
+  "fixture": "task.json",
+  "mode": "ASSISTED",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/robot_id"
+    }
+  ],
+  "inspect_paths": [
+    "/robot_id"
+  ],
+  "category": "abstention"
+}

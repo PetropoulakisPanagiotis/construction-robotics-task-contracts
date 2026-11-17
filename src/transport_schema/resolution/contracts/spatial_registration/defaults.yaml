@@ -1,0 +1,4 @@
+# No synthetic transforms, provenance or evidence.
+version: 1
+document_type: spatial_registration
+defaults: {}

@@ -1,0 +1,31 @@
+{
+  "case_id": "E1_067",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "local_three_asset_derivation_cycle",
+  "category": "local_invalid",
+  "reason": "local three asset derivation cycle",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/assets/occupancy_2d/derived_from_refs",
+      "value": [
+        "semantic_labels"
+      ]
+    },
+    {
+      "op": "set",
+      "path": "/assets/semantic_labels/derived_from_refs",
+      "value": [
+        "pointcloud_3d"
+      ]
+    },
+    {
+      "op": "set",
+      "path": "/assets/pointcloud_3d/derived_from_refs",
+      "value": [
+        "occupancy_2d"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+# REVIEWED PACKAGE MANIFEST — not caller-supplied or runtime-editable.
+# Select only trusted packaged resolution-rule modules. The rule targets and
+# MARK_UNKNOWN permissions are derived from those modules and schema-checked;
+# no separate path allowlists need to be synchronized.
+# reviewed_inputs assigns required/conditional fields to external producers;
+# this never supplies measurements, statuses, or timestamps.
+version: 1
+document_type: robot_state
+schema_name: robot_state.schema.json
+rule_modules:
+- robot_state/common
+- robot_state/attachments
+- robot_state/mobile_base
+- robot_state/manipulators
+- robot_state/grippers
+- robot_state/power
+- robot_state/faults
+reviewed_inputs:
+  schema_version: Producer declares the contract version; never guessed.
+  subsystems: Producer provides at least one functional subsystem report; empty objects fail schema validation.
+  faults.active: Producer reports complete active faults when status KNOWN.
+  faults.observed_at: KNOWN faults require original diagnostic assessment time; do not invent.
+  faults.active[].code: Fault observation source provides code.
+  faults.active[].severity: Fault observation source provides severity.
+  attachments[].mount_id: Mount observation identifies a declared dynamic mount.
+  attachments[].status: Mount provider reports attached/empty/unknown.
+  attachments[].observed_at: ATTACHED or EMPTY is a timestamped physical report; source must supply time.
+  attachments[].attachment_id: Required only for ATTACHED; observe identifier independently.
+  subsystems.grippers[].control_state: Required controller status from an authoritative source; UNKNOWN if
+    not established; never infer ENABLED.
+  subsystems.grippers[].gripper_id: Actuator source identifies registered gripper.
+  subsystems.grippers[].state: Gripper source reports current actuation state.
+  subsystems.grippers[].observed_at: Known OPEN/CLOSED/PARTIALLY_OPEN/MOVING requires actual sample time.
+  subsystems.manipulators[].control_state: Required controller status from an authoritative source; UNKNOWN
+    if not established; never infer ENABLED.
+  subsystems.manipulators[].manipulator_id: Joint publisher identifies registered manipulator.
+  subsystems.manipulators[].motion_state: Motion publisher reports manipulator movement state.
+  subsystems.manipulators[].joint_state_status: Publisher reports joint availability explicitly.
+  subsystems.manipulators[].joints: Conditionally required for KNOWN; do not synthesize joints.
+  subsystems.manipulators[].observed_at: KNOWN requires the original joint observation timestamp; do not fabricate
+    it.
+  subsystems.manipulators[].joints[].joint_name: Measured joint names must match profile.
+  subsystems.manipulators[].joints[].joint_type: Observed joints must match typed profile.
+  subsystems.manipulators[].joints[].position: Conditional KNOWN joint evidence comes from the joint publisher.
+  subsystems.manipulators[].joints[].velocity: Conditional KNOWN joint evidence comes from the joint publisher.
+  subsystems.manipulators[].joints[].position_unit: Required when position is reported.
+  subsystems.manipulators[].joints[].velocity_unit: Required when velocity is reported.
+  subsystems.mobile_base.localization: Mobile-base source must supply localization status.
+  subsystems.mobile_base.localization.pose: Fresh full 3D pose required only when OK/DEGRADED.
+  subsystems.mobile_base.localization.pose.position: Complete observed 3D position, never filled with zero.
+  subsystems.mobile_base.localization.pose.position.x_m: Actual 3D pose component from estimator.
+  subsystems.mobile_base.localization.pose.position.y_m: Actual 3D pose component from estimator.
+  subsystems.mobile_base.localization.pose.position.z_m: Actual 3D pose component from estimator.
+  subsystems.mobile_base.localization.pose.orientation: Complete measured/estimated quaternion.
+  subsystems.mobile_base.localization.pose.orientation.x: Estimated quaternion component.
+  subsystems.mobile_base.localization.pose.orientation.y: Estimated quaternion component.
+  subsystems.mobile_base.localization.pose.orientation.z: Estimated quaternion component.
+  subsystems.mobile_base.localization.pose.orientation.w: Estimated quaternion component.
+  subsystems.mobile_base.velocity.status: Velocity publisher declares whether data is available.
+  subsystems.mobile_base.velocity.linear_x_mps: Conditional KNOWN requires observed linear velocity.
+  subsystems.mobile_base.velocity.angular_z_radps: Conditional KNOWN requires observed turn rate.
+  subsystems.mobile_base.velocity.observed_at: Conditional KNOWN requires original source observation timestamp,
+    never invented.
+  power.sources: Producer reports all registered monitored sources; no invented identity, type or readings.
+  power.sources[].power_id: Source ID originates in the registered profile.
+  power.sources[].supply_type: Profile supplies the expected source category; producer reports actual type.
+  power.sources[].status: Real source must report state; UNKNOWN is not healthy.
+  power.sources[].observed_at: Original source timestamp; cannot be inferred from snapshot time.

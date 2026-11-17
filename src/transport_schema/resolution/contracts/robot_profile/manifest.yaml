@@ -1,0 +1,179 @@
+# Reviewed producer-source responsibilities; no verification implied.
+version: 1
+document_type: robot_profile
+schema_name: robot_profile.schema.json
+rule_modules:
+- robot_profile/core
+reviewed_inputs:
+  artifacts[].kind: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  artifacts[].uri: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  base_motion_limits.max_angular_acceleration_radps2: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  base_motion_limits.max_angular_deceleration_radps2: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  base_motion_limits.max_angular_jerk_radps3: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  base_motion_limits.max_angular_velocity_radps: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  base_motion_limits.max_linear_acceleration_mps2: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  base_motion_limits.max_linear_deceleration_mps2: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  base_motion_limits.max_linear_jerk_mps3: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  base_motion_limits.max_linear_velocity_mps: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  compute_systems[].artifacts[].kind: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  compute_systems[].artifacts[].uri: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  compute_systems[].compute_id: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  compute_systems[].computer_name: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  compute_systems[].gpus[].gpu_id: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  compute_systems[].network_interfaces: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  compute_systems[].network_interfaces[].connection_type: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  compute_systems[].network_interfaces[].interface_name: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  compute_systems[].network_interfaces[].ip_addresses: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  compute_systems[].network_interfaces[].network_name: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  compute_systems[].storage[].storage_id: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  identity.physical_properties: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  identity.physical_properties.overall_dimensions_m: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  identity.physical_properties.overall_dimensions_m.height: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  identity.physical_properties.overall_dimensions_m.length: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  identity.physical_properties.overall_dimensions_m.width: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  identity.physical_properties.total_system_mass_kg: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  identity.robot_type: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  manipulator_motion_limits.max_tcp_angular_velocity_radps: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  manipulator_motion_limits.max_tcp_linear_velocity_mps: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  power_system.battery_packs: Required or conditional source-owned input; supply and
+    validate from its authoritative contract producer (no synthetic value).
+  power_system.battery_packs[].artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  power_system.battery_packs[].artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  power_system.battery_packs[].battery_id: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  power_system.external_power_sources: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  power_system.external_power_sources[].artifacts[].kind: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  power_system.external_power_sources[].artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  power_system.external_power_sources[].source_id: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  schema_version: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  sensors[].artifacts[].kind: Required or conditional source-owned input; supply and
+    validate from its authoritative contract producer (no synthetic value).
+  sensors[].artifacts[].uri: Required or conditional source-owned input; supply and
+    validate from its authoritative contract producer (no synthetic value).
+  sensors[].frames: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  sensors[].frames.sensor_frame_id: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  sensors[].mount: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  sensors[].mount.parent_ref: Required or conditional source-owned input; supply and
+    validate from its authoritative contract producer (no synthetic value).
+  sensors[].sensor_id: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  sensors[].type: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  subsystems.base.artifacts[].kind: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  subsystems.base.artifacts[].uri: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  subsystems.base.drive_type: Required or conditional source-owned input; supply and
+    validate from its authoritative contract producer (no synthetic value).
+  subsystems.base.frames: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  subsystems.base.frames.base_frame_id: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  subsystems.base.mobility: Required or conditional source-owned input; supply and
+    validate from its authoritative contract producer (no synthetic value).
+  subsystems.base.mobility.supported_terrain_types: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  subsystems.base.mobility.unsupported_terrain_types: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  subsystems.base.type: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  subsystems.manipulator: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  subsystems.manipulator.artifacts[].kind: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  subsystems.manipulator.artifacts[].uri: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  subsystems.manipulator.limits.max_payload_mass_kg: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  subsystems.manipulator.limits.max_reach_m: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  subsystems.manipulator.manipulator_id: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  subsystems.manipulator.type: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  subsystems.manipulator.workspace.artifacts: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  subsystems.manipulator.workspace.artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  subsystems.manipulator.workspace.artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  subsystems.manipulator.workspace.reference_frame_id: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  subsystems.manipulator.workspace.representation: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  base_motion_limits: Source-owned conditional property; must be provided and reviewed,
+    never synthesized by resolution.
+  manipulator_motion_limits: Source-owned conditional property; must be provided and
+    reviewed, never synthesized by resolution.

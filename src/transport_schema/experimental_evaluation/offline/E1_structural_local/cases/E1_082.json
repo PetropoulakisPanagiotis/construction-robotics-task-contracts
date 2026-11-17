@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_082",
+  "kind": "feedback",
+  "fixture": "feedback.json",
+  "scenario": "valid_message_update",
+  "category": "valid",
+  "reason": "valid message update",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/message",
+      "value": "Offline progress information"
+    }
+  ]
+}

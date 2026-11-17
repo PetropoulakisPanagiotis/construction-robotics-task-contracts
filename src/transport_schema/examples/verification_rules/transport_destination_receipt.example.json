@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.3",
+  "verification_rule_id": "transport_destination_receipt_example",
+  "task_type": "transport",
+  "description": "Illustrative positive destination-linked checks, requiring authenticated and authorized evidence. No runtime provider is assumed.",
+  "payload": {
+    "category": "material",
+    "type": "brick"
+  },
+  "loading": {
+    "rules": {
+      "payload_presence": {
+        "enabled": true
+      },
+      "payload_quantity": {
+        "enabled": true
+      },
+      "payload_type": {
+        "enabled": true
+      },
+      "color": {
+        "enabled": true
+      },
+      "material": {
+        "enabled": false
+      },
+      "payload_in_transport_position": {
+        "enabled": true
+      },
+      "payload_secured": {
+        "enabled": true
+      }
+    }
+  },
+  "delivery": {
+    "rules": {
+      "payload_absent_from_carrier_after_unloading": {
+        "enabled": true
+      },
+      "payload_at_destination": {
+        "enabled": true
+      },
+      "destination_handover": {
+        "enabled": true
+      }
+    }
+  }
+}

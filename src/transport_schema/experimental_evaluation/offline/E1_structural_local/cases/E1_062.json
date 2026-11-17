@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_062",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "valid_revision",
+  "category": "valid",
+  "reason": "valid revision",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/revision",
+      "value": 2
+    }
+  ]
+}

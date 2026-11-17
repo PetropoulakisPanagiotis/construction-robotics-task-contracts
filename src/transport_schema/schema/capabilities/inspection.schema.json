@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capabilities/inspection.schema.json",
+  "title": "inspection capability",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "compute_bindings": {
+      "$ref": "../common/bindings.schema.json#/$defs/compute_bindings"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/artifact.schema.json"
+      },
+      "minItems": 0
+    },
+    "verification_support": {
+      "allOf": [
+        {
+          "$ref": "../common/verification_support.schema.json"
+        },
+        {
+          "properties": {
+            "evidence_providers": {
+              "items": {
+                "properties": {
+                  "supported_checks": {
+                    "items": {
+                      "$ref": "../common/check_ids.schema.json#/$defs/inspection"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_sources": {
+      "type": "array",
+      "description": "Named inspection sources: raw sensor acquisition or processing with declared required input modalities and possible output types.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "source_type": {
+            "enum": [
+              "sensor",
+              "processing"
+            ]
+          },
+          "sensor_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            }
+          },
+          "input_types": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "rgb",
+                "depth",
+                "point_cloud"
+              ]
+            }
+          },
+          "output_types": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "rgb",
+                "depth",
+                "point_cloud",
+                "string",
+                "image"
+              ]
+            }
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source_id",
+          "source_type",
+          "sensor_refs",
+          "output_types"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "source_type": {
+                  "const": "sensor"
+                }
+              },
+              "required": [
+                "source_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "sensor_refs": {
+                  "maxItems": 1
+                },
+                "output_types": {
+                  "items": {
+                    "enum": [
+                      "rgb",
+                      "depth",
+                      "point_cloud"
+                    ]
+                  }
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "method"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "input_types"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "source_type": {
+                  "const": "processing"
+                }
+              },
+              "required": [
+                "source_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "method",
+                "input_types"
+              ],
+              "properties": {
+                "output_types": {
+                  "items": {
+                    "enum": [
+                      "string",
+                      "image"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "description",
+    "data_sources"
+  ],
+  "additionalProperties": false
+}

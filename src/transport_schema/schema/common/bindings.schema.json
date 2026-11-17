@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/bindings.schema.json",
+  "title": "Robot-inventory bindings (plural roles)",
+  "$defs": {
+    "sensor_binding": {
+      "type": "object",
+      "properties": {
+        "sensor_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "sensor_ref",
+        "roles"
+      ],
+      "additionalProperties": false
+    },
+    "compute_binding": {
+      "type": "object",
+      "properties": {
+        "compute_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "compute_ref",
+        "roles"
+      ],
+      "additionalProperties": false
+    },
+    "sensor_bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sensor_binding"
+      },
+      "minItems": 0
+    },
+    "compute_bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compute_binding"
+      },
+      "minItems": 0
+    }
+  }
+}

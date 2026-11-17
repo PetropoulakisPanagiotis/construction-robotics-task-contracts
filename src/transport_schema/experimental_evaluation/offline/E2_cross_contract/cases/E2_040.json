@@ -1,0 +1,22 @@
+{
+  "case_id": "E2_040",
+  "scenario": "mass_40_kg_limit_35_kg",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/payload/total_mass_kg",
+        "value": 40
+      }
+    ],
+    "profile": [
+      {
+        "op": "set",
+        "path": "/attachments/husky_flat_platform_v1/carrier_properties/payload_limits/max_total_payload_mass_kg",
+        "value": 35
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L4"
+}

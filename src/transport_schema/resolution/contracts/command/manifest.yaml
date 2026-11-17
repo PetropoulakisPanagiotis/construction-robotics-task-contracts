@@ -1,0 +1,15 @@
+version: 1
+document_type: command
+schema_name: command.schema.json
+rule_modules:
+- command/core
+reviewed_inputs:
+  schema_version: Producer-owned; no synthetic value or implied verification
+  command_id: Producer-owned; no synthetic value or implied verification
+  task_id: Producer-owned; no synthetic value or implied verification
+  task_revision: Producer-owned; no synthetic value or implied verification
+  execution_id: Producer-owned; no synthetic value or implied verification
+  robot_id: Producer-owned; no synthetic value or implied verification
+  issued_at: Producer-owned; no synthetic value or implied verification
+  action: Producer-owned; no synthetic value or implied verification
+  expected_state: Producer-owned; no synthetic value or implied verification

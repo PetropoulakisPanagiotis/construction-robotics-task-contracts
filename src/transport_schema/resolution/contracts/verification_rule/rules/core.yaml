@@ -1,0 +1,20 @@
+# Missing required source-owned fields are never synthesized.
+version: 2
+document_type: verification_rule
+schema_name: verification_rule.schema.json
+rules:
+  verification_rule_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  task_type:
+    on_missing:
+    - action: REQUEST_SOURCE
+  completion:
+    on_missing:
+    - action: REQUEST_SOURCE
+  loading:
+    on_missing:
+    - action: REQUEST_SOURCE
+  delivery:
+    on_missing:
+    - action: REQUEST_SOURCE

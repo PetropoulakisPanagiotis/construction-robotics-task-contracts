@@ -1,0 +1,22 @@
+version: 2
+document_type: composite_execution
+schema_name: composite_execution.schema.json
+rules:
+  schema_version:
+    on_missing:
+    - action: REQUEST_SOURCE
+  task_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  task_revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  execution_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  robot_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  bindings:
+    on_missing:
+    - action: REQUEST_SOURCE

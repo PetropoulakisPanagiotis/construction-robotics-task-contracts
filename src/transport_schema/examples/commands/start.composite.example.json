@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.1",
+  "command_id": "cmd_parent_start_001",
+  "task_id": "inspect_and_deliver_demo_001",
+  "task_revision": 1,
+  "execution_id": "exec_parent_001",
+  "robot_id": "husky_01",
+  "issued_at": "2026-10-29T17:00:00Z",
+  "action": "START",
+  "expected_state": "READY",
+  "reason": "Coordinator-only start request; never robot motion authorization"
+}

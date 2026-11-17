@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_063",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "valid_notes",
+  "category": "valid",
+  "reason": "valid notes",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/notes",
+      "value": "Offline illustrative map resource"
+    }
+  ]
+}

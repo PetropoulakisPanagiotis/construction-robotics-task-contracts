@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/common.schema.json",
+  "title": "Common Contract Types",
+  "description": "Reusable primitive and cross-cutting definitions shared by the robot information contracts.",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "issue_code": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*$"
+    },
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "UTC RFC 3339 timestamp with mandatory uppercase Z suffix; offsets and timezone-free strings are not accepted."
+    },
+    "pose_3d": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Measured/estimated full rigid-body pose, not a 2D projection with fabricated z or roll/pitch.",
+      "required": [
+        "position",
+        "orientation"
+      ],
+      "properties": {
+        "position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x_m",
+            "y_m",
+            "z_m"
+          ],
+          "properties": {
+            "x_m": {
+              "type": "number"
+            },
+            "y_m": {
+              "type": "number"
+            },
+            "z_m": {
+              "type": "number"
+            }
+          }
+        },
+        "orientation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "z",
+            "w"
+          ],
+          "description": "Quaternion (x,y,z,w), components must lie in [-1,1] and unit norm is checked by Python semantic validator.",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "z": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "w": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

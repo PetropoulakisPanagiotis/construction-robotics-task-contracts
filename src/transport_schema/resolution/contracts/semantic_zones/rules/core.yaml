@@ -1,0 +1,20 @@
+# Missing required source-owned fields are never synthesized.
+version: 2
+document_type: semantic_zones
+schema_name: semantic_zones.schema.json
+rules:
+  schema_version:
+    on_missing:
+    - action: REQUEST_SOURCE
+  revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  validated:
+    on_missing:
+    - action: REQUEST_SOURCE
+  topology:
+    on_missing:
+    - action: REQUEST_SOURCE
+  zones:
+    on_missing:
+    - action: REQUEST_SOURCE

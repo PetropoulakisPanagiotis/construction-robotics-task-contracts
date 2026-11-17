@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_046",
+  "kind": "capabilities",
+  "fixture": "capabilities.json",
+  "scenario": "local_navigation_localization_cycle",
+  "category": "local_invalid",
+  "reason": "local navigation localization cycle",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/capability_profiles/localization/requires_capabilities",
+      "value": [
+        "navigation"
+      ]
+    }
+  ]
+}

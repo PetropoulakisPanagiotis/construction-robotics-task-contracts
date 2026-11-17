@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_026",
+  "scenario": "check_loading_secured_fail",
+  "pathway": "gate",
+  "statuses": {
+    "loading_secured": "FAIL"
+  }
+}

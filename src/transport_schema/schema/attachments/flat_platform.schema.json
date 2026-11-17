@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "attachments/flat_platform.schema.json",
+  "title": "Flat Platform attachment",
+  "allOf": [
+    {
+      "$ref": "carrier.schema.json"
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "flat_platform"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

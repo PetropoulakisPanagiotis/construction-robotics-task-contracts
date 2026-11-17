@@ -1,0 +1,14 @@
+{
+  "case_id": "E1_090",
+  "kind": "issue_policies",
+  "fixture": "issue_policies.json",
+  "scenario": "schema_missing_policy_set_id",
+  "category": "schema_invalid",
+  "reason": "schema missing policy set id",
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/policy_set_id"
+    }
+  ]
+}

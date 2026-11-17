@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_009",
+  "scenario": "destination_zone_unloading_prohibited",
+  "changes": {
+    "zones": [
+      {
+        "op": "set",
+        "path": "/zones/MATERIAL_ZONE_W12/allowed_operations",
+        "value": []
+      }
+    ]
+  },
+  "omit": []
+}

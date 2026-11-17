@@ -1,0 +1,14 @@
+{
+  "case_id": "E1_029",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "schema_missing_robot_id",
+  "category": "schema_invalid",
+  "reason": "schema missing robot id",
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/robot_id"
+    }
+  ]
+}

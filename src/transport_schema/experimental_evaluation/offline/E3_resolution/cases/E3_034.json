@@ -1,0 +1,18 @@
+{
+  "case_id": "E3_034",
+  "scenario": "semantic_zones_missing_revision",
+  "document_type": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "mode": "STRICT",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/revision"
+    }
+  ],
+  "inspect_paths": [
+    "/revision"
+  ],
+  "category": "abstention"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "environment_id": "ENV_SITE",
+  "revision": 1,
+  "topology_refs": [
+    "LAB_SITE"
+  ],
+  "notes": "Converted from synthetic legacy map metadata; assets and frames are declarations only. No registration or TF established.",
+  "assets": {
+    "occupancy_2d": {
+      "type": "2d_occupancy_grid",
+      "uri": "assets/maps/site/map.yaml",
+      "frame_id": "site_map",
+      "notes": "Synthetic site occupancy grid; covers an example portion of the site, not a verified operational area."
+    }
+  }
+}

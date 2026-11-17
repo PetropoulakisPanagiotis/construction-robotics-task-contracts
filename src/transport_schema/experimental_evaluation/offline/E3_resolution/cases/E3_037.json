@@ -1,0 +1,18 @@
+{
+  "case_id": "E3_037",
+  "scenario": "semantic_zones_missing_topology",
+  "document_type": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "mode": "STRICT",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/topology"
+    }
+  ],
+  "inspect_paths": [
+    "/topology"
+  ],
+  "category": "abstention"
+}

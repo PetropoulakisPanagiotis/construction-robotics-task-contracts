@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "task_id": "inspect_and_deliver_demo_001",
+  "task_revision": 1,
+  "execution_id": "exec_parent_001",
+  "robot_id": "husky_01",
+  "bindings": [
+    {
+      "step_id": "inspect_material",
+      "task_id": "inspect_demo_001",
+      "task_revision": 4,
+      "execution_id": "exec_inspection_001",
+      "attempt": 1,
+      "bound_at": "2026-10-29T17:00:10Z"
+    },
+    {
+      "step_id": "deliver_material",
+      "task_id": "transport_demo_001",
+      "task_revision": 4,
+      "execution_id": "exec_transport_001",
+      "attempt": 1,
+      "bound_at": "2026-10-29T17:15:00Z"
+    }
+  ]
+}

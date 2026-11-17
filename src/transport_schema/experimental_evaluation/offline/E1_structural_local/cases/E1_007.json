@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_007",
+  "scenario": "schema_extra_field",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/nonexistent_field",
+      "value": 5
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema extra field"
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_022",
+  "scenario": "operating_robot_identity_secondary",
+  "changes": {
+    "operating_context": [
+      {
+        "op": "set",
+        "path": "/robot_id",
+        "value": "husky_02"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L3"
+}

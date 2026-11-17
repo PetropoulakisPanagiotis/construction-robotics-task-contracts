@@ -1,0 +1,6 @@
+{
+  "case_id": "E4_050",
+  "scenario": "duplicate_last_event",
+  "pathway": "outcome",
+  "feedback_duplicate_last": true
+}

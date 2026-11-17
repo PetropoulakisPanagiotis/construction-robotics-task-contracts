@@ -1,0 +1,20 @@
+{
+  "case_id": "E1_078",
+  "kind": "spatial_registration",
+  "fixture": "spatial_registration.json",
+  "scenario": "local_same_registration_endpoint",
+  "category": "local_invalid",
+  "reason": "local same registration endpoint",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/target",
+      "value": {
+        "resource_type": "bim_model",
+        "resource_id": "LAB_BIM",
+        "resource_revision": "LAB_BIM_REV_01",
+        "frame_id": "bim_world"
+      }
+    }
+  ]
+}

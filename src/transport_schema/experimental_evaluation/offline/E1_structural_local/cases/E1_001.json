@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_001",
+  "scenario": "baseline_consistent",
+  "changes": [],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "valid",
+  "reason": "baseline consistent"
+}

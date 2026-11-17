@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_098",
+  "kind": "task",
+  "fixture": "task.json",
+  "scenario": "local_unknown_prerequisite",
+  "category": "local_invalid",
+  "reason": "local unknown prerequisite",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/steps/1/depends_on",
+      "value": [
+        "missing_step"
+      ]
+    }
+  ]
+}

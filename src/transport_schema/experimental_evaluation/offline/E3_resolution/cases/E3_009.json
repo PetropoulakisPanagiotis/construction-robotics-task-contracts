@@ -1,0 +1,15 @@
+{
+  "case_id": "E3_009",
+  "scenario": "missing_localization_status",
+  "mode": "FLEXIBLE",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/subsystems/mobile_base/localization/status"
+    }
+  ],
+  "inspect_paths": [
+    "/subsystems/mobile_base/localization/status"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_083",
+  "kind": "feedback",
+  "fixture": "feedback.json",
+  "scenario": "valid_later_event_timestamp",
+  "category": "valid",
+  "reason": "valid later event timestamp",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/event_at",
+      "value": "2026-10-29T17:10:00Z"
+    }
+  ]
+}

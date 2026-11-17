@@ -1,0 +1,23 @@
+{
+  "case_id": "E1_031",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "local_duplicate_battery_id",
+  "category": "local_invalid",
+  "reason": "local duplicate battery id",
+  "changes": [
+    {
+      "op": "append",
+      "path": "/power_system/battery_packs",
+      "value": {
+        "battery_id": "primary_battery",
+        "description": "Example primary battery inventory entry; exact pack identity and electrical ratings require inspection or trusted records.",
+        "chemistry": null,
+        "nominal_voltage_v": null,
+        "rated_capacity_wh": null,
+        "usable_capacity_wh": null,
+        "rated_max_discharge_current_a": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_012",
+  "scenario": "schema_invalid_fault_status",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/faults/status",
+      "value": "CLOSED"
+    }
+  ],
+  "kind": "robot_state",
+  "fixture": "state.json",
+  "category": "schema_invalid",
+  "reason": "schema invalid fault status"
+}

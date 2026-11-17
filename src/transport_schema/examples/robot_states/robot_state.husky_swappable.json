@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.12",
+  "robot_id": "husky_02",
+  "profile_revision": "config_03",
+  "sequence": 42,
+  "timestamp": "2026-10-19T12:00:00Z",
+  "operational_state": "READY",
+  "status_message": "Offline example; not a physical observation",
+  "subsystems": {
+    "mobile_base": {
+      "motion_state": "STOPPED",
+      "localization": {
+        "status": "OK",
+        "pose": {
+          "position": {
+            "x_m": 3.42,
+            "y_m": -0.81,
+            "z_m": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.706825181105366,
+            "w": 0.7073882691671998
+          }
+        },
+        "frame_id": "lab_f0_map",
+        "observed_at": "2026-10-19T12:00:00Z"
+      },
+      "velocity": {
+        "status": "KNOWN",
+        "linear_x_mps": 0.0,
+        "angular_z_radps": 0.0,
+        "observed_at": "2026-10-19T12:00:00Z"
+      },
+      "control_state": "UNKNOWN"
+    }
+  },
+  "power": {
+    "status": "OK",
+    "sources": [
+      {
+        "power_id": "base_battery",
+        "supply_type": "BATTERY",
+        "status": "OK",
+        "observed_at": "2026-10-19T12:00:00Z",
+        "charge_percent": 90.0
+      }
+    ]
+  },
+  "faults": {
+    "status": "KNOWN",
+    "active": [],
+    "observed_at": "2026-10-19T12:00:00Z"
+  },
+  "attachments": [
+    {
+      "mount_id": "base_platform",
+      "status": "ATTACHED",
+      "attachment_id": "bucket_carrier_01",
+      "observed_at": "2026-10-19T12:00:00Z"
+    }
+  ]
+}

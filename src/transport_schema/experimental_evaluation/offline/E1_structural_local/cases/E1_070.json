@@ -1,0 +1,24 @@
+{
+  "case_id": "E1_070",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "local_cyclic_asset_derivation",
+  "category": "local_invalid",
+  "reason": "local cyclic asset derivation",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/assets/occupancy_2d/derived_from_refs",
+      "value": [
+        "pointcloud_3d"
+      ]
+    },
+    {
+      "op": "set",
+      "path": "/assets/pointcloud_3d/derived_from_refs",
+      "value": [
+        "occupancy_2d"
+      ]
+    }
+  ]
+}

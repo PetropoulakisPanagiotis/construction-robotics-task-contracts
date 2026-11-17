@@ -1,0 +1,4 @@
+# Structural/local validation always applies; related resources are opt-in inputs.
+version: 1
+document_type: spatial_registration
+required_companions: []

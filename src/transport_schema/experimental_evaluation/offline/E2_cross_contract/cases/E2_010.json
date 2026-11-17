@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_010",
+  "scenario": "source_goal_frame_mismatch",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/source/arrival_pose/frame_id",
+        "value": "wrong_frame"
+      }
+    ]
+  },
+  "omit": []
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "E3_024",
+  "scenario": "issue_policies_missing_policies",
+  "document_type": "issue_policies",
+  "fixture": "issue_policies.json",
+  "mode": "FLEXIBLE",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/policies"
+    }
+  ],
+  "inspect_paths": [
+    "/policies"
+  ],
+  "category": "abstention"
+}

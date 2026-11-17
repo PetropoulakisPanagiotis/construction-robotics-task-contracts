@@ -1,0 +1,31 @@
+version: 2
+document_type: feedback
+schema_name: feedback.schema.json
+rules:
+  schema_version:
+    on_missing:
+    - action: REQUEST_SOURCE
+  event_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  task_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  task_revision:
+    on_missing:
+    - action: REQUEST_SOURCE
+  execution_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  robot_id:
+    on_missing:
+    - action: REQUEST_SOURCE
+  event_at:
+    on_missing:
+    - action: REQUEST_SOURCE
+  event_type:
+    on_missing:
+    - action: REQUEST_SOURCE
+  message:
+    on_missing:
+    - action: REQUEST_SOURCE

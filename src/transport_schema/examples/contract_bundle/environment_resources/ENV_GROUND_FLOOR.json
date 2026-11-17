@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "revision": 1,
+  "topology_refs": [
+    "LAB_GROUND_FLOOR"
+  ],
+  "assets": {
+    "occupancy_2d": {
+      "type": "2d_occupancy_grid",
+      "uri": "assets/maps/ground_floor/map.yaml",
+      "frame_id": "floor_map",
+      "notes": "Synthetic floor occupancy grid; no registered transform to other map frames is provided."
+    }
+  },
+  "environment_id": "ENV_GROUND_FLOOR"
+}

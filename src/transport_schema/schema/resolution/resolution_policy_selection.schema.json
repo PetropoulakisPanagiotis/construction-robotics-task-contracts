@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resolution/resolution_policy_selection.schema.json",
+  "title": "Two-level contract resolution policy selection v1",
+  "description": "The global mode is a default, not a permission ceiling. Overrides select another registered mode on an exact schema path. No rule/source/schema permissions are changed. Registered modes are checked against resolution_config/policy_catalog.yaml by Python.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "document_type",
+    "resolution_policy"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "document_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "resolution_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default"
+      ],
+      "properties": {
+        "default": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "overrides": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        }
+      }
+    }
+  }
+}

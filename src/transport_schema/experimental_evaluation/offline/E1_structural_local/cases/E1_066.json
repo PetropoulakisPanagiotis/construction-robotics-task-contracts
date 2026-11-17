@@ -1,0 +1,18 @@
+{
+  "case_id": "E1_066",
+  "kind": "environment_resource",
+  "fixture": "environment_resource.json",
+  "scenario": "local_second_missing_provenance_source",
+  "category": "local_invalid",
+  "reason": "local second missing provenance source",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/assets/semantic_segmentation/derived_from_refs",
+      "value": [
+        "occupancy_2d",
+        "unlisted_asset"
+      ]
+    }
+  ]
+}

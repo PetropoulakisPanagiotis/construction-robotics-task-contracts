@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_035",
+  "scenario": "source_map_transition_unsupported",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/source/zone_ref",
+        "value": "YARD_STAGING_ZONE"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L4"
+}

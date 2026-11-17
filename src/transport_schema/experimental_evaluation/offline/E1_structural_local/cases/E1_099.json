@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_099",
+  "kind": "task",
+  "fixture": "task.json",
+  "scenario": "local_cycle_between_steps",
+  "category": "local_invalid",
+  "reason": "local cycle between steps",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/steps/0/depends_on",
+      "value": [
+        "deliver_material"
+      ]
+    }
+  ]
+}

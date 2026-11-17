@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_025",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "valid_original_profile",
+  "category": "valid",
+  "reason": "valid original profile",
+  "changes": []
+}

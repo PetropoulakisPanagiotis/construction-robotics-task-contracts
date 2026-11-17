@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "validation/robot_state_validation_config.schema.json",
+  "title": "Robot-state offline validation and mathematical-check configuration v1",
+  "type": "object",
+  "required": [
+    "version",
+    "contract",
+    "timestamp_checks",
+    "motion_checks",
+    "mathematical_checks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "contract": {
+      "const": "robot_state"
+    },
+    "timestamp_checks": {
+      "type": "object",
+      "required": [
+        "max_future_skew_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_future_skew_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "motion_checks": {
+      "type": "object",
+      "required": [
+        "stopped_linear_tolerance_mps",
+        "stopped_angular_tolerance_radps",
+        "stopped_joint_linear_tolerance_mps",
+        "stopped_joint_angular_tolerance_radps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stopped_linear_tolerance_mps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stopped_angular_tolerance_radps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stopped_joint_linear_tolerance_mps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stopped_joint_angular_tolerance_radps": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "mathematical_checks": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/binding"
+      }
+    }
+  },
+  "description": "One contract-scoped YAML: timestamp/motion tolerances and approved mathematical check bindings.",
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
+    },
+    "condition": {
+      "type": "object",
+      "required": [
+        "path",
+        "in"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "in": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "id",
+        "check",
+        "target",
+        "when",
+        "parameters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "check": {
+          "enum": [
+            "QUATERNION_UNIT_NORM",
+            "ROTATION_MATRIX_SO3",
+            "STOPPED_VELOCITY_CONSISTENCY"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/path"
+        },
+        "when": {
+          "$ref": "#/$defs/condition"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "QUATERNION_UNIT_NORM"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/tolerance"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "ROTATION_MATRIX_SO3"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/tolerance"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "STOPPED_VELOCITY_CONSISTENCY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "maxProperties": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tolerance": {
+      "type": "object",
+      "required": [
+        "tolerance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.01
+        }
+      }
+    }
+  }
+}

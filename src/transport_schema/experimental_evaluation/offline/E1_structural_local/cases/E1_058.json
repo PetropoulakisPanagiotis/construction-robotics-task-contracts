@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_058",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "local_conflicting_geometry_frame",
+  "category": "local_invalid",
+  "reason": "local conflicting geometry frame",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/zones/MATERIAL_ZONE_00/geometry_frame_id",
+      "value": "nonmatching_frame"
+    }
+  ]
+}

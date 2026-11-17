@@ -1,0 +1,32 @@
+{
+  "case_id": "E1_055",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "local_repeated_zone_vertex",
+  "category": "local_invalid",
+  "reason": "local repeated zone vertex",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/zones/MATERIAL_ZONE_00/extent/footprint_xy_m",
+      "value": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}

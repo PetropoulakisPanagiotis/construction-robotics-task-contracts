@@ -1,0 +1,9 @@
+version: 1
+policy_id: assisted
+mode: ASSISTED
+# Read only previously approved, existing trusted information.
+# Missing critical values remain unresolved when no trusted lookup succeeds.
+allowed_actions: [REQUEST_SOURCE]
+allowed_methods:
+  - REGISTRY_LOOKUP
+  - FILE_LOOKUP

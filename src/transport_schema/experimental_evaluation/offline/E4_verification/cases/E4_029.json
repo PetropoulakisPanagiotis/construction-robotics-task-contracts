@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_029",
+  "scenario": "evidence_source_position_missing",
+  "pathway": "gate",
+  "missing_observations": [
+    "source_position"
+  ]
+}

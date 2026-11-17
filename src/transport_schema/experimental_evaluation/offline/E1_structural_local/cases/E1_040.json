@@ -1,0 +1,28 @@
+{
+  "case_id": "E1_040",
+  "kind": "capabilities",
+  "fixture": "capabilities.json",
+  "scenario": "valid_triangle_footprint",
+  "category": "valid",
+  "reason": "valid triangle footprint",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/capability_profiles/navigation/navigation_footprint/polygon_xy_m",
+      "value": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

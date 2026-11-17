@@ -1,0 +1,4 @@
+# Reserved for reviewed, non-operational defaults; no auto-fill currently enabled.
+version: 1
+document_type: inspection_task
+defaults: {}

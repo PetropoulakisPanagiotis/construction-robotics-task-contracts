@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_009",
+  "scenario": "delivery_payload_fail",
+  "statuses": {
+    "delivery_payload": "FAIL"
+  }
+}

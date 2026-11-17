@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_003",
+  "scenario": "capabilities_robot_mismatch",
+  "changes": {
+    "capabilities": [
+      {
+        "op": "set",
+        "path": "/robot_id",
+        "value": "different_robot"
+      }
+    ]
+  },
+  "omit": []
+}

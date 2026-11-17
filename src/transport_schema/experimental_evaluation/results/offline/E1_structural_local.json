@@ -1,0 +1,1864 @@
+{
+  "experiment": "E1_structural_local",
+  "dataset_sha256": "ac26cb04027ba6370fc812d8d1795f5a6666a07e5dfb2450c9b41128f3ae2840",
+  "generated_at_utc": "2026-11-17T11:19:30.455800+00:00",
+  "backbone_module": "/home/tubvcms-re-ws05/Desktop/husky-main/ros2_ws/src/third_party/isarc_v2/src/transport_schema/backbone_contracts/__init__.py",
+  "runtime_admission": "NOT_ASSESSED",
+  "summary": {
+    "cases": 100,
+    "baseline_reproduced": 100,
+    "proposed_expected_match": 100,
+    "baseline_reproduction_rate": 1.0,
+    "proposed_expected_match_rate": 1.0,
+    "median_case_ms": 5.201,
+    "max_case_ms": 324.257,
+    "evaluation_errors": [],
+    "disagreements": [],
+    "expected_rejections": 75,
+    "baseline_false_accepts": 50,
+    "proposed_false_accepts": 0,
+    "baseline_unknown_as_valid": 0,
+    "proposed_unknown_as_valid": 0,
+    "e1_detection": {
+      "valid_controls": 25,
+      "invalid_cases": 75,
+      "schema_invalid": 25,
+      "schema_valid_local_invalid": 50,
+      "baseline": {
+        "detected_invalid": 25,
+        "invalid_detection_rate": 0.3333,
+        "false_accepts": 50,
+        "false_acceptance_rate": 0.6667,
+        "false_rejects": 0,
+        "false_rejection_rate": 0.0
+      },
+      "proposed": {
+        "detected_invalid": 75,
+        "invalid_detection_rate": 1.0,
+        "false_accepts": 0,
+        "false_acceptance_rate": 0.0,
+        "false_rejects": 0,
+        "false_rejection_rate": 0.0
+      }
+    },
+    "e1_by_contract": {
+      "capabilities": {
+        "cases": 12,
+        "invalid": 8,
+        "baseline_detected": 1,
+        "proposed_detected": 8
+      },
+      "environment_resource": {
+        "cases": 10,
+        "invalid": 7,
+        "baseline_detected": 2,
+        "proposed_detected": 7
+      },
+      "feedback": {
+        "cases": 8,
+        "invalid": 5,
+        "baseline_detected": 2,
+        "proposed_detected": 5
+      },
+      "issue_policies": {
+        "cases": 4,
+        "invalid": 3,
+        "baseline_detected": 1,
+        "proposed_detected": 3
+      },
+      "robot_profile": {
+        "cases": 12,
+        "invalid": 8,
+        "baseline_detected": 2,
+        "proposed_detected": 8
+      },
+      "robot_state": {
+        "cases": 24,
+        "invalid": 23,
+        "baseline_detected": 12,
+        "proposed_detected": 23
+      },
+      "semantic_zones": {
+        "cases": 12,
+        "invalid": 8,
+        "baseline_detected": 1,
+        "proposed_detected": 8
+      },
+      "spatial_registration": {
+        "cases": 10,
+        "invalid": 7,
+        "baseline_detected": 2,
+        "proposed_detected": 7
+      },
+      "task": {
+        "cases": 8,
+        "invalid": 6,
+        "baseline_detected": 2,
+        "proposed_detected": 6
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "E1_001",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "valid",
+      "scenario": "baseline_consistent",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 301.886,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_002",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_robot_id",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 0.785,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_003",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_wrong_revision_type",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.TYPE"
+      ],
+      "elapsed_ms": 0.745,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_004",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_schema_version",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.CONST"
+      ],
+      "elapsed_ms": 0.719,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_005",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_negative_sequence",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.MINIMUM"
+      ],
+      "elapsed_ms": 0.756,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_006",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_malformed_timestamp",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.FORMAT",
+        "SCHEMA.PATTERN"
+      ],
+      "elapsed_ms": 0.728,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_007",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_extra_field",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.ADDITIONALPROPERTIES"
+      ],
+      "elapsed_ms": 0.733,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_008",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_wrong_subsystems_type",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.TYPE"
+      ],
+      "elapsed_ms": 0.529,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_009",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_motion_enum",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.ENUM"
+      ],
+      "elapsed_ms": 0.724,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_010",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_power_percent",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.MAXIMUM"
+      ],
+      "elapsed_ms": 0.741,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_011",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_orientation_w",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 0.711,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_012",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_fault_status",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.NOT",
+        "SCHEMA.ENUM"
+      ],
+      "elapsed_ms": 0.731,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_013",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "schema_invalid",
+      "scenario": "schema_extra_velocity_field",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.ADDITIONALPROPERTIES"
+      ],
+      "elapsed_ms": 0.736,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_014",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_zero_quaternion",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.QUATERNION_NORM"
+      ],
+      "elapsed_ms": 1.331,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_015",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_scaled_quaternion",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.QUATERNION_NORM"
+      ],
+      "elapsed_ms": 1.354,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_016",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_stopped_linear_moving",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.STOPPED_VELOCITY_MISMATCH"
+      ],
+      "elapsed_ms": 1.355,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_017",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_stopped_rotating",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.STOPPED_VELOCITY_MISMATCH"
+      ],
+      "elapsed_ms": 1.351,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_018",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_duplicate_power_sources",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.DUPLICATE_POWER_ID"
+      ],
+      "elapsed_ms": 1.49,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_019",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_future_velocity_observation",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.OBSERVATION_AFTER_SNAPSHOT"
+      ],
+      "elapsed_ms": 1.347,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_020",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_standby_with_motion",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.STANDBY_WITH_MOTION"
+      ],
+      "elapsed_ms": 1.361,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_021",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_duplicate_fault_code",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.DUPLICATE_FAULT",
+        "STATE.READY_WITH_CRITICAL_FAULT"
+      ],
+      "elapsed_ms": 1.449,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_022",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_future_localization_observation",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.OBSERVATION_AFTER_SNAPSHOT"
+      ],
+      "elapsed_ms": 1.34,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_023",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_future_power_observation",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.OBSERVATION_AFTER_SNAPSHOT"
+      ],
+      "elapsed_ms": 1.308,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_024",
+      "family": "E1_structural_local",
+      "kind": "robot_state",
+      "category": "local_invalid",
+      "scenario": "local_future_fault_observation",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "STATE.OBSERVATION_AFTER_SNAPSHOT"
+      ],
+      "elapsed_ms": 1.314,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_025",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "valid",
+      "scenario": "valid_original_profile",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 7.036,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_026",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "valid",
+      "scenario": "valid_new_revision",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 6.865,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_027",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "valid",
+      "scenario": "valid_description_edit",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 6.838,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_028",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "valid",
+      "scenario": "valid_add_distinct_power",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 6.816,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_029",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_robot_id",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 3.595,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_030",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_subsystems_type",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.TYPE"
+      ],
+      "elapsed_ms": 3.31,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_031",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "local_invalid",
+      "scenario": "local_duplicate_battery_id",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "POWER.DUPLICATE_SOURCE"
+      ],
+      "elapsed_ms": 6.933,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_032",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "local_invalid",
+      "scenario": "local_duplicate_external_source_id",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "POWER.DUPLICATE_SOURCE"
+      ],
+      "elapsed_ms": 6.807,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_033",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "local_invalid",
+      "scenario": "local_unknown_base_supply",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "POWER.UNKNOWN_SOURCE"
+      ],
+      "elapsed_ms": 7.069,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_034",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "local_invalid",
+      "scenario": "local_unknown_arm_consumer",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "POWER.UNKNOWN_CONSUMER"
+      ],
+      "elapsed_ms": 7.011,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_035",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "local_invalid",
+      "scenario": "local_duplicate_consumer_connections",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "POWER.DUPLICATE_CONSUMER"
+      ],
+      "elapsed_ms": 7.191,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_036",
+      "family": "E1_structural_local",
+      "kind": "robot_profile",
+      "category": "local_invalid",
+      "scenario": "local_unknown_arm_supply_in_list",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "POWER.UNKNOWN_SOURCE"
+      ],
+      "elapsed_ms": 7.219,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_037",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "valid",
+      "scenario": "valid_original_capabilities",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 310.466,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_038",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "valid",
+      "scenario": "valid_capability_revision",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 307.391,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_039",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "valid",
+      "scenario": "valid_simple_footprint",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 305.048,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_040",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "valid",
+      "scenario": "valid_triangle_footprint",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 305.916,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_041",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_robot_id",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 2.748,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_042",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "local_invalid",
+      "scenario": "local_bowtie_footprint",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "CAPABILITY.FOOTPRINT"
+      ],
+      "elapsed_ms": 306.244,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_043",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "local_invalid",
+      "scenario": "local_repeated_footprint_vertex",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "CAPABILITY.FOOTPRINT"
+      ],
+      "elapsed_ms": 305.85,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_044",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "local_invalid",
+      "scenario": "local_collinear_footprint",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "CAPABILITY.FOOTPRINT"
+      ],
+      "elapsed_ms": 307.66,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_045",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "local_invalid",
+      "scenario": "local_navigation_self_dependency",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "CAPABILITY.DEPENDENCY"
+      ],
+      "elapsed_ms": 307.196,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_046",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "local_invalid",
+      "scenario": "local_navigation_localization_cycle",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "CAPABILITY.DEPENDENCY"
+      ],
+      "elapsed_ms": 307.936,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_047",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "local_invalid",
+      "scenario": "local_distinct_entry_duplicate_inspection_source",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "CAPABILITY.INSPECTION_SOURCE_ID"
+      ],
+      "elapsed_ms": 324.257,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_048",
+      "family": "E1_structural_local",
+      "kind": "capabilities",
+      "category": "local_invalid",
+      "scenario": "local_transport_self_dependency",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "CAPABILITY.DEPENDENCY"
+      ],
+      "elapsed_ms": 309.029,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_049",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "valid",
+      "scenario": "valid_original_zones",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 308.257,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_050",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "valid",
+      "scenario": "valid_zone_revision",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 307.861,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_051",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "valid",
+      "scenario": "valid_zone_polygon_shift",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 307.095,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_052",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "valid",
+      "scenario": "valid_zone_extent_triangle",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 301.243,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_053",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_topology",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 1.898,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_054",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "local_invalid",
+      "scenario": "local_bowtie_zone_polygon",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SEMANTIC.LOCAL"
+      ],
+      "elapsed_ms": 297.755,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_055",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "local_invalid",
+      "scenario": "local_repeated_zone_vertex",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SEMANTIC.LOCAL"
+      ],
+      "elapsed_ms": 302.273,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_056",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "local_invalid",
+      "scenario": "local_zero_area_zone",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SEMANTIC.LOCAL"
+      ],
+      "elapsed_ms": 308.604,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_057",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "local_invalid",
+      "scenario": "local_invalid_extrusion_heights",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SEMANTIC.LOCAL"
+      ],
+      "elapsed_ms": 311.142,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_058",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "local_invalid",
+      "scenario": "local_conflicting_geometry_frame",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SEMANTIC.LOCAL"
+      ],
+      "elapsed_ms": 309.564,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_059",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "local_invalid",
+      "scenario": "local_unknown_internal_topology_ref",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SEMANTIC.LOCAL"
+      ],
+      "elapsed_ms": 310.565,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_060",
+      "family": "E1_structural_local",
+      "kind": "semantic_zones",
+      "category": "local_invalid",
+      "scenario": "local_containment_cycle",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SEMANTIC.LOCAL",
+        "SEMANTIC.LOCAL",
+        "SEMANTIC.LOCAL",
+        "SEMANTIC.LOCAL",
+        "SEMANTIC.LOCAL"
+      ],
+      "elapsed_ms": 309.639,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_061",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "valid",
+      "scenario": "valid_original_resource",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 303.95,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_062",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "valid",
+      "scenario": "valid_revision",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 305.162,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_063",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "valid",
+      "scenario": "valid_notes",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 309.686,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_064",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_assets",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 0.35,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_065",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_resource_revision",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.MINIMUM"
+      ],
+      "elapsed_ms": 0.523,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_066",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "local_invalid",
+      "scenario": "local_second_missing_provenance_source",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ENVIRONMENT.ASSET_REF"
+      ],
+      "elapsed_ms": 306.077,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_067",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "local_invalid",
+      "scenario": "local_three_asset_derivation_cycle",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ENVIRONMENT.ASSET_CYCLE"
+      ],
+      "elapsed_ms": 306.846,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_068",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "local_invalid",
+      "scenario": "local_asset_self_derivation",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ENVIRONMENT.ASSET_REF",
+        "ENVIRONMENT.ASSET_CYCLE"
+      ],
+      "elapsed_ms": 304.975,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_069",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "local_invalid",
+      "scenario": "local_missing_derived_asset",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ENVIRONMENT.ASSET_REF"
+      ],
+      "elapsed_ms": 306.354,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_070",
+      "family": "E1_structural_local",
+      "kind": "environment_resource",
+      "category": "local_invalid",
+      "scenario": "local_cyclic_asset_derivation",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ENVIRONMENT.ASSET_CYCLE"
+      ],
+      "elapsed_ms": 304.764,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_071",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "valid",
+      "scenario": "valid_original_registration",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 0.988,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_072",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "valid",
+      "scenario": "valid_translation",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 0.852,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_073",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "valid",
+      "scenario": "valid_unit_yaw",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 0.842,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_074",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_source",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 0.42,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_075",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_revision",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.MINIMUM"
+      ],
+      "elapsed_ms": 0.493,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_076",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "local_invalid",
+      "scenario": "local_zero_rotation_quaternion",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REGISTRATION.TRANSFORM"
+      ],
+      "elapsed_ms": 0.843,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_077",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "local_invalid",
+      "scenario": "local_scaled_rotation_quaternion",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REGISTRATION.TRANSFORM"
+      ],
+      "elapsed_ms": 0.828,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_078",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "local_invalid",
+      "scenario": "local_same_registration_endpoint",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REGISTRATION.TRANSFORM"
+      ],
+      "elapsed_ms": 0.845,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_079",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "local_invalid",
+      "scenario": "local_rms_above_max",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REGISTRATION.METRICS"
+      ],
+      "elapsed_ms": 0.869,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_080",
+      "family": "E1_structural_local",
+      "kind": "spatial_registration",
+      "category": "local_invalid",
+      "scenario": "local_rms_slightly_above_max",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "REGISTRATION.METRICS"
+      ],
+      "elapsed_ms": 0.891,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_081",
+      "family": "E1_structural_local",
+      "kind": "feedback",
+      "category": "valid",
+      "scenario": "valid_original_feedback",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 304.789,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_082",
+      "family": "E1_structural_local",
+      "kind": "feedback",
+      "category": "valid",
+      "scenario": "valid_message_update",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 301.205,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_083",
+      "family": "E1_structural_local",
+      "kind": "feedback",
+      "category": "valid",
+      "scenario": "valid_later_event_timestamp",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 305.444,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_084",
+      "family": "E1_structural_local",
+      "kind": "feedback",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_event_id",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 0.521,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_085",
+      "family": "E1_structural_local",
+      "kind": "feedback",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_event_type",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.ONEOF",
+        "SCHEMA.ENUM"
+      ],
+      "elapsed_ms": 0.651,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_086",
+      "family": "E1_structural_local",
+      "kind": "feedback",
+      "category": "local_invalid",
+      "scenario": "local_future_goal_error_observation",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "FEEDBACK.FUTURE_OBSERVATION"
+      ],
+      "elapsed_ms": 301.141,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_087",
+      "family": "E1_structural_local",
+      "kind": "feedback",
+      "category": "local_invalid",
+      "scenario": "local_early_feedback_event_timestamp",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "FEEDBACK.FUTURE_OBSERVATION"
+      ],
+      "elapsed_ms": 301.888,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_088",
+      "family": "E1_structural_local",
+      "kind": "feedback",
+      "category": "local_invalid",
+      "scenario": "local_one_second_future_goal_observation",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "FEEDBACK.FUTURE_OBSERVATION"
+      ],
+      "elapsed_ms": 306.748,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_089",
+      "family": "E1_structural_local",
+      "kind": "issue_policies",
+      "category": "valid",
+      "scenario": "valid_original_issue_policies",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 301.734,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_090",
+      "family": "E1_structural_local",
+      "kind": "issue_policies",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_policy_set_id",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 0.498,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_091",
+      "family": "E1_structural_local",
+      "kind": "issue_policies",
+      "category": "local_invalid",
+      "scenario": "local_repeated_first_issue_policy",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ISSUE.DUPLICATE_CODE"
+      ],
+      "elapsed_ms": 305.998,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_092",
+      "family": "E1_structural_local",
+      "kind": "issue_policies",
+      "category": "local_invalid",
+      "scenario": "local_different_policy_same_code",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "ISSUE.DUPLICATE_CODE"
+      ],
+      "elapsed_ms": 305.708,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_093",
+      "family": "E1_structural_local",
+      "kind": "task",
+      "category": "valid",
+      "scenario": "valid_original_composite",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 0.74,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_094",
+      "family": "E1_structural_local",
+      "kind": "task",
+      "category": "valid",
+      "scenario": "valid_description_edit",
+      "baseline": "VALID",
+      "proposed": "VALID",
+      "expected_baseline": "VALID",
+      "expected_proposed": "VALID",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [],
+      "elapsed_ms": 0.632,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_095",
+      "family": "E1_structural_local",
+      "kind": "task",
+      "category": "schema_invalid",
+      "scenario": "schema_missing_task_id",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.REQUIRED"
+      ],
+      "elapsed_ms": 0.439,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_096",
+      "family": "E1_structural_local",
+      "kind": "task",
+      "category": "schema_invalid",
+      "scenario": "schema_invalid_revision",
+      "baseline": "REJECTED",
+      "proposed": "REJECTED",
+      "expected_baseline": "REJECTED",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "SCHEMA.MINIMUM"
+      ],
+      "elapsed_ms": 0.41,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_097",
+      "family": "E1_structural_local",
+      "kind": "task",
+      "category": "local_invalid",
+      "scenario": "local_duplicate_step_id",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "TASK.STEP_DUPLICATE",
+        "TASK.DEPENDENCY_SELF",
+        "TASK.DEPENDENCY_CYCLE"
+      ],
+      "elapsed_ms": 0.633,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_098",
+      "family": "E1_structural_local",
+      "kind": "task",
+      "category": "local_invalid",
+      "scenario": "local_unknown_prerequisite",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "TASK.DEPENDENCY_UNKNOWN"
+      ],
+      "elapsed_ms": 0.725,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_099",
+      "family": "E1_structural_local",
+      "kind": "task",
+      "category": "local_invalid",
+      "scenario": "local_cycle_between_steps",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "TASK.DEPENDENCY_CYCLE"
+      ],
+      "elapsed_ms": 0.654,
+      "runtime_admission": "NOT_ASSESSED"
+    },
+    {
+      "case_id": "E1_100",
+      "family": "E1_structural_local",
+      "kind": "task",
+      "category": "local_invalid",
+      "scenario": "local_recursive_child_task",
+      "baseline": "VALID",
+      "proposed": "REJECTED",
+      "expected_baseline": "VALID",
+      "expected_proposed": "REJECTED",
+      "baseline_match": true,
+      "proposed_match": true,
+      "findings": [
+        "TASK.COMPOSITE_CYCLE"
+      ],
+      "elapsed_ms": 0.656,
+      "runtime_admission": "NOT_ASSESSED"
+    }
+  ]
+}

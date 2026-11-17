@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "attachments/profile_gripper.schema.json",
+  "title": "Parallel gripper physical attachment",
+  "allOf": [
+    {
+      "$ref": "../common/physical_attachment.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "parallel_gripper"
+        },
+        "roles": {
+          "type": "array",
+          "contains": {
+            "const": "end_effector"
+          }
+        },
+        "gripper_properties": {
+          "type": "object",
+          "properties": {
+            "limits": {
+              "type": "object",
+              "properties": {
+                "max_payload_mass_kg": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "min_grasp_width_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "max_grasp_width_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "max_payload_mass_kg",
+                "min_grasp_width_m",
+                "max_grasp_width_m"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "limits"
+          ],
+          "additionalProperties": false
+        },
+        "frames": {
+          "type": "object",
+          "properties": {
+            "tcp_frame_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "gripper_properties"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

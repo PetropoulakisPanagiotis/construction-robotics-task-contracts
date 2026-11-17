@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_026",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "valid_new_revision",
+  "category": "valid",
+  "reason": "valid new revision",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/profile_revision",
+      "value": "offline_revision_B"
+    }
+  ]
+}

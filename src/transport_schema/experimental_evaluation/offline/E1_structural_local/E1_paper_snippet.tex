@@ -1,0 +1,19 @@
+% Insert after Table~\ref{tab:local-tests}, updating E1 to 100 cases and total to 156.
+\paragraph{E1: Structural and local consistency.}
+E1 compared JSON Schema validation with JSON Schema augmented by the
+Backbone's deterministic, within-document checks. We evaluated 100 controlled
+cases across nine contract types: 25 valid controls, 25 schema-invalid
+instances, and 50 schema-valid instances containing internal inconsistencies.
+The latter included non-unit pose quaternions, inconsistent stopped-motion
+reports, duplicate power identifiers, invalid navigation footprints and zone
+geometry, cyclic local dependencies, inconsistent registration metrics, and
+observation timestamps later than their enclosing event. No external contract
+references or runtime conditions were evaluated in E1.
+
+Among the 75 invalid cases, schema-only validation rejected 25 (33.3\%),
+whereas the augmented checks rejected all 75 (100\%). The invalid-case
+false-acceptance rate decreased from 50/75 (66.7\%) to 0/75 (0\%). Both methods
+accepted all 25 valid controls (false-rejection rate: 0/25 for both).
+All 100 proposed assessments matched the predefined case annotations, with no
+evaluator exceptions. These figures measure detection on deliberately selected
+synthetic cases, not generalization to arbitrary field data or robot readiness.

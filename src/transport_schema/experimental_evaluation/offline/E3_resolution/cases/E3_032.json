@@ -1,0 +1,18 @@
+{
+  "case_id": "E3_032",
+  "scenario": "capabilities_missing_profile_revision",
+  "document_type": "capabilities",
+  "fixture": "capabilities.json",
+  "mode": "ASSISTED",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/profile_revision"
+    }
+  ],
+  "inspect_paths": [
+    "/profile_revision"
+  ],
+  "category": "abstention"
+}

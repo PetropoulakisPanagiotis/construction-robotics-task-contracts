@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot_state/subsystems/gripper.schema.json",
+  "title": "Gripper runtime state",
+  "description": "Object detection is not proof of intended payload identity or retention.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gripper_id",
+    "state",
+    "control_state"
+  ],
+  "properties": {
+    "gripper_id": {
+      "$ref": "../../common/common.schema.json#/$defs/identifier"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "CLOSED",
+        "PARTIALLY_OPEN",
+        "MOVING",
+        "UNKNOWN"
+      ]
+    },
+    "opening_m": {
+      "type": "number",
+      "minimum": 0
+    },
+    "object_detected": {
+      "type": "string",
+      "enum": [
+        "YES",
+        "NO",
+        "UNKNOWN"
+      ]
+    },
+    "observed_at": {
+      "$ref": "../../common/common.schema.json#/$defs/timestamp"
+    },
+    "control_state": {
+      "type": "string",
+      "enum": [
+        "ENABLED",
+        "DISABLED",
+        "FAULT",
+        "UNKNOWN"
+      ],
+      "description": "Required reported controller availability for this subsystem. UNKNOWN is permitted when availability cannot be established; ENABLED does not authorize actuation or replace task admission/local safety checks."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "OPEN",
+              "CLOSED",
+              "PARTIALLY_OPEN",
+              "MOVING"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "observed_at"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.1",
+  "task_id": "transport_demo_001",
+  "task_revision": 4,
+  "robot_id": "husky_01",
+  "execution_id": "exec_transport_001",
+  "event_id": "visual_payload_presence_candidate_01",
+  "event_at": "2026-10-29T17:01:05Z",
+  "event_type": "observation",
+  "stage": "loading",
+  "message": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+  "data": {
+    "load_unit_id": "bricks_unit_01",
+    "check_id": "payload_presence",
+    "value": true,
+    "observed_at": "2026-10-29T17:01:05Z",
+    "provider_id": "carrier_rgbd_payload_assessor",
+    "sensor_ref": "payload_camera",
+    "method": "vlm",
+    "description": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+    "input_evidence_refs": [
+      "carrier_rgb_capture_01"
+    ]
+  }
+}

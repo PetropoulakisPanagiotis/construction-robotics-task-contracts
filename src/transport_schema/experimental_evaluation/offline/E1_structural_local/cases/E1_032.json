@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_032",
+  "kind": "robot_profile",
+  "fixture": "robot_profile.json",
+  "scenario": "local_duplicate_external_source_id",
+  "category": "local_invalid",
+  "reason": "local duplicate external source id",
+  "changes": [
+    {
+      "op": "append",
+      "path": "/power_system/external_power_sources",
+      "value": {
+        "source_id": "primary_battery"
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resolution/robot_state/robot_state_sources.schema.json",
+  "title": "Robot-state trusted source definitions",
+  "type": "object",
+  "required": [
+    "version",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "method",
+              "target_path",
+              "provider"
+            ],
+            "properties": {
+              "method": {
+                "const": "REGISTRY_LOOKUP"
+              },
+              "target_path": {
+                "const": "profile_revision"
+              },
+              "provider": {
+                "const": "ACTIVE_PROFILE_CONTEXT"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "method",
+              "target_path",
+              "provider",
+              "path",
+              "field"
+            ],
+            "properties": {
+              "method": {
+                "const": "FILE_LOOKUP"
+              },
+              "target_path": {
+                "const": "status_message"
+              },
+              "provider": {
+                "const": "JSON_FIELD"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^resolution_notes/[A-Za-z0-9_-]+\\.json$",
+                "maxLength": 160
+              },
+              "field": {
+                "const": "status_message"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "../resolution_sources.schema.json"
+    }
+  ]
+}

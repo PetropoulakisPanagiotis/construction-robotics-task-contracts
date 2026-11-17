@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/power_supply_connection.schema.json",
+  "title": "Declared power-source to functional-subsystem connection",
+  "description": "Optional declarative topology. Multiple power_source_ids identify connections only; they do not specify redundancy, live availability, switching, or sufficient power.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "consumer_ref",
+    "power_source_ids"
+  ],
+  "properties": {
+    "consumer_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "const": "subsystem"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/identifier"
+        }
+      }
+    },
+    "power_source_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/identifier"
+      }
+    }
+  }
+}

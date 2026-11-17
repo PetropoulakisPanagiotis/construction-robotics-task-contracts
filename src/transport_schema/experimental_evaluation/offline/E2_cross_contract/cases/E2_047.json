@@ -1,0 +1,9 @@
+{
+  "case_id": "E2_047",
+  "scenario": "missing_capability_companion",
+  "changes": {},
+  "omit": [
+    "capabilities"
+  ],
+  "mechanism": "L3"
+}

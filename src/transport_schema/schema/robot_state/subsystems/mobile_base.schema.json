@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot_state/subsystems/mobile_base.schema.json",
+  "title": "Mobile-base state with full 3D localization pose and planar motion estimates",
+  "description": "3D localization pose and optional planar velocity. Absence of velocity does not prove the base stopped. control_state is controller availability, not motion or task authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "motion_state",
+    "localization",
+    "control_state"
+  ],
+  "properties": {
+    "motion_state": {
+      "type": "string",
+      "enum": [
+        "STOPPED",
+        "MOVING",
+        "UNKNOWN"
+      ]
+    },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "OK",
+            "DEGRADED",
+            "LOST",
+            "UNKNOWN"
+          ]
+        },
+        "pose": {
+          "$ref": "../../common/common.schema.json#/$defs/pose_3d"
+        },
+        "observed_at": {
+          "$ref": "../../common/common.schema.json#/$defs/timestamp"
+        },
+        "frame_id": {
+          "$ref": "../../common/common.schema.json#/$defs/identifier",
+          "description": "Declared coordinate frame for position and quaternion; TF ownership and transforms require separate checks."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "OK",
+                  "DEGRADED"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "frame_id",
+              "pose",
+              "observed_at"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "LOST",
+                  "UNKNOWN"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "pose"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "velocity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "KNOWN",
+            "UNKNOWN"
+          ]
+        },
+        "linear_x_mps": {
+          "type": "number"
+        },
+        "angular_z_radps": {
+          "type": "number"
+        },
+        "observed_at": {
+          "$ref": "../../common/common.schema.json#/$defs/timestamp"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "KNOWN"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "linear_x_mps",
+              "angular_z_radps",
+              "observed_at"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "linear_x_mps"
+                  ]
+                },
+                {
+                  "required": [
+                    "angular_z_radps"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "control_state": {
+      "type": "string",
+      "enum": [
+        "ENABLED",
+        "DISABLED",
+        "FAULT",
+        "UNKNOWN"
+      ],
+      "description": "Required reported controller availability for this subsystem. UNKNOWN is permitted when availability cannot be established; ENABLED does not authorize actuation or replace task admission/local safety checks."
+    }
+  }
+}

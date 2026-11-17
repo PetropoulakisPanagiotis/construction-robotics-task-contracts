@@ -1,0 +1,17 @@
+{
+  "case_id": "E1_060",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "local_containment_cycle",
+  "category": "local_invalid",
+  "reason": "local containment cycle",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/topology/LAB_ROOM/contains_refs",
+      "value": [
+        "LAB_SITE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_034",
+  "scenario": "evidence_loading_secured_missing",
+  "pathway": "gate",
+  "missing_observations": [
+    "loading_secured"
+  ]
+}

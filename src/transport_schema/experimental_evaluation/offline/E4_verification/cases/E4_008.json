@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_008",
+  "scenario": "cosmetic_unknown",
+  "statuses": {
+    "loading_cosmetic": "UNKNOWN"
+  }
+}

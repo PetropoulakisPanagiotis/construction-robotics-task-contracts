@@ -1,0 +1,15 @@
+{
+  "case_id": "E3_014",
+  "scenario": "missing_power_status",
+  "mode": "ASSISTED",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/power/status"
+    }
+  ],
+  "inspect_paths": [
+    "/power/status"
+  ]
+}

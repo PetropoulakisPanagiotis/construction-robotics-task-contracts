@@ -1,0 +1,4 @@
+# No physical or semantic defaults: request an authoritative source instead.
+version: 1
+document_type: verification_rule
+defaults: {}

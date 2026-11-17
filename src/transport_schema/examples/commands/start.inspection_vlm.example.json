@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.1",
+  "command_id": "cmd_start_inspection_vlm_001",
+  "task_id": "inspect_vlm_only_demo_001",
+  "task_revision": 4,
+  "robot_id": "husky_01",
+  "execution_id": "exec_inspection_vlm_001",
+  "action": "START",
+  "expected_state": "READY",
+  "issued_at": "2026-10-29T17:00:00Z"
+}

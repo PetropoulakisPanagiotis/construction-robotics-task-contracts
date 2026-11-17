@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_017",
+  "scenario": "missing_retention_observation",
+  "missing_observations": [
+    "loading_secured"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_032",
+  "scenario": "destination_zone_wrong_operation",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/destination/zone_ref",
+        "value": "LAB_3D_INSPECTION_ZONE"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L4"
+}

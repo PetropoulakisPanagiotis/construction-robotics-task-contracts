@@ -1,0 +1,27 @@
+[
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_id": "carrier_count_vlm_01",
+    "event_at": "2026-10-29T17:01:05Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "Illustrative VLM count proposal; accepted only with trusted ingestion and valid source rule",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "payload_quantity",
+      "value": 2,
+      "observed_at": "2026-10-29T17:01:05Z",
+      "provider_id": "carrier_rgbd_payload_assessor",
+      "sensor_ref": "payload_camera",
+      "method": "vlm",
+      "description": "Illustrative VLM count proposal; accepted only with trusted ingestion and valid source rule",
+      "input_evidence_refs": [
+        "carrier_rgb_capture_01"
+      ]
+    }
+  }
+]

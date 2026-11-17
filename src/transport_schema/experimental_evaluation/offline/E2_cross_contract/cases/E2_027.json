@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_027",
+  "scenario": "carrier_id_alternate_missing",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/payload/carrier_ref",
+        "value": "unknown_carrier_02"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L3"
+}

@@ -1,0 +1,6 @@
+# Explicitly reviewed packaged policy modules. Unlisted files cannot register modes.
+version: 1
+modes:
+  STRICT: strict
+  ASSISTED: assisted
+  FLEXIBLE: flexible

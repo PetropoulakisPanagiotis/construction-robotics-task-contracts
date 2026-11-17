@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verification_rules/verification_rule.schema.json",
+  "title": "Dispatch schema for navigation, transport, inspection, manipulation and grasping verification rules",
+  "oneOf": [
+    {
+      "$ref": "navigation_verification_rule.schema.json"
+    },
+    {
+      "$ref": "transport_verification_rule.schema.json"
+    },
+    {
+      "$ref": "inspection_verification_rule.schema.json"
+    },
+    {
+      "$ref": "manipulation_verification_rule.schema.json"
+    },
+    {
+      "$ref": "grasping_verification_rule.schema.json"
+    }
+  ]
+}

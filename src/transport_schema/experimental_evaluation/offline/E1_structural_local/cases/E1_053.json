@@ -1,0 +1,14 @@
+{
+  "case_id": "E1_053",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "schema_missing_topology",
+  "category": "schema_invalid",
+  "reason": "schema missing topology",
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/topology"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "E3_049",
+  "scenario": "issue_policies_complete_control",
+  "document_type": "issue_policies",
+  "fixture": "issue_policies.json",
+  "mode": "ASSISTED",
+  "changes": [],
+  "inspect_paths": [
+    "/policy_set_id"
+  ],
+  "category": "control"
+}

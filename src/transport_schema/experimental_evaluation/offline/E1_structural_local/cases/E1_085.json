@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_085",
+  "kind": "feedback",
+  "fixture": "feedback.json",
+  "scenario": "schema_invalid_event_type",
+  "category": "schema_invalid",
+  "reason": "schema invalid event type",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/event_type",
+      "value": "FUTURE_EVENT_TYPE"
+    }
+  ]
+}

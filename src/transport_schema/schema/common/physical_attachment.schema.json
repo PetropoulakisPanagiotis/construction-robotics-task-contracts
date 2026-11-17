@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/physical_attachment.schema.json",
+  "title": "Common robot-mounted physical attachment fields",
+  "description": "An attachment inventory entry, not a payload or site sensor. Mount parent_ref is an inventory identity, not a TF transform.",
+  "type": "object",
+  "properties": {
+    "attachment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mount": {
+      "type": "object",
+      "properties": {
+        "parent_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "parent_ref"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "artifact.schema.json"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "attachment_id",
+    "type",
+    "roles",
+    "mount"
+  ]
+}

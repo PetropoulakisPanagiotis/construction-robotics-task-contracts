@@ -1,0 +1,15 @@
+{
+  "case_id": "E2_050",
+  "scenario": "alternate_known_carrier_no_limit",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/payload/carrier_ref",
+        "value": "gripper_01"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L4"
+}

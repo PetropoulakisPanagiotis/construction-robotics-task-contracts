@@ -1,0 +1,18 @@
+version: 1
+document_type: composite_execution
+schema_name: composite_execution.schema.json
+rule_modules:
+- composite_execution/core
+reviewed_inputs:
+  schema_version: Immutable document format version, not a default.
+  task_id: Authoritative parent task identity.
+  task_revision: Exact immutable parent revision.
+  execution_id: Coordinator-owned parent execution identity.
+  robot_id: Explicit robot assignment.
+  bindings: Coordinator-recorded child attempts, identities and timestamps.
+  bindings[].attempt: Coordinator-owned binding value; do not invent.
+  bindings[].bound_at: Coordinator-owned binding value; do not invent.
+  bindings[].execution_id: Coordinator-owned binding value; do not invent.
+  bindings[].step_id: Coordinator-owned binding value; do not invent.
+  bindings[].task_id: Coordinator-owned binding value; do not invent.
+  bindings[].task_revision: Coordinator-owned binding value; do not invent.

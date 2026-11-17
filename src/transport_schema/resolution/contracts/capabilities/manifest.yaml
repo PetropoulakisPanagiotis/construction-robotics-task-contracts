@@ -1,0 +1,525 @@
+version: 1
+document_type: capabilities
+schema_name: capabilities.schema.json
+rule_modules:
+- capabilities/core
+reviewed_inputs:
+  capability_profiles.grasping.artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.grasping.artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.grasping.compute_bindings[].compute_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.grasping.compute_bindings[].roles: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.grasping.description: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  capability_profiles.grasping.end_effector_ref: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.grasping.manipulator_ref: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.grasping.sensor_bindings[].roles: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.grasping.sensor_bindings[].sensor_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.grasping.supported_grasp_modes: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.grasping.verification_support.evidence_providers: Required or
+    conditional source-owned input; supply and validate from its authoritative contract
+    producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].artifacts[].kind: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].artifacts[].uri: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].compute_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].description: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].method: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].provider_id: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].sensor_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.grasping.verification_support.evidence_providers[].supported_checks: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.inspection.artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.inspection.compute_bindings[].compute_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.inspection.compute_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.inspection.data_sources: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.inspection.description: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.inspection.verification_support.evidence_providers: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].artifacts[].kind: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].artifacts[].uri: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].compute_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].description: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].method: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].provider_id: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].sensor_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.inspection.verification_support.evidence_providers[].supported_checks: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.localization.artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.localization.compute_bindings[].compute_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.localization.compute_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.localization.description: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.localization.sensor_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.localization.sensor_bindings[].sensor_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].artifacts[].kind: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].artifacts[].uri: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].compute_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].description: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].method: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].provider_id: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].sensor_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.localization.verification_support.evidence_providers[].supported_checks: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.manipulation.artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.manipulation.compute_bindings[].compute_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.manipulation.compute_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.manipulation.description: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.manipulation.manipulator_ref: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.manipulation.sensor_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.manipulation.sensor_bindings[].sensor_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.manipulation.supported_motion_modes: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].artifacts[].kind: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].artifacts[].uri: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].compute_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].description: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].method: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].provider_id: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].sensor_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.manipulation.verification_support.evidence_providers[].supported_checks: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.mapping.artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.mapping.compute_bindings[].compute_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.mapping.compute_bindings[].roles: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.mapping.description: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  capability_profiles.mapping.sensor_bindings[].roles: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.mapping.sensor_bindings[].sensor_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers: Required or
+    conditional source-owned input; supply and validate from its authoritative contract
+    producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].artifacts[].kind: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].artifacts[].uri: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].compute_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].description: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].method: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].provider_id: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].sensor_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.mapping.verification_support.evidence_providers[].supported_checks: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.material_transport.artifacts[].kind: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.material_transport.artifacts[].uri: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.material_transport.carrier_handling: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.material_transport.carrier_refs: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.material_transport.compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.material_transport.compute_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.material_transport.description: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.material_transport.load_handling_modes: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.material_transport.payload_admission.prohibited_hazard_classes: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.material_transport.sensor_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.material_transport.sensor_bindings[].sensor_ref: Required or
+    conditional source-owned input; supply and validate from its authoritative contract
+    producer (no synthetic value).
+  capability_profiles.navigation.artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.navigation.artifacts[].uri: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.navigation.compute_bindings[].compute_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.navigation.compute_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.navigation.description: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.navigation.navigation_footprint: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.navigation.navigation_footprint.clearance_margin_m: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.navigation_footprint.frame_id: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.navigation.navigation_footprint.height_m: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.navigation.navigation_footprint.polygon_xy_m: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.navigation.navigation_footprint.requires_runtime_envelope_check: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.obstacle_handling: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.navigation.obstacle_handling.supported_behaviors: Required or
+    conditional source-owned input; supply and validate from its authoritative contract
+    producer (no synthetic value).
+  capability_profiles.navigation.sensor_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.navigation.sensor_bindings[].sensor_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.navigation.traversability: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.navigation.traversability.supported_terrain_types: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].artifacts[].kind: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].artifacts[].uri: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].compute_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].description: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].method: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].provider_id: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].sensor_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.navigation.verification_support.evidence_providers[].supported_checks: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.artifacts[].kind: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.payload_assessment.artifacts[].uri: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.payload_assessment.compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.compute_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.payload_assessment.description: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.payload_assessment.sensor_bindings[].roles: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.payload_assessment.sensor_bindings[].sensor_ref: Required or
+    conditional source-owned input; supply and validate from its authoritative contract
+    producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].artifacts[].kind: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].artifacts[].uri: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].compute_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].description: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].method: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].provider_id: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].sensor_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.payload_assessment.verification_support.evidence_providers[].supported_checks: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.artifacts[].kind: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.slam.artifacts[].uri: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  capability_profiles.slam.compute_bindings[].compute_ref: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.slam.compute_bindings[].roles: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.slam.description: Required or conditional source-owned input;
+    supply and validate from its authoritative contract producer (no synthetic value).
+  capability_profiles.slam.provides: Required or conditional source-owned input; supply
+    and validate from its authoritative contract producer (no synthetic value).
+  capability_profiles.slam.sensor_bindings[].roles: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.slam.sensor_bindings[].sensor_ref: Required or conditional source-owned
+    input; supply and validate from its authoritative contract producer (no synthetic
+    value).
+  capability_profiles.slam.verification_support.evidence_providers: Required or conditional
+    source-owned input; supply and validate from its authoritative contract producer
+    (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].artifacts[].kind: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].artifacts[].uri: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].compute_bindings[].compute_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].compute_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].description: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].method: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].provider_id: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].sensor_bindings[].roles: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  capability_profiles.slam.verification_support.evidence_providers[].supported_checks: Required
+    or conditional source-owned input; supply and validate from its authoritative
+    contract producer (no synthetic value).
+  schema_version: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  capability_profiles.inspection.data_sources[].source_id: Producer-owned input; supply
+    from the authoritative contract producer, never synthesize.
+  capability_profiles.inspection.data_sources[].source_type: Producer-owned input;
+    supply from the authoritative contract producer, never synthesize.
+  capability_profiles.inspection.data_sources[].sensor_refs: Producer-owned input;
+    supply from the authoritative contract producer, never synthesize.
+  capability_profiles.inspection.data_sources[].input_types: Producer-owned input;
+    supply from the authoritative contract producer, never synthesize.
+  capability_profiles.inspection.data_sources[].output_types: Producer-owned input;
+    supply from the authoritative contract producer, never synthesize.
+  capability_profiles.inspection.data_sources[].method: Producer-owned input; supply
+    from the authoritative contract producer, never synthesize.

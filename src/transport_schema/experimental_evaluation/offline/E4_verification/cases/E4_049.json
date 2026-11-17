@@ -1,0 +1,6 @@
+{
+  "case_id": "E4_049",
+  "scenario": "missing_all_but_first",
+  "pathway": "outcome",
+  "feedback_keep_first": true
+}

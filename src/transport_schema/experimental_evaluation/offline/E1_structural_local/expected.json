@@ -1,0 +1,902 @@
+{
+  "E1_001": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "robot_state",
+    "reason": "baseline consistent"
+  },
+  "E1_002": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema missing robot id"
+  },
+  "E1_003": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema wrong revision type"
+  },
+  "E1_004": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema invalid schema version"
+  },
+  "E1_005": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema negative sequence"
+  },
+  "E1_006": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema malformed timestamp"
+  },
+  "E1_007": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema extra field"
+  },
+  "E1_008": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema wrong subsystems type"
+  },
+  "E1_009": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema invalid motion enum"
+  },
+  "E1_010": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema invalid power percent"
+  },
+  "E1_011": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema missing orientation w"
+  },
+  "E1_012": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema invalid fault status"
+  },
+  "E1_013": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_state",
+    "reason": "schema extra velocity field"
+  },
+  "E1_014": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.QUATERNION_NORM"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local zero quaternion"
+  },
+  "E1_015": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.QUATERNION_NORM"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local scaled quaternion"
+  },
+  "E1_016": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.STOPPED_VELOCITY_MISMATCH"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local stopped linear moving"
+  },
+  "E1_017": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.STOPPED_VELOCITY_MISMATCH"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local stopped rotating"
+  },
+  "E1_018": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.DUPLICATE_POWER_ID"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local duplicate power sources"
+  },
+  "E1_019": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.OBSERVATION_AFTER_SNAPSHOT"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local future velocity observation"
+  },
+  "E1_020": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.STANDBY_WITH_MOTION"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local standby with motion"
+  },
+  "E1_021": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.DUPLICATE_FAULT"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local duplicate fault code"
+  },
+  "E1_022": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.OBSERVATION_AFTER_SNAPSHOT"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local future localization observation"
+  },
+  "E1_023": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.OBSERVATION_AFTER_SNAPSHOT"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local future power observation"
+  },
+  "E1_024": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "STATE.OBSERVATION_AFTER_SNAPSHOT"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_state",
+    "reason": "local future fault observation"
+  },
+  "E1_025": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "robot_profile",
+    "reason": "valid original profile"
+  },
+  "E1_026": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "robot_profile",
+    "reason": "valid new revision"
+  },
+  "E1_027": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "robot_profile",
+    "reason": "valid description edit"
+  },
+  "E1_028": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "robot_profile",
+    "reason": "valid add distinct power"
+  },
+  "E1_029": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_profile",
+    "reason": "schema missing robot id"
+  },
+  "E1_030": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "robot_profile",
+    "reason": "schema invalid subsystems type"
+  },
+  "E1_031": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "POWER.DUPLICATE_SOURCE"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_profile",
+    "reason": "local duplicate battery id"
+  },
+  "E1_032": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "POWER.DUPLICATE_SOURCE"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_profile",
+    "reason": "local duplicate external source id"
+  },
+  "E1_033": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "POWER.UNKNOWN_SOURCE"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_profile",
+    "reason": "local unknown base supply"
+  },
+  "E1_034": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "POWER.UNKNOWN_CONSUMER"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_profile",
+    "reason": "local unknown arm consumer"
+  },
+  "E1_035": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "POWER.DUPLICATE_CONSUMER"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_profile",
+    "reason": "local duplicate consumer connections"
+  },
+  "E1_036": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "POWER.UNKNOWN_SOURCE"
+    ],
+    "category": "local_invalid",
+    "kind": "robot_profile",
+    "reason": "local unknown arm supply in list"
+  },
+  "E1_037": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "capabilities",
+    "reason": "valid original capabilities"
+  },
+  "E1_038": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "capabilities",
+    "reason": "valid capability revision"
+  },
+  "E1_039": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "capabilities",
+    "reason": "valid simple footprint"
+  },
+  "E1_040": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "capabilities",
+    "reason": "valid triangle footprint"
+  },
+  "E1_041": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "capabilities",
+    "reason": "schema missing robot id"
+  },
+  "E1_042": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "CAPABILITY.FOOTPRINT"
+    ],
+    "category": "local_invalid",
+    "kind": "capabilities",
+    "reason": "local bowtie footprint"
+  },
+  "E1_043": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "CAPABILITY.FOOTPRINT"
+    ],
+    "category": "local_invalid",
+    "kind": "capabilities",
+    "reason": "local repeated footprint vertex"
+  },
+  "E1_044": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "CAPABILITY.FOOTPRINT"
+    ],
+    "category": "local_invalid",
+    "kind": "capabilities",
+    "reason": "local collinear footprint"
+  },
+  "E1_045": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "CAPABILITY.DEPENDENCY"
+    ],
+    "category": "local_invalid",
+    "kind": "capabilities",
+    "reason": "local navigation self dependency"
+  },
+  "E1_046": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "CAPABILITY.DEPENDENCY"
+    ],
+    "category": "local_invalid",
+    "kind": "capabilities",
+    "reason": "local navigation localization cycle"
+  },
+  "E1_047": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "CAPABILITY.INSPECTION_SOURCE_ID"
+    ],
+    "category": "local_invalid",
+    "kind": "capabilities",
+    "reason": "local distinct entry duplicate inspection source"
+  },
+  "E1_048": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "CAPABILITY.DEPENDENCY"
+    ],
+    "category": "local_invalid",
+    "kind": "capabilities",
+    "reason": "local transport self dependency"
+  },
+  "E1_049": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "semantic_zones",
+    "reason": "valid original zones"
+  },
+  "E1_050": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "semantic_zones",
+    "reason": "valid zone revision"
+  },
+  "E1_051": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "semantic_zones",
+    "reason": "valid zone polygon shift"
+  },
+  "E1_052": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "semantic_zones",
+    "reason": "valid zone extent triangle"
+  },
+  "E1_053": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "semantic_zones",
+    "reason": "schema missing topology"
+  },
+  "E1_054": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "SEMANTIC.LOCAL"
+    ],
+    "category": "local_invalid",
+    "kind": "semantic_zones",
+    "reason": "local bowtie zone polygon"
+  },
+  "E1_055": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "SEMANTIC.LOCAL"
+    ],
+    "category": "local_invalid",
+    "kind": "semantic_zones",
+    "reason": "local repeated zone vertex"
+  },
+  "E1_056": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "SEMANTIC.LOCAL"
+    ],
+    "category": "local_invalid",
+    "kind": "semantic_zones",
+    "reason": "local zero area zone"
+  },
+  "E1_057": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "SEMANTIC.LOCAL"
+    ],
+    "category": "local_invalid",
+    "kind": "semantic_zones",
+    "reason": "local invalid extrusion heights"
+  },
+  "E1_058": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "SEMANTIC.LOCAL"
+    ],
+    "category": "local_invalid",
+    "kind": "semantic_zones",
+    "reason": "local conflicting geometry frame"
+  },
+  "E1_059": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "SEMANTIC.LOCAL"
+    ],
+    "category": "local_invalid",
+    "kind": "semantic_zones",
+    "reason": "local unknown internal topology ref"
+  },
+  "E1_060": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "SEMANTIC.LOCAL"
+    ],
+    "category": "local_invalid",
+    "kind": "semantic_zones",
+    "reason": "local containment cycle"
+  },
+  "E1_061": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "environment_resource",
+    "reason": "valid original resource"
+  },
+  "E1_062": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "environment_resource",
+    "reason": "valid revision"
+  },
+  "E1_063": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "environment_resource",
+    "reason": "valid notes"
+  },
+  "E1_064": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "environment_resource",
+    "reason": "schema missing assets"
+  },
+  "E1_065": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "environment_resource",
+    "reason": "schema invalid resource revision"
+  },
+  "E1_066": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "ENVIRONMENT.ASSET_REF"
+    ],
+    "category": "local_invalid",
+    "kind": "environment_resource",
+    "reason": "local second missing provenance source"
+  },
+  "E1_067": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "ENVIRONMENT.ASSET_CYCLE"
+    ],
+    "category": "local_invalid",
+    "kind": "environment_resource",
+    "reason": "local three asset derivation cycle"
+  },
+  "E1_068": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "ENVIRONMENT.ASSET_REF"
+    ],
+    "category": "local_invalid",
+    "kind": "environment_resource",
+    "reason": "local asset self derivation"
+  },
+  "E1_069": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "ENVIRONMENT.ASSET_REF"
+    ],
+    "category": "local_invalid",
+    "kind": "environment_resource",
+    "reason": "local missing derived asset"
+  },
+  "E1_070": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "ENVIRONMENT.ASSET_CYCLE"
+    ],
+    "category": "local_invalid",
+    "kind": "environment_resource",
+    "reason": "local cyclic asset derivation"
+  },
+  "E1_071": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "spatial_registration",
+    "reason": "valid original registration"
+  },
+  "E1_072": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "spatial_registration",
+    "reason": "valid translation"
+  },
+  "E1_073": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "spatial_registration",
+    "reason": "valid unit yaw"
+  },
+  "E1_074": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "spatial_registration",
+    "reason": "schema missing source"
+  },
+  "E1_075": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "spatial_registration",
+    "reason": "schema invalid revision"
+  },
+  "E1_076": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "REGISTRATION.TRANSFORM"
+    ],
+    "category": "local_invalid",
+    "kind": "spatial_registration",
+    "reason": "local zero rotation quaternion"
+  },
+  "E1_077": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "REGISTRATION.TRANSFORM"
+    ],
+    "category": "local_invalid",
+    "kind": "spatial_registration",
+    "reason": "local scaled rotation quaternion"
+  },
+  "E1_078": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "REGISTRATION.TRANSFORM"
+    ],
+    "category": "local_invalid",
+    "kind": "spatial_registration",
+    "reason": "local same registration endpoint"
+  },
+  "E1_079": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "REGISTRATION.METRICS"
+    ],
+    "category": "local_invalid",
+    "kind": "spatial_registration",
+    "reason": "local rms above max"
+  },
+  "E1_080": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "REGISTRATION.METRICS"
+    ],
+    "category": "local_invalid",
+    "kind": "spatial_registration",
+    "reason": "local rms slightly above max"
+  },
+  "E1_081": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "feedback",
+    "reason": "valid original feedback"
+  },
+  "E1_082": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "feedback",
+    "reason": "valid message update"
+  },
+  "E1_083": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "feedback",
+    "reason": "valid later event timestamp"
+  },
+  "E1_084": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "feedback",
+    "reason": "schema missing event id"
+  },
+  "E1_085": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "feedback",
+    "reason": "schema invalid event type"
+  },
+  "E1_086": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "FEEDBACK.FUTURE_OBSERVATION"
+    ],
+    "category": "local_invalid",
+    "kind": "feedback",
+    "reason": "local future goal error observation"
+  },
+  "E1_087": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "FEEDBACK.FUTURE_OBSERVATION"
+    ],
+    "category": "local_invalid",
+    "kind": "feedback",
+    "reason": "local early feedback event timestamp"
+  },
+  "E1_088": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "FEEDBACK.FUTURE_OBSERVATION"
+    ],
+    "category": "local_invalid",
+    "kind": "feedback",
+    "reason": "local one second future goal observation"
+  },
+  "E1_089": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "issue_policies",
+    "reason": "valid original issue policies"
+  },
+  "E1_090": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "issue_policies",
+    "reason": "schema missing policy set id"
+  },
+  "E1_091": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "ISSUE.DUPLICATE_CODE"
+    ],
+    "category": "local_invalid",
+    "kind": "issue_policies",
+    "reason": "local repeated first issue policy"
+  },
+  "E1_092": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "ISSUE.DUPLICATE_CODE"
+    ],
+    "category": "local_invalid",
+    "kind": "issue_policies",
+    "reason": "local different policy same code"
+  },
+  "E1_093": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "task",
+    "reason": "valid original composite"
+  },
+  "E1_094": {
+    "baseline": "VALID",
+    "proposed": "VALID",
+    "required_findings": [],
+    "category": "valid",
+    "kind": "task",
+    "reason": "valid description edit"
+  },
+  "E1_095": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "task",
+    "reason": "schema missing task id"
+  },
+  "E1_096": {
+    "baseline": "REJECTED",
+    "proposed": "REJECTED",
+    "required_findings": [],
+    "category": "schema_invalid",
+    "kind": "task",
+    "reason": "schema invalid revision"
+  },
+  "E1_097": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.STEP_DUPLICATE"
+    ],
+    "category": "local_invalid",
+    "kind": "task",
+    "reason": "local duplicate step id"
+  },
+  "E1_098": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.DEPENDENCY_UNKNOWN"
+    ],
+    "category": "local_invalid",
+    "kind": "task",
+    "reason": "local unknown prerequisite"
+  },
+  "E1_099": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.DEPENDENCY_CYCLE"
+    ],
+    "category": "local_invalid",
+    "kind": "task",
+    "reason": "local cycle between steps"
+  },
+  "E1_100": {
+    "baseline": "VALID",
+    "proposed": "REJECTED",
+    "required_findings": [
+      "TASK.COMPOSITE_CYCLE"
+    ],
+    "category": "local_invalid",
+    "kind": "task",
+    "reason": "local recursive child task"
+  }
+}

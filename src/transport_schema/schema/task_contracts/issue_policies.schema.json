@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_contracts/issue_policies.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "policy_set_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "policies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue_code": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "severity": {
+            "enum": [
+              "warning",
+              "recoverable",
+              "requires_human",
+              "critical"
+            ]
+          },
+          "response": {
+            "enum": [
+              "record",
+              "bounded_retry",
+              "hold_for_human",
+              "safe_stop"
+            ]
+          },
+          "max_retries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timeout_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "authorized_actor_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "uniqueItems": true
+          },
+          "applies_to_task_types": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "navigation",
+                "transport",
+                "inspection"
+              ]
+            }
+          }
+        },
+        "required": [
+          "issue_code",
+          "severity",
+          "response"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "response": {
+                  "const": "bounded_retry"
+                }
+              },
+              "required": [
+                "response"
+              ]
+            },
+            "then": {
+              "required": [
+                "max_retries",
+                "timeout_s"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "response": {
+                  "const": "hold_for_human"
+                }
+              },
+              "required": [
+                "response"
+              ]
+            },
+            "then": {
+              "required": [
+                "authorized_actor_ids",
+                "timeout_s"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_set_id",
+    "policies"
+  ],
+  "additionalProperties": false
+}

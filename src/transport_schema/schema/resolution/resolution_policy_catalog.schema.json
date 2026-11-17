@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resolution/resolution_policy_catalog.schema.json",
+  "title": "Registered packaged resolution policies v1",
+  "description": "Reviewed policy mode -> packaged module bindings. Adding a YAML policy file alone is not registration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "modes"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "modes": {
+      "type": "object",
+      "minProperties": 2,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    }
+  }
+}

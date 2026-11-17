@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_012",
+  "scenario": "carrier_not_declared",
+  "changes": {
+    "task": [
+      {
+        "op": "set",
+        "path": "/payload/carrier_ref",
+        "value": "unregistered_carrier"
+      }
+    ]
+  },
+  "omit": []
+}

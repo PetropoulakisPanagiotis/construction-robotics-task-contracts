@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.3",
+  "verification_rule_id": "material_brick_example",
+  "task_type": "transport",
+  "description": "Demonstration-only check enablement for a single brick load unit. Criteria/observations/provenance are separately validated; no delivery success is inferred from unloading.",
+  "payload": {
+    "category": "material",
+    "type": "brick"
+  },
+  "loading": {
+    "rules": {
+      "payload_presence": {
+        "enabled": true
+      },
+      "payload_type": {
+        "enabled": true
+      },
+      "payload_quantity": {
+        "enabled": true
+      },
+      "payload_secured": {
+        "enabled": true
+      },
+      "cosmetic_condition": {
+        "enabled": true,
+        "expected": true
+      }
+    }
+  },
+  "delivery": {
+    "rules": {
+      "payload_at_destination": {
+        "enabled": true
+      },
+      "destination_handover": {
+        "enabled": true
+      }
+    }
+  }
+}

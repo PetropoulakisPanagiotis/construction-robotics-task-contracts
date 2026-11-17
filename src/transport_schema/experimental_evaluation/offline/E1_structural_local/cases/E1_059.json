@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_059",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "local_unknown_internal_topology_ref",
+  "category": "local_invalid",
+  "reason": "local unknown internal topology ref",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/zones/MATERIAL_ZONE_00/topology_ref",
+      "value": "ROOM_UNDECLARED"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resolution/resolution_policy.schema.json",
+  "title": "Shared resolution policy configuration v1",
+  "description": "Configuration vocabulary only. Python enforces registered providers, contract-specific field safety, and runtime admission separately. Registered modes are checked against resolution_config/policy_catalog.yaml by Python.",
+  "type": "object",
+  "required": [
+    "version",
+    "policy_id",
+    "mode",
+    "allowed_actions",
+    "allowed_methods"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "mode": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "allowed_actions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "MARK_UNKNOWN",
+          "REMOVE_FIELD",
+          "REQUEST_SOURCE"
+        ]
+      }
+    },
+    "allowed_methods": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "CONSTANT",
+          "TEMPLATE",
+          "FILE_LOOKUP",
+          "REGISTRY_LOOKUP",
+          "ENUM_DEFAULT"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "STRICT"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "allowed_actions": {
+            "type": "array",
+            "items": {
+              "const": "REQUEST_SOURCE"
+            }
+          },
+          "allowed_methods": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

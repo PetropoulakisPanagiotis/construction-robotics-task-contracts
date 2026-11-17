@@ -1,0 +1,6 @@
+version: 2
+document_type: robot_state
+schema_name: robot_state.schema.json
+rules:
+  subsystems.grippers:
+    on_missing: [{action: REQUEST_SOURCE}]

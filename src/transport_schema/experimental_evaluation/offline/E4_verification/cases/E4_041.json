@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_041",
+  "scenario": "cosmetic_unknown_again",
+  "pathway": "gate",
+  "statuses": {
+    "loading_cosmetic": "UNKNOWN"
+  }
+}

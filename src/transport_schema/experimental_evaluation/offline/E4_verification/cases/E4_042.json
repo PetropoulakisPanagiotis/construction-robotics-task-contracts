@@ -1,0 +1,8 @@
+{
+  "case_id": "E4_042",
+  "scenario": "cosmetic_fail_again",
+  "pathway": "gate",
+  "statuses": {
+    "loading_cosmetic": "FAIL"
+  }
+}

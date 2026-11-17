@@ -1,0 +1,36 @@
+[
+  {
+    "schema_version": "2.1",
+    "event_id": "rgb_record_01",
+    "task_id": "inspect_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_inspection_001",
+    "event_at": "2026-10-29T17:01:00Z",
+    "event_type": "observation",
+    "stage": "acquiring_data",
+    "message": "Acquired rgb from payload_camera (illustrative record)",
+    "data": {
+      "request_id": "capture_payload_camera_rgb_01",
+      "sensor_ref": "payload_camera",
+      "data_type": "rgb",
+      "uri": "evidence/inspection_rgb.bin",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "observed_at": "2026-10-29T17:01:00Z",
+      "evidence_id": "rgb_001"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "inspect_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_inspection_001",
+    "robot_id": "husky_01",
+    "event_id": "inspection_incomplete_example_stage_acquire",
+    "event_type": "stage",
+    "stage": "acquiring_data",
+    "stage_state": "COMPLETED",
+    "message": "acquiring_data completed",
+    "event_at": "2026-10-29T17:02:00Z"
+  }
+]

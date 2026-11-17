@@ -1,0 +1,218 @@
+[
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_id": "visual_payload_presence_candidate_01",
+    "event_at": "2026-10-29T17:01:05Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "payload_presence",
+      "value": true,
+      "observed_at": "2026-10-29T17:01:05Z",
+      "provider_id": "carrier_rgbd_payload_assessor",
+      "sensor_ref": "payload_camera",
+      "method": "vlm",
+      "description": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+      "input_evidence_refs": [
+        "carrier_rgb_capture_01"
+      ]
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_id": "visual_payload_quantity_candidate_01",
+    "event_at": "2026-10-29T17:01:05Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "payload_quantity",
+      "value": 2,
+      "observed_at": "2026-10-29T17:01:05Z",
+      "provider_id": "carrier_rgbd_payload_assessor",
+      "sensor_ref": "payload_camera",
+      "method": "vlm",
+      "description": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+      "input_evidence_refs": [
+        "carrier_rgb_capture_01"
+      ]
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_id": "visual_payload_type_candidate_01",
+    "event_at": "2026-10-29T17:01:05Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "payload_type",
+      "value": "brick",
+      "observed_at": "2026-10-29T17:01:05Z",
+      "provider_id": "carrier_rgbd_payload_assessor",
+      "sensor_ref": "payload_camera",
+      "method": "vlm",
+      "description": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+      "input_evidence_refs": [
+        "carrier_rgb_capture_01"
+      ]
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_id": "visual_color_candidate_01",
+    "event_at": "2026-10-29T17:01:05Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "color",
+      "value": "red",
+      "observed_at": "2026-10-29T17:01:05Z",
+      "provider_id": "carrier_rgbd_payload_assessor",
+      "sensor_ref": "payload_camera",
+      "method": "vlm",
+      "description": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+      "input_evidence_refs": [
+        "carrier_rgb_capture_01"
+      ]
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_id": "visual_payload_in_transport_position_candidate_01",
+    "event_at": "2026-10-29T17:01:05Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "payload_in_transport_position",
+      "value": true,
+      "observed_at": "2026-10-29T17:01:05Z",
+      "provider_id": "transport_position_visual_observation",
+      "sensor_ref": "payload_camera",
+      "method": "vlm",
+      "description": "Illustrative unverified image-based candidate; trusted ingestion and applicable rule required",
+      "input_evidence_refs": [
+        "carrier_rgb_capture_01"
+      ]
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "robot_id": "husky_01",
+    "execution_id": "exec_transport_001",
+    "event_id": "human_securement_check_01",
+    "event_at": "2026-10-29T17:02:00Z",
+    "event_type": "observation",
+    "stage": "loading",
+    "message": "Illustrative human securement confirmation; requires authorized qualified inspection",
+    "data": {
+      "load_unit_id": "bricks_unit_01",
+      "check_id": "payload_secured",
+      "value": true,
+      "observed_at": "2026-10-29T17:02:00Z",
+      "method": "human_inspection",
+      "description": "Illustrative human securement confirmation; requires authorized qualified inspection",
+      "actor_id": "operator_01"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_transport_001",
+    "robot_id": "husky_01",
+    "event_id": "transport_rule_observations_example_stage_0",
+    "event_type": "stage",
+    "stage": "navigating",
+    "stage_state": "COMPLETED",
+    "message": "navigating completed",
+    "event_at": "2026-10-29T17:00:55Z",
+    "data": {
+      "goal_error": {
+        "position_error_m": 0.02,
+        "orientation_error_rad": 0.01,
+        "error_frame_id": "lab_f0_map",
+        "observed_at": "2026-10-29T17:00:55Z"
+      },
+      "navigation_target": "source"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_transport_001",
+    "robot_id": "husky_01",
+    "event_id": "transport_rule_observations_example_stage_1",
+    "event_type": "stage",
+    "stage": "loading",
+    "stage_state": "COMPLETED",
+    "message": "loading completed",
+    "event_at": "2026-10-29T17:02:01Z"
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_transport_001",
+    "robot_id": "husky_01",
+    "event_id": "transport_rule_observations_example_stage_2",
+    "event_type": "stage",
+    "stage": "navigating",
+    "stage_state": "COMPLETED",
+    "message": "navigating completed",
+    "event_at": "2026-10-29T17:02:55Z",
+    "data": {
+      "goal_error": {
+        "position_error_m": 0.02,
+        "orientation_error_rad": 0.01,
+        "error_frame_id": "lab_f0_map",
+        "observed_at": "2026-10-29T17:02:55Z"
+      },
+      "navigation_target": "destination"
+    }
+  },
+  {
+    "schema_version": "2.1",
+    "task_id": "transport_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_transport_001",
+    "robot_id": "husky_01",
+    "event_id": "transport_rule_observations_example_stage_3",
+    "event_type": "stage",
+    "stage": "unloading",
+    "stage_state": "COMPLETED",
+    "message": "unloading completed",
+    "event_at": "2026-10-29T17:03:30Z"
+  }
+]

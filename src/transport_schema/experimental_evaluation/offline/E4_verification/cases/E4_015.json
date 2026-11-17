@@ -1,0 +1,7 @@
+{
+  "case_id": "E4_015",
+  "scenario": "loading_quantity_fail",
+  "statuses": {
+    "loading_quantity": "FAIL"
+  }
+}

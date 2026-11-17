@@ -1,0 +1,17 @@
+{
+  "case_id": "E2_024",
+  "scenario": "source_zone_unauthorized",
+  "changes": {
+    "operating_context": [
+      {
+        "op": "set",
+        "path": "/authorized_zone_refs",
+        "value": [
+          "MATERIAL_ZONE_W12"
+        ]
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L4"
+}

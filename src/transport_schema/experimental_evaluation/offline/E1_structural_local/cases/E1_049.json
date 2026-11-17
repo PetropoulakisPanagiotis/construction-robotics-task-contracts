@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_049",
+  "kind": "semantic_zones",
+  "fixture": "semantic_zones.json",
+  "scenario": "valid_original_zones",
+  "category": "valid",
+  "reason": "valid original zones",
+  "changes": []
+}

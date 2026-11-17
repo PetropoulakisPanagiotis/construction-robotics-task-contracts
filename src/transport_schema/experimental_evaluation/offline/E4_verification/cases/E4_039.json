@@ -1,0 +1,6 @@
+{
+  "case_id": "E4_039",
+  "scenario": "untrusted_all",
+  "pathway": "gate",
+  "trusted": false
+}

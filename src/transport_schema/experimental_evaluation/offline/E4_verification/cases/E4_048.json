@@ -1,0 +1,12 @@
+{
+  "case_id": "E4_048",
+  "scenario": "future_reported_event",
+  "pathway": "outcome",
+  "feedback_changes": [
+    {
+      "op": "set",
+      "path": "/1/event_at",
+      "value": "2030-01-01T00:00:00Z"
+    }
+  ]
+}

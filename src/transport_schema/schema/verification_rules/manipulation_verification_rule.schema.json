@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verification_rules/manipulation_verification_rule.schema.json",
+  "title": "manipulation completion verification rules",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.4"
+    },
+    "verification_rule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "const": "manipulation"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completion": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "object",
+          "properties": {
+            "ee_goal_position": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "tolerance_m": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "additionalProperties": false
+            },
+            "ee_goal_orientation": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "tolerance_rad": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "comparison": {
+                  "enum": [
+                    "quaternion_angular_distance"
+                  ]
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "additionalProperties": false
+            },
+            "joint_goal_reached": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "default_tolerance": {
+                  "description": "Fallback position tolerance for joints whose type matches the unit, or null while unresolved. A joint of the other type needs an explicit override or an applicable task policy.",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/joint_position_tolerance"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "joint_tolerances": {
+                  "description": "Optional per-joint overrides, keyed by real joint name. Names and units require admission-time resolution against the actual manipulator model.",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_./-]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/joint_position_tolerance"
+                  }
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "rules"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "verification_rule_id",
+    "task_type",
+    "completion"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "joint_position_tolerance": {
+      "type": "object",
+      "description": "Positive joint-position error limit in the physical unit of the named joint. rad for revolute/continuous; m for prismatic. The task and joint model must establish the joint type.",
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "rad",
+            "m"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "E2_036",
+  "scenario": "transport_capability_unavailable_alternate",
+  "changes": {
+    "capabilities": [
+      {
+        "op": "remove",
+        "path": "/capability_profiles/material_transport"
+      }
+    ]
+  },
+  "omit": [],
+  "mechanism": "L3"
+}

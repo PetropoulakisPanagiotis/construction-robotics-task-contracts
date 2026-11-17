@@ -1,0 +1,10 @@
+version: 2
+document_type: robot_state
+schema_name: robot_state.schema.json
+rules:
+  faults.status:
+    when_present: faults
+    on_missing:
+      - {method: ENUM_DEFAULT, source: UNKNOWN_FAULT_STATUS}
+      - {action: MARK_UNKNOWN, value: UNKNOWN}
+      - {action: REQUEST_SOURCE}

@@ -1,0 +1,15 @@
+{
+  "case_id": "E1_097",
+  "kind": "task",
+  "fixture": "task.json",
+  "scenario": "local_duplicate_step_id",
+  "category": "local_invalid",
+  "reason": "local duplicate step id",
+  "changes": [
+    {
+      "op": "set",
+      "path": "/steps/1/step_id",
+      "value": "inspect_material"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "2.12",
+  "robot_id": "husky_01",
+  "profile_revision": "config_02",
+  "sequence": 42,
+  "timestamp": "2026-10-19T12:00:00Z",
+  "operational_state": "PAUSED",
+  "status_message": "Synthetic LOST localization example: map identity unavailable; robot held for recovery.",
+  "subsystems": {
+    "mobile_base": {
+      "motion_state": "STOPPED",
+      "localization": {
+        "status": "LOST"
+      },
+      "velocity": {
+        "status": "KNOWN",
+        "linear_x_mps": 0.0,
+        "angular_z_radps": 0.0,
+        "observed_at": "2026-10-19T12:00:00Z"
+      },
+      "control_state": "UNKNOWN"
+    }
+  },
+  "power": {
+    "status": "OK",
+    "sources": [
+      {
+        "power_id": "base_battery",
+        "supply_type": "BATTERY",
+        "status": "OK",
+        "observed_at": "2026-10-19T12:00:00Z",
+        "charge_percent": 90.0
+      }
+    ]
+  },
+  "faults": {
+    "status": "KNOWN",
+    "active": [],
+    "observed_at": "2026-10-19T12:00:00Z"
+  }
+}

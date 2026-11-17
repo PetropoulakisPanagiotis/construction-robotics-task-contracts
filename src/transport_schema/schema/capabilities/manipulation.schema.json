@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capabilities/manipulation.schema.json",
+  "title": "manipulation capability",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    },
+    "compute_bindings": {
+      "$ref": "../common/bindings.schema.json#/$defs/compute_bindings"
+    },
+    "sensor_bindings": {
+      "$ref": "../common/bindings.schema.json#/$defs/sensor_bindings"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/artifact.schema.json"
+      },
+      "minItems": 0
+    },
+    "verification_support": {
+      "allOf": [
+        {
+          "$ref": "../common/verification_support.schema.json"
+        },
+        {
+          "properties": {
+            "evidence_providers": {
+              "items": {
+                "properties": {
+                  "supported_checks": {
+                    "items": {
+                      "$ref": "../common/check_ids.schema.json#/$defs/manipulation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "manipulator_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supported_motion_modes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "joint_goal",
+          "pose_goal",
+          "cartesian_waypoints"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "supported_planning_features": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "collision_aware_planning",
+          "live_planning_scene_updates"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "description",
+    "manipulator_ref",
+    "supported_motion_modes"
+  ],
+  "additionalProperties": false
+}

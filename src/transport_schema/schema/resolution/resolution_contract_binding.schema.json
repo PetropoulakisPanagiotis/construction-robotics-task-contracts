@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resolution/resolution_contract_binding.schema.json",
+  "title": "Packaged resolution contract rule selection and producer review v1",
+  "description": "Reviewed package-owned module selection and producer responsibility; no new executable contract is authorized by this manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "document_type",
+    "schema_name",
+    "rule_modules",
+    "reviewed_inputs"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "document_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "schema_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.schema\\.json$"
+    },
+    "rule_modules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*(/[a-z][a-z0-9_]*)+$"
+      }
+    },
+    "reviewed_inputs": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\[\\])?(\\.[A-Za-z_][A-Za-z0-9_]*(\\[\\])?)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  }
+}

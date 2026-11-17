@@ -1,0 +1,4 @@
+# No value-producing sources are approved for this domain: a catalog entry alone
+# must not manufacture robot, map, permission or evidence information.
+version: 1
+sources: {}

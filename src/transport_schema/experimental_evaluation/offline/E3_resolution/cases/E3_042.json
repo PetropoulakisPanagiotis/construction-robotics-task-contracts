@@ -1,0 +1,18 @@
+{
+  "case_id": "E3_042",
+  "scenario": "task_missing_task_id",
+  "document_type": "task",
+  "fixture": "task.json",
+  "mode": "FLEXIBLE",
+  "include_optional": false,
+  "changes": [
+    {
+      "op": "remove",
+      "path": "/task_id"
+    }
+  ],
+  "inspect_paths": [
+    "/task_id"
+  ],
+  "category": "abstention"
+}

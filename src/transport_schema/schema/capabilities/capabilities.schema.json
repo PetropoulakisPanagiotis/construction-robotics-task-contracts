@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capabilities/capabilities.schema.json",
+  "title": "One capability data file per robot, composed from modular capability schemas",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.11"
+    },
+    "robot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capability_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capability_profiles": {
+      "type": "object",
+      "properties": {
+        "slam": {
+          "$ref": "slam.schema.json"
+        },
+        "localization": {
+          "$ref": "localization.schema.json"
+        },
+        "mapping": {
+          "$ref": "mapping.schema.json"
+        },
+        "navigation": {
+          "$ref": "navigation.schema.json"
+        },
+        "material_transport": {
+          "$ref": "material_transport.schema.json"
+        },
+        "inspection": {
+          "$ref": "inspection.schema.json"
+        },
+        "manipulation": {
+          "$ref": "manipulation.schema.json"
+        },
+        "grasping": {
+          "$ref": "grasping.schema.json"
+        },
+        "payload_assessment": {
+          "$ref": "payload_assessment.schema.json"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "robot_id",
+    "profile_revision",
+    "capability_revision",
+    "capability_profiles"
+  ],
+  "additionalProperties": false
+}

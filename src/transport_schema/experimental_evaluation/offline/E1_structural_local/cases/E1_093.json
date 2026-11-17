@@ -1,0 +1,9 @@
+{
+  "case_id": "E1_093",
+  "kind": "task",
+  "fixture": "task.json",
+  "scenario": "valid_original_composite",
+  "category": "valid",
+  "reason": "valid original composite",
+  "changes": []
+}

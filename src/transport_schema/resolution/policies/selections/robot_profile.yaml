@@ -1,0 +1,6 @@
+# Explicit policy selection; not loaded implicitly.
+version: 1
+document_type: robot_profile
+resolution_policy:
+  default: ASSISTED
+  overrides: {}

@@ -1,0 +1,12 @@
+# Reviewed producer-source responsibilities; no verification implied.
+version: 1
+document_type: semantic_zones
+schema_name: semantic_zones.schema.json
+rule_modules:
+- semantic_zones/core
+reviewed_inputs:
+  bim_context.model_ref: Required or conditional source-owned input; supply and validate
+    from its authoritative contract producer (no synthetic value).
+  bim_context.revision_ref: Required or conditional source-owned input; supply and
+    validate from its authoritative contract producer (no synthetic value).
+  bim_context.frame_id: Source-owned BIM coordinate-frame declaration; not an established registration

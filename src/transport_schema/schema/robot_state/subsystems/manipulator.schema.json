@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot_state/subsystems/manipulator.schema.json",
+  "title": "Manipulator runtime state",
+  "description": "Current timestamped joint observations. KNOWN requires one or more joints with measured position and/or velocity (with matching units), not just joint metadata. KNOWN does not guarantee coverage of every registered joint or observation freshness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manipulator_id",
+    "motion_state",
+    "joint_state_status",
+    "control_state"
+  ],
+  "properties": {
+    "manipulator_id": {
+      "$ref": "../../common/common.schema.json#/$defs/identifier"
+    },
+    "motion_state": {
+      "type": "string",
+      "enum": [
+        "STOPPED",
+        "MOVING",
+        "UNKNOWN"
+      ]
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "joint_name",
+          "joint_type"
+        ],
+        "properties": {
+          "joint_name": {
+            "$ref": "../../common/common.schema.json#/$defs/identifier"
+          },
+          "joint_type": {
+            "type": "string",
+            "enum": [
+              "REVOLUTE",
+              "CONTINUOUS",
+              "PRISMATIC",
+              "FIXED"
+            ]
+          },
+          "position": {
+            "type": "number"
+          },
+          "velocity": {
+            "type": "number"
+          },
+          "position_unit": {
+            "type": "string",
+            "enum": [
+              "RAD",
+              "M"
+            ]
+          },
+          "velocity_unit": {
+            "type": "string",
+            "enum": [
+              "RAD_PER_S",
+              "M_PER_S"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "joint_type": {
+                  "enum": [
+                    "REVOLUTE",
+                    "CONTINUOUS"
+                  ]
+                }
+              },
+              "required": [
+                "joint_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "position_unit": {
+                  "const": "RAD"
+                },
+                "velocity_unit": {
+                  "const": "RAD_PER_S"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "joint_type": {
+                  "enum": [
+                    "PRISMATIC",
+                    "FIXED"
+                  ]
+                }
+              },
+              "required": [
+                "joint_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "position_unit": {
+                  "const": "M"
+                },
+                "velocity_unit": {
+                  "const": "M_PER_S"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "position"
+              ]
+            },
+            "then": {
+              "required": [
+                "position_unit"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "velocity"
+              ]
+            },
+            "then": {
+              "required": [
+                "velocity_unit"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "observed_at": {
+      "$ref": "../../common/common.schema.json#/$defs/timestamp"
+    },
+    "joint_state_status": {
+      "type": "string",
+      "enum": [
+        "KNOWN",
+        "UNKNOWN"
+      ]
+    },
+    "control_state": {
+      "type": "string",
+      "enum": [
+        "ENABLED",
+        "DISABLED",
+        "FAULT",
+        "UNKNOWN"
+      ],
+      "description": "Required reported controller availability for this subsystem. UNKNOWN is permitted when availability cannot be established; ENABLED does not authorize actuation or replace task admission/local safety checks."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "joint_state_status": {
+            "const": "KNOWN"
+          }
+        },
+        "required": [
+          "joint_state_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "joints",
+          "observed_at"
+        ],
+        "properties": {
+          "joints": {
+            "minItems": 1,
+            "items": {
+              "anyOf": [
+                {
+                  "required": [
+                    "position"
+                  ]
+                },
+                {
+                  "required": [
+                    "velocity"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "joints"
+          ]
+        }
+      }
+    }
+  ]
+}

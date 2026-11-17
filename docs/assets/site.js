@@ -1,10 +1,10 @@
-/* C-TRACE · presentation only. All contract data stays in data/examples.js. */
+/* Construction Robotics Task Contracts · static project website. */
 (() => {
   'use strict';
 
-  const data = window.CTRACE_DATA;
+  const data = window.TASK_CONTRACTS_DATA;
   if (!data) {
-    console.error('C-TRACE examples missing: data/examples.js was not loaded.');
+    console.error('Task contracts examples missing: data/examples.js was not loaded.');
     return;
   }
 

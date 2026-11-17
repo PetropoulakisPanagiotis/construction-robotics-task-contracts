@@ -21,9 +21,9 @@ Then open `http://localhost:8000/`.
 3. On GitHub open **Settings → Pages → Build and deployment → Deploy from a branch**; choose the publishing branch and **`/docs`** (not `/(root)`), then save.
 4. After GitHub Pages deploys, check the URL displayed in Pages settings and verify that assets, links, and example files work.
 
-The site uses relative asset links and can be previewed locally. If you publish its contents at the repository root instead, choose `/(root)` in Pages settings.
+The site uses relative asset links and can be previewed locally. For GitHub Pages at `/docs`, no Python or ROS 2 runtime is needed. If you publish its contents at the repository root instead, choose `/(root)` in Pages settings.
 
-The site display name **C-TRACE** is retained as a research/project label; the searchable GitHub repository name is **construction-robotics-task-contracts**. The internal Python package (`backbone_contracts`) and schema identifiers need not be renamed.
+The public project/site name is **Construction Robotics Task Contracts**, matching the GitHub repository `construction-robotics-task-contracts` and the paper's robot-grounded, task-centric framing. No separate project branding is used. The internal Python import name (`backbone_contracts`) and versioned schema identifiers remain unchanged.
 
 ## Edit content (no HTML work necessary for most updates)
 
@@ -34,13 +34,13 @@ The site display name **C-TRACE** is retained as a research/project label; the s
 | Verification Rules / Policies / Issue Policies | `data/examples.js` → `verification` |
 | Resolution code examples / modes | `data/examples.js` → `resolution` and `assets/site.js` → `modeDescriptions` |
 | Offline mathematical-check YAML | `data/examples.js` → `validation_yaml` |
-| Hero description, abstract, authors, section prose | `index.html` |
+| Project branding, hero description, abstract, authors, experimental results | `index.html` |
 | Colors, spacing, mobile layout | `assets/styles.css` |
 | Figures | `assets/overview.svg` and `assets/spatial-grounding.png` |
 
 The site automatically enables the paper/video links when non-empty valid HTTP(S) URLs are added. Empty values display **Coming soon** rather than dead links or a fabricated publication.
 
-Examples in the interactive viewer are deliberately **short excerpts**, not guaranteed to be valid standalone contract documents. The corresponding full example JSON files are copied into `examples/` from `backbone_contracts` v3.23.0. Their null fields, revisions, and assumptions are not silently replaced. Example values are not proof of hardware limits or live robot capability.
+Examples in the interactive viewer are deliberately **short excerpts**, not guaranteed to be valid standalone contract documents. The corresponding full example JSON files in `examples/` are copied from the accompanying contract library. Their null fields, revisions, and assumptions are not silently replaced. Example values are not proof of hardware limits or live robot capability.
 
 ## Project boundaries
 
@@ -71,3 +71,9 @@ README.md
 ## Project repository
 
 https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/
+
+## Research and evaluation scope
+
+The site reflects the accompanying manuscript and its **250 controlled offline assessment cases**: E1 100, E2 50, E3 50, and E4 50. These are deliberately constructed synthetic inputs, not real-world robot performance metrics. E4 positive cases demonstrate verification-gate assessment with simulated trust/evidence, not physical delivery. The physical platform application mentions the Husky A200-based mobile manipulator and autonomous crane without inventing unreported success rates.
+
+Public paper and video URLs remain unset until verified links are available.

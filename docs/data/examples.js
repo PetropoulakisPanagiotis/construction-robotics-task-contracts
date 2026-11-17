@@ -1,7 +1,7 @@
 /* Edit config.paper_url and config.video_url when public assets are ready. */
-window.CTRACE_DATA = {
+window.TASK_CONTRACTS_DATA = {
   "config": {
-    "project": "C-TRACE",
+    "project": "Construction Robotics Task Contracts",
     "repository": "https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/",
     "paper_url": "",
     "video_url": ""

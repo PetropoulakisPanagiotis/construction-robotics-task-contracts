@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="670" height="528" viewBox="0 0 670 528" role="img" aria-labelledby="title desc">
-<title id="title">C-TRACE task-centric information framework</title><desc id="desc">Scientific visualization connecting construction intent, revisioned robot and environment contracts, resolution and validation, robot execution, evidence and verified outcomes.</desc>
+<title id="title">Construction Robotics Task Contracts information framework</title><desc id="desc">Scientific visualization connecting construction intent, revisioned robot and environment contracts, resolution and validation, robot execution, evidence and verified outcomes.</desc>
 <defs>
  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
  <linearGradient id="header" x1="0" x2="1"><stop stop-color="#2b5ca7"/><stop offset="1" stop-color="#4789bc"/></linearGradient>
@@ -8,7 +8,7 @@
 </defs>
 <rect x="20" y="20" width="630" height="484" rx="24" fill="url(#panel)" stroke="#dbe7f5" stroke-width="1.5" filter="url(#shadow)"/>
 <rect x="20" y="20" width="630" height="52" rx="24" fill="url(#header)"/><path d="M20 54h630v19H20z" fill="url(#header)"/>
-<g font-family="Arial,sans-serif"><text x="45" y="52" fill="white" font-size="14" font-weight="700" letter-spacing="1.0">C–TRACE</text><text x="628" y="51" fill="#d6e9fb" text-anchor="end" font-size="11">INFORMATION FLOW / OFFLINE → PHYSICAL</text></g>
+<g font-family="Arial,sans-serif"><text x="45" y="52" fill="white" font-size="14" font-weight="700" letter-spacing="1.0">TASK CONTRACTS</text><text x="628" y="51" fill="#d6e9fb" text-anchor="end" font-size="11">INFORMATION FLOW / OFFLINE → PHYSICAL</text></g>
 <g stroke="#d5e0ed" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M335 160v22" marker-end="url(#arrow)"/><path d="M335 285v20" marker-end="url(#arrow)"/><path d="M335 388v19" marker-end="url(#arrow)"/></g>
 <!-- construction intent -->
 <rect x="230" y="91" width="210" height="67" rx="13" fill="#f2f7fd" stroke="#b8cde8"/><circle cx="256" cy="125" r="16" fill="#d6e6fa"/><g stroke="#3970b0" stroke-width="2" fill="none"><rect x="249" y="117" width="13" height="15" rx="2"/><path d="M252 121h7m-7 4h7"/></g><g font-family="Arial,sans-serif"><text x="282" y="120" fill="#163354" font-size="14" font-weight="700">Construction intent</text><text x="282" y="139" fill="#69819a" font-size="10">Work package · task objective</text></g>

@@ -5,7 +5,7 @@ window.TASK_CONTRACTS_DATA = {
     "repository": "https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/",
     "paper_url": "",
     "video_url": "",
-    "workbench_url": ""
+    "workbench_url": "https://construction-robotics-workbench.onrender.com/"
   },
   "contracts": [
     {

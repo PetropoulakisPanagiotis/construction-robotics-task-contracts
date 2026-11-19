@@ -46,3 +46,19 @@ real delivery success. Only `experimental_evaluation/` is updated.
 
 See each `offline/E?/README.md` for scoped mechanisms and examples. Paper-ready
 text and the revised Table 3 appear in `paper_offline_results.tex`.
+
+## Representational coverage (competency questions, separate from E1--E4)
+
+Five predeclared application-oriented competency questions assess whether the
+contract examples can express and connect information needed by representative
+robot-task applications. Run independently:
+
+```bash
+python -m experimental_evaluation.competency_questions.run --strict
+python -m pytest -q experimental_evaluation/test_competency_questions.py
+```
+
+See `competency_questions/README.md`. These five *questions* are not additional
+E1--E4 cases and do not change the frozen total of 250 cases. Successful
+answers establish only fixture-level representational coverage, not general
+extensibility, operational compatibility, or verified physical outcomes.

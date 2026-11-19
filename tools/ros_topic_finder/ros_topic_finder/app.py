@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
+from .backend import status as backend_status
 from .discovery import discover_topics
 from .introspection import build_catalog
 from .llm import ModelError, QueryModel
@@ -98,6 +99,8 @@ def handler_for(service):
                 return self._static("app.js", "application/javascript; charset=utf-8")
             if path == "/style.css":
                 return self._static("style.css", "text/css; charset=utf-8")
+            if path == "/api/backend":
+                return self._response(200, backend_status())
             if path == "/api/scan":
                 try:
                     return self._response(200, service.scan(refresh=True))

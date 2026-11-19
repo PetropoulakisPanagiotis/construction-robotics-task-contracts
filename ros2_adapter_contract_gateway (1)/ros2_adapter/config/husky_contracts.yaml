@@ -1,0 +1,59 @@
+# Optional contract integration. Enable with CONTRACT_CONFIG=<absolute path to this file>.
+# Default SHADOW mode does not change Kafka messages or ROS execution.
+# Robot IDs/profile_revision below are fixture identities: replace with registered values.
+robot:
+    adapter: husky_a200
+    robot_id: husky_01
+    kafka_agent_id: husky-01
+
+sources:
+    mola_odometry:
+        enabled: true
+        topic: /a200_1044/mola/lidar_odometry/pose
+        ros_type: nav_msgs/msg/Odometry
+        decoder: odometry
+        max_age_s: 2.0
+        outputs:
+            - subsystems.mobile_base.localization.pose
+            - subsystems.mobile_base.velocity
+        # Set only after verifying Odometry.child_frame_id on your Husky.
+        # twist_frame_id: base_link
+
+    localization_health:
+        enabled: false
+        topic: /ibrc_test/localization_health
+        ros_type: std_msgs/msg/String
+        decoder: localization_health
+        max_age_s: 2.0
+        outputs:
+            - subsystems.mobile_base.localization.status
+
+    battery:
+        enabled: false
+        topic: /ibrc_test/battery
+        ros_type: sensor_msgs/msg/BatteryState
+        decoder: battery_state
+        max_age_s: 5.0
+        outputs:
+            - power
+        # Must match the registered Robot Profile's actual power source.
+        # power_id: base_battery
+
+pipelines:
+    robot_state:
+        mode: shadow        # off | shadow | contract
+        profile_revision: config_02
+        # registry_root: /path/to/registered/contract/registry
+
+    navigation_task:
+        mode: shadow        # off | shadow | enforce (requires runtime admission provider)
+        contract_goal_frame: lab_f0_map
+
+# Existing agent.feedback/command/safety and camera/VLM paths are untouched.
+
+legacy_routes:
+    agent.feedback: passthrough
+    agent.command: passthrough
+    agent.safety: passthrough
+    sensor.data: passthrough
+    sensor.input: passthrough

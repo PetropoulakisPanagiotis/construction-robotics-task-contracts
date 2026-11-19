@@ -125,10 +125,27 @@ $('search-form').addEventListener('submit', (event) => {
   event.preventDefault();
   search();
 });
+async function checkBackend() {
+  if ($('engine').value !== 'llm') {
+    $('backend-info').textContent = 'Keyword search works without an LLM.';
+    return;
+  }
+  try {
+    const response = await fetch('/api/backend');
+    const info = await response.json();
+    if (!response.ok) throw new Error(info.error || 'Backend unavailable');
+    $('backend-info').textContent = `llama-cpp-python: ${info.llama_cpp_python} · GPU offload: ${info.gpu_offload}. ` +
+      'Install a backend with: ros-topic-finder backend install --device gpu (or cpu)';
+  } catch (error) {
+    $('backend-info').textContent = error.message;
+  }
+}
+
 $('engine').addEventListener('change', () => {
   const enabled = $('engine').value === 'llm';
   $('device').disabled = !enabled;
   $('model').disabled = !enabled;
+  checkBackend();
 });
 $('refresh').addEventListener('click', scan);
 for (const button of document.querySelectorAll('[data-example]')) {

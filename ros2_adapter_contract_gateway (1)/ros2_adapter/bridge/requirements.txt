@@ -1,0 +1,5 @@
+# ROS 2 Humble provides rclpy, the message packages and cv_bridge (apt: ros-humble-cv-bridge).
+confluent-kafka>=2.3,<3
+# Camera upload only (CAMERA_SOURCE=topic):
+minio>=7.2,<8
+opencv-python-headless>=4.8,<5

@@ -5,6 +5,7 @@ import json
 import sys
 
 from .app import TopicService, serve
+from .backend import BackendError, CUDA_WHEELS, install_backend, print_status
 
 
 def make_parser():
@@ -12,6 +13,14 @@ def make_parser():
         prog="ros-topic-finder", description="Read-only ROS 2 topic/message-field explorer"
     )
     subcommands = parser.add_subparsers(dest="command", required=True)
+    backend = subcommands.add_parser("backend", help="Install/check optional CPU or CUDA LLM backend")
+    backend_sub = backend.add_subparsers(dest="backend_command", required=True)
+    backend_sub.add_parser("status", help="Show local Python, ROS and LLM capabilities")
+    installer = backend_sub.add_parser("install", help="Install native llama.cpp for this Python environment")
+    installer.add_argument("--device", choices=("cpu", "gpu"), required=True)
+    installer.add_argument("--cuda", choices=("auto", *CUDA_WHEELS), default="auto")
+    installer.add_argument("--source", action="store_true", help="Build locally; CUDA GPU requires nvcc")
+    installer.add_argument("--dry-run", action="store_true", help="Print installation commands without changing environment")
     for name in ("scan", "search", "serve"):
         sub = subcommands.add_parser(name)
         sub.add_argument("--fixture", help="Offline test catalog JSON (NOT a live ROS graph)")
@@ -23,7 +32,7 @@ def make_parser():
             sub.add_argument("query", help="Natural language, e.g. 'odometry velocity'")
             sub.add_argument("--engine", choices=("keyword", "llm"), default="keyword")
             sub.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
-            sub.add_argument("--model", choices=("small", "better"), default="small")
+            sub.add_argument("--model", choices=("small", "better", "large"), default="small")
             sub.add_argument("--limit", type=int, default=40)
             sub.add_argument("--json", action="store_true")
         if name == "serve":
@@ -33,6 +42,18 @@ def make_parser():
 
 def main(argv=None):
     args = make_parser().parse_args(argv)
+    if args.command == "backend":
+        try:
+            if args.backend_command == "status":
+                print_status()
+            else:
+                install_backend(args.device, args.cuda, args.source, args.dry_run)
+                if not args.dry_run:
+                    print("Backend installation completed. Run: ros-topic-finder backend status")
+            return 0
+        except BackendError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
     if not 0 < args.timeout <= 120:
         print("--timeout must be between 0 and 120 seconds", file=sys.stderr)
         return 2

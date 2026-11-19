@@ -1,24 +1,7 @@
 [build-system]
-requires = ["setuptools>=64", "wheel"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
-[project]
-name = "ros-topic-finder"
-version = "0.1.0"
-description = "Read-only ROS 2 topic and message-field search, with optional local LLM"
-readme = "README.md"
-requires-python = ">=3.10"
-license = {text = "MIT"}
-dependencies = []
-
-[project.optional-dependencies]
-llm = ["llama-cpp-python>=0.2.90", "huggingface-hub>=0.23"]
-
-[project.scripts]
-ros-topic-finder = "ros_topic_finder.cli:main"
-
-[tool.setuptools.packages.find]
-include = ["ros_topic_finder*"]
-
-[tool.setuptools.package-data]
-ros_topic_finder = ["static/*"]
+# Package metadata is deliberately declared in setup.cfg so that both modern
+# PEP 517/660 and older setuptools-based ROS/Humble tooling use the SAME data.
+# CPU/CUDA native backends are selected separately (see backend.py).

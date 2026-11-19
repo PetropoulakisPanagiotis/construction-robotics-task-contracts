@@ -1,0 +1,360 @@
+<?xml version="1.0" ?>
+<robot name="labcrane" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:arg
+    name="workspace_config_file"
+    default="$(find simulation_crane)/config/crane_workspace.yaml" />
+  <xacro:property name="crane_config" value="${xacro.load_yaml('$(arg workspace_config_file)')}" />
+  <xacro:property name="crane_workspace" value="${crane_config['workspace']}" />
+  <xacro:property name="site_frame_config" value="${crane_config['site_frame']}" />
+  <xacro:property
+    name="degrees_to_radians"
+    value="${3.14159265358979323846 / 180.0}" />
+
+  <xacro:include filename="$(find simulation_crane)/urdf/zedmini_cam.xacro" />
+
+  <link name="world"/>
+
+  <joint name="world_to_site_frame" type="fixed">
+    <parent link="world"/>
+    <child link="site_frame"/>
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 ${site_frame_config['yaw'] * degrees_to_radians}"/>
+  </joint>
+  <link name="site_frame"/>
+
+
+  <joint name="world_to_locker" type="fixed">
+    <parent link="site_frame"/>
+    <child link="locker_model_link"/>
+    <origin rpy="0 0 0" xyz="1.5 0.55 0.75"/>
+  </joint>
+
+  <link name="locker_model_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="100.0"/>
+      <inertia
+        ixx="46.8542" ixy="0.0" ixz="0.0"
+        iyy="23.0208" iyz="0.0" izz="27.2083"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.45 1.75 1.6"/>
+      </geometry>
+      <material name="locker_white">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.45 1.75 1.6"/>
+      </geometry>
+    </collision>
+  </link>
+
+
+  <joint name="world_to_table_ur10e" type="fixed">
+    <parent link="site_frame"/>
+    <child link="table_ur10e_link"/>
+    <origin rpy="-1.5708 0 1.5708" xyz="-0.2 0.665 0.1"/>
+  </joint>
+  <gazebo reference="world_to_table_ur10e">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+
+  <link name="table_ur10e_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0"
+               iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find simulation_crane)/meshes/table_ur10e_v1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57 1.5708 0" xyz="-0.60 -0.40 1.0"/>
+        <geometry>
+          <box size="2.05 1.2 0.8"/>
+        <!-- <mesh filename="file://$(find simulation_crane)/meshes/table_ur10e_v1.stl" /> -->
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="site_frame"/>
+    <child link="base_base_link"/>
+    <origin rpy="0 0 0" xyz="0 0 0.03"/>
+  </joint>
+
+  <link name="base_base_link">
+    <visual>
+      <geometry>
+        <box size="0.28 0.28 0.06"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="base_to_base" type="fixed">
+    <parent link="base_base_link"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 2.275" rpy="0 0 0"/> 
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.00054365 0.0005699 -0.90918" rpy="0 0 0" />
+      <mass value="24.622" />
+      <inertia
+        ixx="12.76" ixy="0" ixz="0.01"
+        iyy="12.75" iyz="-0.04" izz="0.70" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find simulation_crane)/meshes/v2/base_link_v2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin  xyz="0 0 0"  rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find simulation_crane)/meshes/v2/base_link_v2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="slewing_joint"  type="revolute">
+    <origin xyz="0 0 0.007"  rpy="0 0 0" />
+    <parent  link="base_link" />
+    <child  link="slewing_Link" />
+    <axis  xyz="0 0 1" />
+    <limit
+      lower="${crane_workspace['slewing_joint']['min'] * degrees_to_radians}"
+      upper="${crane_workspace['slewing_joint']['max'] * degrees_to_radians}"
+      effort="10000"
+      velocity="0.5" />
+  </joint>
+
+  <link name="slewing_Link">
+    <inertial>
+      <origin  xyz="-0.000744911036835383 -0.0874649854532076 0.14613338637878"  rpy="0 0 0" />
+      <mass  value="38.2285461245108" />
+      <inertia  ixx=" 32.67"  ixy="0.03" ixz="0.00" iyy="2.25" iyz="2.79" izz=" 31.30" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="file://$(find simulation_crane)/meshes/v2/slewing_Link_v2.STL" />
+      </geometry>
+      <material  name="">
+        <color  rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin  xyz="0 0 0"  rpy="1.5708 0 1.5708" />
+      <geometry>
+        <mesh filename="file://$(find simulation_crane)/meshes/v2/slewing_Link_v2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+
+  <joint name="trolley_joint"  type="prismatic">
+    <origin  xyz="0 -0.45 0.0"  rpy="0 0 -3.1416" />
+    <parent  link="slewing_Link" />
+    <child  link="trolley_Link" />
+    <axis  xyz="0 1 0" />
+    <limit
+      lower="${crane_workspace['trolley_joint']['min']}"
+      upper="${crane_workspace['trolley_joint']['max']}"
+      effort="1000"
+      velocity="0.5" />
+  </joint>
+
+  <link name="trolley_Link">
+    <inertial>
+        <origin  xyz="-0.00252711686986329 -6.66133814775094E-16 -0.146022586184743"  rpy="0 0 0" />
+        <mass  value="0.567964273921575" />
+        <inertia ixx="0.12" ixy="0.00" ixz="0.00"
+                iyy="0.13" iyz="0.00" izz="0.01" />
+    </inertial>
+    <visual>
+      <origin xyz="0.122 -0.125 0.0688" rpy="0 0 1.5708" />
+      <geometry>
+        <mesh filename="file://$(find simulation_crane)/meshes/v2/trolley_Link_v2.STL" />
+      </geometry>
+      <material  name="">
+        <color  rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.122 -0.125 0.0688" rpy="0 0 1.5708" />
+      <geometry>
+        <mesh filename="file://$(find simulation_crane)/meshes/v2/trolley_Link_v2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- The cable is rigidly attached because this model has no swing joints. -->
+  <joint name="cable_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="trolley_Link" />
+    <child link="cable_link" />
+  </joint>
+
+  <link name="cable_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="10.0" />
+      <inertia ixx="0.01" ixy="0.00" ixz="0.00"
+                iyy="0.01" iyz="0.00" izz="0.01" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -2.22" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://simulation_crane/meshes/v2/Cable_Link.STL" />
+      </geometry>
+      <material  name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+
+  <joint name="hook_joint" type="prismatic">
+    <origin xyz="0 0 -0.2" rpy="0 0 0" />
+    <parent link="cable_link" />
+    <child link="hook_link" />
+    <axis xyz="0 0 -1"/>
+    <limit
+      lower="${crane_workspace['hook_joint']['min']}"
+      upper="${crane_workspace['hook_joint']['max']}"
+      effort="1000"
+      velocity="0.5"/>
+    <dynamics damping="0.2" friction="0.02"/>
+  </joint>
+
+  <link name="hook_link">
+    <inertial>
+      <origin xyz="0.0 0 0" rpy="0 0 0" />
+      <mass value="20.0" />
+      <inertia ixx="0.01" ixy="0.00" ixz="0.00"
+                iyy="0.01" iyz="0.00" izz="0.01" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="package://simulation_crane/meshes/v2/Hook_Link.STL" />
+      </geometry>
+      <material name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <mesh filename="file://$(find simulation_crane)/meshes/v2/Hook_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ROS2 Control --> 
+    <!-- 1. ROS2_CONTROL tag name: -->
+    <!-- A. GAZEBO SIMULATION: -->
+
+      <!-- DiffDrive odometry & cmd_vel bridge -->
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <robot_sim_type>gz_ros2_control/GazeboSimSystem</robot_sim_type>
+        <parameters>$(find simulation_crane)/config/controller_config/labcrane_controllers.yaml</parameters>
+        <robot_param_node>robot_state_publisher</robot_param_node>
+      </plugin>
+    </gazebo>
+
+    <!-- 3. Load ROS2_CONTROL: -->
+    <ros2_control name="GazeboSimSystem" type="system">
+        <hardware>
+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+
+<!-- ========== START-Towercrane ========== -->
+        <joint name="slewing_joint">
+            <command_interface name="position">
+                <param name="min">${crane_workspace['slewing_joint']['min'] * degrees_to_radians}</param>
+                <param name="max">${crane_workspace['slewing_joint']['max'] * degrees_to_radians}</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <joint name="trolley_joint">
+            <command_interface name="position">
+                <param name="min">${crane_workspace['trolley_joint']['min']}</param>
+                <param name="max">${crane_workspace['trolley_joint']['max']}</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <joint name="hook_joint">
+            <command_interface name="position">
+                <param name="min">${crane_workspace['hook_joint']['min']}</param>
+                <param name="max">${crane_workspace['hook_joint']['max']}</param>
+            </command_interface>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <!-- ========== END-Towercrane ========== -->
+
+    </ros2_control>
+
+
+  <!-- <transmission name="slewing_transmission">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="slewing_joint">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="slewing_motor">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>140.0</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <transmission name="trolley_transmission">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="trolley_joint">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="trolley_motor">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>10.0</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <transmission name="hoist_transmission">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="hook_joint">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="hoist_motor">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>40.0</mechanicalReduction>
+    </actuator>
+  </transmission> -->
+  
+</robot>

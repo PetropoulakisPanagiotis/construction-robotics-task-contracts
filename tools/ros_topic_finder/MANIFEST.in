@@ -1,0 +1,2 @@
+include README.md
+recursive-include ros_topic_finder/static *.html *.css *.js

@@ -21,6 +21,10 @@ MODELS = {
         "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
         "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
     ),
+    "large": (
+        "bartowski/Qwen2.5-7B-Instruct-GGUF",
+        "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    ),
 }
 
 
@@ -48,14 +52,15 @@ class QueryModel:
             from llama_cpp import Llama
         except ImportError as exc:
             raise ModelError(
-                "Local model dependencies missing; install: pip install '.[llm]'"
+                "Local inference backend missing; run: ros-topic-finder backend install --device cpu (or --device gpu)"
             ) from exc
         if device == "gpu":
             probe = getattr(llama_cpp, "llama_supports_gpu_offload", None)
             if not callable(probe) or not probe():
                 raise ModelError(
-                    "GPU requested but llama-cpp-python has no GPU offload support. "
-                    "Install the matching CUDA-enabled build, or select CPU."
+                    "GPU requested, but the installed llama-cpp-python does not support GPU offload. "
+                    "Run: ros-topic-finder backend install --device gpu --cuda cu130 "
+                    "(choose the CUDA wheel compatible with your driver)."
                 )
         repo, filename = MODELS[model]
         try:

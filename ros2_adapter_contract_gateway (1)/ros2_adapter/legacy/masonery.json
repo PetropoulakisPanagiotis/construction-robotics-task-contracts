@@ -1,0 +1,84 @@
+{
+    "taskId": "task1",
+    "guuid" : "123e4567-e89b-12d3-a456-426614174000",
+    "pickupLocationFullBrick": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+    },
+    "pickupLocationHalfBrick": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+    },
+    "brickSequences": [
+        {
+            "brickSequenceID": "sequence1",
+            "bricks": [
+                {
+                    "id": "brick1",
+                    "brickType": "full",
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "goalPosition": {
+                        "x": 10,
+                        "y": 20,
+                        "z": 30
+                    }
+                },
+                {
+                    "id": "brick2",
+                    "brickType": "half",
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "goalPosition": {
+                        "x": 20,
+                        "y": 20,
+                        "z": 30
+                    }
+                }
+            ]
+        },
+        {
+            "brickSequenceID": "sequence2",
+            "bricks": [
+                {
+                    "id": "brick1",
+                    "brickType": "full",
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "goalPosition": {
+                        "x": 10,
+                        "y": 20,
+                        "z": 60
+                    }
+                },
+                {
+                    "id": "brick2",
+                    "brickType": "half",
+                    "orientation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "goalPosition": {
+                        "x": 20,
+                        "y": 20,
+                        "z": 60
+                    }
+                }
+            ]
+        }
+    ]
+
+   
+}

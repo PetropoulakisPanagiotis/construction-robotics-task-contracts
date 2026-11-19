@@ -1,0 +1,6 @@
+id,question,matches_expected,assessment_scope
+CQ1,"Can one shared Robot Profile schema express base-only, mobile-manipulator, and manipulator-only configurations?",True,OFFLINE_DECLARED_INFORMATION_ONLY
+CQ2,Can declared navigation capability dependencies and sensor bindings be traced to a robot profile?,True,OFFLINE_DECLARED_INFORMATION_ONLY
+CQ3,Can a navigation goal be connected to a semantic zone and an explicitly revisioned environment-map asset?,True,OFFLINE_DECLARED_INFORMATION_ONLY
+CQ4,"Can navigation, inspection, and transport tasks express distinct requirements using the same versioned task schema?",True,OFFLINE_DECLARED_INFORMATION_ONLY
+CQ5,Can a transport task reference load-unit-specific delivery checks and an explicit completion gate?,True,OFFLINE_DECLARED_INFORMATION_ONLY

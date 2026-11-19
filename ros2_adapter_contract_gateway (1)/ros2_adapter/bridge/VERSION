@@ -1,7 +1,0 @@
-source: kafka-ws-communication-pipeline/ros2-bridge @ 276cdf4+uncommitted
-synced: 2026-11-18T11:23:18Z
-603f0b23a80e3ac919cb71e6d508eddc4ea827fdc980021f603dde4ed545b4ec *agent_core.py
-3e0a93e971f5afdb659f418d2603c80a46709eaa42d4b56e39be5c601d1a17e8 *envelope.py
-094d154b3a1bfacc2de3e5014bd7bed53522bd0b4165d83b73df20729350abad *protocol.py
-fbca2e08e9b15da0ba3c76fbfe7ad45a307747b0d559ea7ec5cb6d22fb9fc875 *kafka_ros2_bridge.py
-d42da17de9b3c33c5433340ed47ee322c5fbc5563a51ace68a5683bc110ea557 *requirements.txt

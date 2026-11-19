@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ROS Topic Finder</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark">◉</span><span>ROS <strong>TOPIC FINDER</strong></span></div>
+      <span class="read-only">READ-ONLY · ROS 2 HUMBLE</span>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">GRAPH EXPLORER / MESSAGE INTROSPECTION</div>
+      <h1>Find the information<br><em>inside your ROS topics.</em></h1>
+      <p>Ask about robot pose, covariance, odometry, velocity, or other signals. Discover actual message fields, including sourced custom interfaces.</p>
+    </section>
+    <section class="metrics" aria-label="Discovery summary">
+      <div class="metric"><div class="metric-label">DISCOVERED TOPICS</div><div id="total" class="metric-number">—</div></div>
+      <div class="metric"><div class="metric-label">MATCHING TOPICS</div><div id="filtered" class="metric-number">—</div></div>
+      <div class="metric"><div class="metric-label">UNRESOLVED TYPES</div><div id="unresolved" class="metric-number">—</div></div>
+      <div class="metric meta"><div class="metric-label">LAST SCAN</div><div id="scan-time">Not scanned</div><button id="refresh" class="secondary" type="button">↻ Refresh graph</button></div>
+    </section>
+    <form id="search-form" class="search-card">
+      <label for="query">WHAT INFORMATION ARE YOU LOOKING FOR?</label>
+      <div class="input-row"><input id="query" maxlength="400" autocomplete="off" placeholder="e.g. odometry linear velocity or pose covariance" aria-label="Topic search query"><button type="submit" id="search-button">Find topics ↗</button></div>
+      <div class="options">
+        <div><label for="engine">SEARCH ENGINE</label><select id="engine"><option value="keyword">Keyword + field matching (offline)</option><option value="llm">Local Hugging Face LLM</option></select></div>
+        <div><label for="device">INFERENCE DEVICE</label><select id="device" disabled><option value="cpu">CPU</option><option value="gpu">GPU / CUDA</option></select></div>
+        <div><label for="model">MODEL</label><select id="model" disabled><option value="small">Qwen2.5 0.5B · Q4</option><option value="better">Qwen2.5 1.5B · Q4</option></select></div>
+      </div>
+      <div class="examples"><span>TRY</span><button type="button" data-example="pose covariance">pose covariance</button><button type="button" data-example="odometry velocity">odometry velocity</button><button type="button" data-example="angular velocity">angular velocity</button><button type="button" data-example="battery voltage">battery voltage</button></div>
+    </form>
+    <div id="status" class="status" role="status" aria-live="polite">Scan the ROS graph to begin.</div>
+    <section class="results-header"><div><div class="eyebrow">DISCOVERY RESULTS</div><h2>Matching interfaces</h2></div><div id="intents" class="tags"></div></section>
+    <div id="results" class="results"><div class="empty">Search results will appear here.</div></div>
+    <footer>Information comes from the discovered ROS graph and installed message definitions. A field name is not proof of an active, valid, or current data stream. Localhost only.</footer>
+  </main>
+</body>
+</html>

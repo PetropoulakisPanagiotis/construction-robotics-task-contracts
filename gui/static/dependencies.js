@@ -26,7 +26,7 @@ function dependencyRemoveDocument(id){
 }
 function dependencyReceive(report){
   depState.generation++;
-  depState.report=report;depState.loading=false;depState.error='';depState.edge=null;depState.preview=null;
+  depState.report=report;depState.error='';depState.edge=null;depState.preview=null;
   depRenderAll();
 }
 async function depRefresh(){
@@ -37,9 +37,20 @@ async function depRefresh(){
   const generation=++depState.generation;
   depState.loading=true;depState.error='';depRenderAll();
   try{
-    const result=await api('references',{documents},{current:()=>generation===depState.generation});
+    let result;
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        result=await api('references',{documents},{current:()=>generation===depState.generation});
+        break;
+      }catch(err){
+        if(err.code!=='SERVER_BUSY'||attempt===2)throw err;
+        depState.error='SERVER_BUSY: retrying reference lookup…';depRenderAll();
+        await new Promise(resolve=>setTimeout(resolve,600*(attempt+1)));
+        if(generation!==depState.generation)return;
+      }
+    }
     if(generation!==depState.generation||JSON.stringify(allDocuments())!==snapshot)return;
-    depState.report=result;depState.edge=null;depState.preview=null;
+    depState.report=result;depState.error='';depState.edge=null;depState.preview=null;
   }catch(err){
     if(generation!==depState.generation||err.name==='AbortError')return;
     depState.error=apiError(err);showNotice('Reference lookup unavailable: '+apiError(err),'error');
@@ -159,8 +170,7 @@ function depRender(container,expanded){
   }
   filter.value=depState.scope;
   filter.onchange=()=>{depState.scope=filter.value;depState.edge=null;depState.choice='';depState.preview=null;depRenderAll();};
-  const refresh=depMakeButton(depState.loading?'Refreshing…':'↻ Refresh',depRefresh);
-  refresh.disabled=depState.loading;
+  const refresh=depMakeButton(depState.loading?'↻ Queue refresh':'↻ Refresh',depRefresh);
   header.append(filter,refresh);
   const zoomControls=element('div','dep-zoom-controls');zoomControls.setAttribute('aria-label','Graph zoom controls');
   zoomControls.append(depMakeButton('−',()=>depZoom(-.15),'dep-zoom-button'),
@@ -197,6 +207,8 @@ function depRender(container,expanded){
   });
   container.append(importDrop);
   if(!state.docs.length){container.append(element('div','result-empty','Import JSON instances or load the demo to explore dependencies.'));return;}
+  if(depState.error&&depState.report)container.append(element('div','dep-refresh-error',
+    'Reference refresh failed: '+depState.error+'. Showing the previous result; select Refresh to retry.'));
   if(depState.loading&&!depState.report){container.append(element('div','result-empty','Loading declared references…'));return;}
   if(!depState.report){container.append(element('div','result-empty',depState.error?
     'Reference lookup failed: '+depState.error+' — select Refresh to retry.':
@@ -328,7 +340,34 @@ function depInspector(parent,focus){
     depLine(parent,'Source:',depTitle(depDoc(link.source)));
     depLine(parent,'Field:',link.relation);
     depLine(parent,'Target:',link.target?depTitle(depDoc(link.target)):`${link.target_kind} · unresolved`);
-    depLine(parent,'Identity:',JSON.stringify(link.identity));
+    depLine(parent,'Expected identity:',JSON.stringify(link.identity));
+    if(link.status==='MISSING'||link.status==='AMBIGUOUS'){
+      const details=element('div','dep-source-help');
+      details.append(element('strong','',link.status==='MISSING'?'Missing reference · source required':'Ambiguous reference · review required'));
+      const candidates=link.candidates||[];
+      if(candidates.length){
+        details.append(element('p','dep-hint','Imported candidates of this family (not necessarily the requested revision):'));
+        for(const candidate of candidates){
+          const entry=element('div','dep-candidate');
+          entry.append(element('span','',candidate.path+' · '+JSON.stringify(candidate.identity)));
+          entry.append(depMakeButton('Open',()=>{
+            selectDoc(candidate.id);switchTab('editor');$('dependency-dialog').close();
+          }));details.append(entry);
+        }
+      }else details.append(element('p','dep-hint','No matching family candidate is loaded. Import the exact ID and revision; never silently substitute one.'));
+      details.append(depMakeButton('Open source',()=>{
+        selectDoc(link.source);switchTab('editor');$('dependency-dialog').close();
+      }));
+      details.append(depMakeButton('Import JSON / ZIP…',()=>{
+        if($('dependency-dialog').open)$('dependency-dialog').close();
+        $('files').click();
+      }));
+      details.append(depMakeButton('Revalidate source (L1 + L2)',()=>{
+        if($('dependency-dialog').open)$('dependency-dialog').close();
+        runValidation(link.source);
+      },'run'));
+      parent.append(details);
+    }
     if(link.status==='CONTEXTUAL')parent.append(element('p','dep-hint','Unique ID match only: the source does not bind an immutable target revision.'));
     if(link.status==='EXTERNAL')parent.append(element('p','dep-hint','Declared external context; no imported authoritative target in this workspace.'));
     if(!link.target)parent.append(element('p','dep-hint','The target is not a loaded JSON document. The JSON below is shown only after selecting a real imported instance.'));

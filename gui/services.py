@@ -22,10 +22,12 @@ from backbone_contracts.resolution.config import (
 )
 from backbone_contracts.resolution.contracts import get_contract
 from backbone_contracts.resolution.engine import ResolutionEngine
+from backbone_contracts.resolution.trusted_sources import TrustedSources
 from backbone_contracts.schema_registry import SchemaRegistry
 from backbone_contracts.storage.contract_catalog import CONTRACT_TYPES
 from backbone_contracts.storage.json_codec import strict_json_loads, strict_json_value_loads
 from backbone_contracts.validation.document_validator import RelatedDocumentValidator
+from backbone_contracts.validation.environment_checks import _safe_uri
 from backbone_contracts.validation.result import ValidationReport
 from backbone_contracts.validation.operating_context_validator import RobotOperatingContextValidator
 from backbone_contracts.validation.robot_profile_validator import RobotProfileValidator
@@ -455,13 +457,37 @@ def _workspace_reference_links(index: DocumentIndex) -> list[dict[str, Any]]:
         status = ('EXTERNAL' if external else 'MISSING' if not matches else
                   'AMBIGUOUS' if len(matches) > 1 else
                   'CONTEXTUAL' if contextual else 'RESOLVED')
+        # Nearby imported instances are suggestions only: never substitute an
+        # unversioned or mismatching candidate for the exact referenced identity.
+        candidates = []
+        if status in ('MISSING', 'AMBIGUOUS'):
+            for candidate in index.by_kind[target_kind]:
+                if target_kind == 'semantic_zones':
+                    found = any(key in candidate.value.get(group, {})
+                                for group, key in (("zones", identity.get('zone_ref')),
+                                                   ("topology", identity.get('topology_ref')))
+                                if isinstance(key, str))
+                    if found:
+                        candidates.append({'id': candidate.file_id, 'path': candidate.path,
+                                           'identity': {'revision': candidate.value.get('revision')},
+                                           'exact': candidate in matches})
+                else:
+                    matching_keys = [key for key, value in identity.items()
+                                     if type(candidate.value.get(key)) is type(value)
+                                     and candidate.value.get(key) == value]
+                    if matching_keys or len(index.by_kind[target_kind]) <= 5:
+                        candidates.append({'id': candidate.file_id, 'path': candidate.path,
+                                           'identity': {key: candidate.value.get(key) for key in identity},
+                                           'exact': candidate in matches})
+                if len(candidates) >= 8:
+                    break
         links.append({'source': source.file_id,
                       'relation': '.'.join(str(part) for part in path),
                       'path': path, 'target_kind': target_kind,
                       'identity': identity, 'scope': scope,
                       'writable': writable and not external,
                       'target': matches[0].file_id if len(matches) == 1 else None,
-                      'status': status})
+                      'status': status, 'candidates': candidates})
 
     for doc in index.by_kind['task']:
         task = doc.value
@@ -568,12 +594,60 @@ def reference_workspace(raw_documents: Any) -> dict[str, Any]:
     return {'links': _workspace_reference_links(DocumentIndex(documents))}
 
 
-def _validate_workspace_uncached(raw_documents: Any) -> dict[str, Any]:
+
+def validate_asset_bundle(raw_documents: Any, root: Path) -> dict[str, Any]:
+    """Optional presence check using the existing semantic environment validator.
+
+    Only the caller-supplied temporary bundle is inspected. Presence is not map
+    validity, registration, trusted provenance, or authorization for navigation.
+    """
+    index = DocumentIndex(parse_workspace(raw_documents))
+    zones = index.by_kind['semantic_zones']
+    if len(zones) != 1 or not index.by_kind['environment_resource']:
+        raise ValueError('Load one semantic_zones and at least one environment_resource JSON first')
+    resources = {}
+    for doc in index.by_kind['environment_resource']:
+        identity = doc.value.get('environment_id')
+        if not isinstance(identity, str) or identity in resources:
+            raise ValueError('Missing or duplicate environment_resource identity')
+        resources[identity] = doc.value
+    report = SemanticEnvironmentValidator().check(
+        zones[0].value, resources, root=root, registrations=index.registrations())
+    assets = []
+    for resource_id, resource in resources.items():
+        entries = resource.get('assets')
+        if not isinstance(entries, dict):
+            continue  # Schema findings above describe malformed resource data.
+        for asset_id, asset in entries.items():
+            uri = asset.get('uri') if isinstance(asset, dict) else None
+            # Invalid paths must not be dereferenced, even for existence checks.
+            safe = isinstance(uri, str) and _safe_uri(uri)
+            status = ('INVALID_URI' if not safe else
+                      'PRESENT' if (root / uri).is_file() else 'MISSING')
+            assets.append({'environment_id': resource_id, 'asset_id': asset_id,
+                           'uri': uri, 'status': status})
+    return {'assessment': _combine(report), 'assets': assets,
+            'scope': 'UPLOADED_ASSET_PRESENCE_ONLY_NOT_REGISTRATION',
+            'warning': 'PRESENT only means the named file is in this uploaded ZIP; not that maps, frames or robot registration are verified.'}
+
+def _validate_workspace_uncached(raw_documents: Any, file_id: str | None = None) -> dict[str, Any]:
     documents = parse_workspace(raw_documents)
     index = DocumentIndex(documents)
+    if file_id is not None and (not isinstance(file_id, str) or file_id not in index.by_id):
+        raise ValueError('Selected document not loaded')
     counts = Counter()
+    for doc in documents:
+        # Check duplicate identities against the whole loaded context, including
+        # documents that are not themselves being validated in selected mode.
+        if isinstance(doc.value, dict) and doc.kind in CONTRACT_TYPES:
+            model, identity, revision, _fixed = CONTRACT_TYPES[doc.kind]
+            key = (doc.kind, doc.value.get(identity) if identity else 'singleton',
+                   doc.value.get(revision) if revision else None)
+            counts[key] += 1
     reports = []
     for doc in documents:
+        if file_id is not None and doc.file_id != file_id:
+            continue
         report = _schema_report(doc)
         schema_ok = report.valid
         findings = [f.to_dict() for f in report.findings]
@@ -590,29 +664,25 @@ def _validate_workspace_uncached(raw_documents: Any) -> dict[str, Any]:
                 findings.append(_issue('GUI.REFERENCE_AMBIGUOUS', str(exc)))
         # Never let conflicting immutable identities silently share a workspace.
         if isinstance(doc.value, dict) and doc.kind in CONTRACT_TYPES:
-            model, identity, revision, _fixed = CONTRACT_TYPES[doc.kind]
-            key = (doc.kind, doc.value.get(identity) if identity else 'singleton',
-                   doc.value.get(revision) if revision else None)
-            counts[key] += 1
-        reports.append({'id': doc.file_id, 'path': doc.path, 'kind': doc.kind,
-                        'schema_valid': schema_ok, 'report': _report(findings)})
-    for item, doc in zip(reports, documents):
-        if isinstance(doc.value, dict) and doc.kind in CONTRACT_TYPES:
             _, identity, revision, _ = CONTRACT_TYPES[doc.kind]
             key = (doc.kind, doc.value.get(identity) if identity else 'singleton',
                    doc.value.get(revision) if revision else None)
             if counts[key] > 1:
-                item['report']['findings'].append(_issue('GUI.DUPLICATE_IDENTITY',
+                findings.append(_issue('GUI.DUPLICATE_IDENTITY',
                     f'Loaded {counts[key]} documents with the same {doc.kind} identity/revision'))
-                item['report'] = _report(item['report']['findings'])
+        reports.append({'id': doc.file_id, 'path': doc.path, 'kind': doc.kind,
+                        'schema_valid': schema_ok, 'report': _report(findings)})
     all_findings = [f for item in reports for f in item['report']['findings']]
     links = _workspace_reference_links(index)
-    return {'summary': {'documents': len(documents),
+    if file_id is not None:
+        links = [link for link in links if link['source'] == file_id]
+    return {'summary': {'documents': len(reports),
                         'valid': sum(1 for item in reports if item['report']['decision'] == 'VALID'),
                         'review_required': sum(1 for item in reports if item['report']['decision'] == 'REVIEW_REQUIRED'),
                         'rejected': sum(1 for item in reports if item['report']['decision'] == 'REJECTED'),
                         'findings': len(all_findings),
-                        'scope': 'OFFLINE_NOT_RUNTIME_ADMISSION'},
+                        'scope': ('OFFLINE_SELECTED_DOCUMENT_NOT_RUNTIME_ADMISSION' if file_id is not None
+                                  else 'OFFLINE_NOT_RUNTIME_ADMISSION')},
             'documents': reports, 'links': links}
 
 
@@ -631,6 +701,15 @@ def validate_workspace(raw_documents: Any) -> dict[str, Any]:
     key = json.dumps(raw_documents, ensure_ascii=False, sort_keys=True,
                      separators=(',', ':'), allow_nan=False)
     return deepcopy(_validated_workspace_cached(key))
+
+
+def validate_document(raw_documents: Any, file_id: str) -> dict[str, Any]:
+    """Validate one draft using the loaded workspace as L2 reference context.
+
+    Uses the same Backbone schema, local and cross-file validators as the
+    workspace check. Other documents are not silently marked VALID.
+    """
+    return _validate_workspace_uncached(raw_documents, file_id=file_id)
 
 
 def _selected(index: DocumentIndex, file_id: str) -> WorkspaceDocument:
@@ -689,8 +768,12 @@ def resolve_document(raw_documents: Any, file_id: str, mode: str = 'ASSISTED',
     resolver = ResolutionEngine(**arguments)
     result = resolver.resolve(doc.value, context=context,
                               include_optional=include_optional).to_dict()
+    # Expose only approved source bindings, not an arbitrary registry search.
+    sources = TrustedSources(document_type=doc.kind).bindings
     return {'file_id': file_id, 'document_type': doc.kind,
             'resolution': result,
+            'source_options': [{'id': sid, 'method': method, 'path': path}
+                               for sid, (method, path) in sources.items()],
             'applied': False,
             'warning': 'Candidate is NOT saved or admitted. Review and explicitly apply it in the editor.'}
 

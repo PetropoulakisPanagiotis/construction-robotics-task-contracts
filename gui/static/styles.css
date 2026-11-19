@@ -91,3 +91,68 @@
 #dependency-dialog .dep-graph{min-height:510px}
 .validation-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #cancel-validate[hidden]{display:none}
+
+/* Exact workspace-document navigation from validation report; no disk writes. */
+.report-file-link{background:transparent;border:0;padding:0;color:var(--blue);font-weight:650;font-size:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:inherit}
+.report-file-link:hover{text-decoration:underline;background:transparent;color:var(--cyan)}
+.report-file-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.dep-refresh-error{border:1px solid #876342;background:#34281d;color:#f1c88a;border-radius:7px;padding:10px 12px;font-size:12px;margin-bottom:12px}
+
+/* Compact, browser-only history for completed validation reports. */
+.report-history{margin:0 0 14px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:var(--panel)}
+.report-history>summary{cursor:pointer;font-size:12px;color:var(--cyan);font-weight:700}
+.report-history .checkline{display:inline-flex;align-items:center;gap:7px;margin:12px 0 3px;font-size:12px}
+.report-history .helper{margin:4px 0 11px}
+.report-history-entry{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:12px;flex-wrap:wrap}
+.report-history-entry>span:first-child{flex:1;min-width:220px;line-height:1.8}
+.report-history-entry button,#clear-report-history{font-size:11px;padding:5px 9px}
+.history-banner{border:1px solid #86663e;background:#31291e;color:#f0c88c;padding:12px;border-radius:7px;font-size:12px;line-height:1.5}
+#save-report:disabled{opacity:.5}
+
+/* Reference/source assistance stays inside existing panels; no separate registry. */
+.dep-source-help{border:1px solid #516d78;border-radius:8px;padding:11px;margin-top:12px;min-width:0}
+.dep-source-help>strong{font-size:12px}
+.dep-candidate{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;overflow-wrap:anywhere}
+.dep-candidate span{min-width:0;flex:1;font-size:11px;color:var(--muted)}
+.source-actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.source-actions button{font-size:12px}
+.asset-check{margin:0 0 15px;border:1px solid var(--line);border-radius:9px;padding:12px 15px}
+.asset-check>summary{cursor:pointer;color:var(--cyan);font-size:12px;font-weight:700}
+.asset-check .helper{font-size:11px;line-height:1.6}
+.asset-check #asset-report{margin-top:12px;max-height:450px;overflow:auto}
+
+.reference-repair{padding:7px 11px;border-left:2px solid var(--amber);margin-top:7px}
+.reference-repair .helper{overflow-wrap:anywhere}
+
+/* Workspace sources: compact tree, revision browser, and declared asset list. */
+.sidebar-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:10px 13px 0}
+.sidebar-nav button{padding:8px 4px;font-size:11px;background:transparent;border-color:transparent;color:var(--muted)}
+.sidebar-nav button.active{color:var(--cyan);background:#1c3343;border-color:#355763}
+.sidebar-section[hidden]{display:none}
+.file-filters{display:flex;gap:5px;margin:0 0 12px}
+.file-filters button{flex:1;font-size:11px;padding:5px;background:transparent;color:var(--muted)}
+.file-filters button.active{background:#214052;border-color:#427180;color:var(--cyan)}
+.workspace-folder,.registry-folder{min-width:0}
+.workspace-folder>summary,.registry-folder>summary{cursor:pointer;color:#b6cde5;font-size:11px;padding:9px 3px;overflow-wrap:anywhere}
+.workspace-children{padding-left:9px;margin-left:5px;border-left:1px solid #30465a;min-width:0}
+.workspace-children .file-item{padding:7px 5px}
+.sidebar-hint{font-size:11px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+#filter-registry{width:100%;font-size:12px;margin:7px 0 12px}
+#refresh-registry{font-size:10px;padding:3px 6px;letter-spacing:0}
+.registry-record{border-top:1px solid var(--line);padding:7px 2px;min-width:0}
+.registry-identity{display:block;font:11px/1.5 var(--mono);overflow-wrap:anywhere;color:#d2deec}
+.registry-buttons{display:flex;gap:5px;margin-top:6px}
+.registry-buttons button,.registry-actions button{font-size:11px;padding:6px}
+.registry-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.asset-entry{display:flex;flex-direction:column;gap:4px;text-align:left;font-size:11px;max-width:100%;overflow-wrap:anywhere}
+.asset-entry span{color:var(--muted);font:10px/1.5 var(--mono)}
+#asset-sidebar-check{margin-top:14px;font-size:11px}
+
+/* Configuration workbench: YAML remains literal text, not a JSON conversion. */
+.sidebar-nav{display:flex;flex-wrap:wrap;gap:4px}
+.sidebar-nav button{min-width:0;flex:1 0 auto}
+#panel-config #config-text{width:100%;min-height:430px;max-height:70vh;resize:vertical;box-sizing:border-box;background:#0d1926;color:#dcece9;border:1px solid #3c566b;border-radius:9px;padding:16px;font:12px/1.55 var(--mono);tab-size:2}
+#panel-config #config-text:disabled{opacity:.6}
+#panel-config .warning-block{margin-bottom:16px}
+#sidebar-resolution-config .file-item,#sidebar-checks-config .file-item{overflow-wrap:anywhere}
+#config-status{font-size:11px;color:var(--muted)}

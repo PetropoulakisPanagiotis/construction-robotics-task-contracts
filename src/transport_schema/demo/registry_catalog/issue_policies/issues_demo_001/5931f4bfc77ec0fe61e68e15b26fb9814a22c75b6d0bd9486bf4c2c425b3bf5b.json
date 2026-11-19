@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "policy_set_id": "issues_demo_001",
+  "policies": [
+    {
+      "issue_code": "NAV_BLOCKED",
+      "severity": "recoverable",
+      "response": "bounded_retry",
+      "max_retries": 2,
+      "timeout_s": 60,
+      "applies_to_task_types": [
+        "navigation"
+      ]
+    },
+    {
+      "issue_code": "PAYLOAD_UNCERTAIN",
+      "severity": "requires_human",
+      "response": "hold_for_human",
+      "timeout_s": 120,
+      "authorized_actor_ids": [
+        "operator_01"
+      ],
+      "applies_to_task_types": [
+        "transport"
+      ]
+    },
+    {
+      "issue_code": "LOCALIZATION_LOST",
+      "severity": "critical",
+      "response": "safe_stop",
+      "applies_to_task_types": [
+        "navigation",
+        "transport"
+      ]
+    },
+    {
+      "issue_code": "DATA_CAPTURE_DELAY",
+      "severity": "warning",
+      "response": "record",
+      "applies_to_task_types": [
+        "inspection"
+      ]
+    }
+  ]
+}

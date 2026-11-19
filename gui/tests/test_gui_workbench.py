@@ -17,7 +17,8 @@ from gui.server import (
     load_demo_documents, load_demo_templates,
 )
 from gui.services import (
-    evaluate_task, guess_kind, parse_workspace, project_version, resolve_document, validate_workspace,
+    evaluate_task, guess_kind, parse_workspace, project_version, resolve_document, validate_document,
+    validate_workspace,
 )
 
 
@@ -283,6 +284,43 @@ def test_zip_import_filters_traversal_and_schema():
     assert result['skipped'] >= 2
 
 
+def test_validate_selected_uses_loaded_context_without_validating_every_document(demo):
+    full = validate_workspace(demo)
+    selected = validate_document(demo, 'd0')
+    assert selected['summary']['documents'] == 1
+    assert selected['summary']['scope'] == 'OFFLINE_SELECTED_DOCUMENT_NOT_RUNTIME_ADMISSION'
+    assert selected['documents'] == [next(item for item in full['documents'] if item['id'] == 'd0')]
+    assert selected['links'] == [link for link in full['links'] if link['source'] == 'd0']
+    assert all(link['source'] == 'd0' for link in selected['links'])
+
+    # An unrelated malformed draft is not validated, but it remains loaded
+    # as reference context. No other document gets a VALID outcome.
+    other = {'id': 'bad_unrelated', 'kind': 'task', 'path': 'bad.json',
+             'text': '{invalid'}
+    focused = validate_document(demo + [other], 'd0')
+    assert focused['documents'] == selected['documents']
+    assert focused['summary']['documents'] == 1
+
+
+def test_validate_selected_keeps_schema_errors_and_workspace_duplicates(demo):
+    invalid = deepcopy(demo[0])
+    value = json.loads(invalid['text'])
+    value['schema_version'] = False
+    invalid['text'] = json.dumps(value)
+    result = validate_document([invalid], invalid['id'])
+    assert result['documents'][0]['report']['decision'] == 'REJECTED'
+    assert not result['documents'][0]['schema_valid']
+
+    duplicate = dict(demo[0], id='another-id', path='duplicate.json')
+    result = validate_document(demo + [duplicate], 'd0')
+    assert any(f['code'] == 'GUI.DUPLICATE_IDENTITY'
+               for f in result['documents'][0]['report']['findings'])
+    with pytest.raises(ValueError, match='Selected document not loaded'):
+        validate_document(demo, 'not-loaded')
+    with pytest.raises(ValueError, match='Selected document not loaded'):
+        validate_document(demo, False)
+
+
 def test_http_local_service_smoke(demo):
     server = ThreadingHTTPServer(('127.0.0.1', 0), AppHandler)
     server.daemon_threads = True
@@ -306,6 +344,20 @@ def test_http_local_service_smoke(demo):
         result = json.loads(response.read())
         assert response.status == 200 and result['ok'] is True
         assert result['result']['summary']['documents'] == len(demo)
+        connection.request('POST', '/api/validate',
+                           body=json.dumps({'documents': demo, 'file_id': 'd0'}),
+                           headers={'Content-Type': 'application/json'})
+        response = connection.getresponse()
+        result = json.loads(response.read())
+        assert response.status == 200 and result['ok'] is True
+        assert result['result']['summary']['documents'] == 1
+        assert result['result']['documents'][0]['id'] == 'd0'
+        connection.request('POST', '/api/validate',
+                           body=json.dumps({'documents': demo, 'file_id': 'does-not-exist'}),
+                           headers={'Content-Type': 'application/json'})
+        response = connection.getresponse()
+        result = json.loads(response.read())
+        assert response.status == 400 and result['code'] == 'INVALID_REQUEST'
         connection.close()
     finally:
         server.shutdown()

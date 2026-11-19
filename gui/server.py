@@ -13,10 +13,12 @@ import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
+import stat
 import sys
 from threading import BoundedSemaphore
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 import yaml
@@ -28,9 +30,11 @@ sys.path.insert(0, str(PROJECT_ROOT / 'src' / 'transport_schema'))
 
 from backbone_contracts.storage.json_codec import strict_json_value_loads
 from backbone_contracts.yaml_loader import NoDuplicateSafeLoader
+from gui.registry import registry_listing, registry_revision, register_workspace_revision
+from gui.configuration import list_configurations, read_configuration, validate_configuration, replace_configuration
 from gui.services import (
-    api_meta, check_command, evaluate_task, guess_kind, reference_workspace, resolve_document, validate_workspace,
-    MAX_DOCUMENTS, MAX_DOCUMENT_CHARS,
+    api_meta, check_command, evaluate_task, guess_kind, reference_workspace, resolve_document,
+    validate_document, validate_workspace, validate_asset_bundle, MAX_DOCUMENTS, MAX_DOCUMENT_CHARS,
 )
 
 
@@ -153,6 +157,51 @@ def import_payload(request: dict) -> dict:
     return {'documents': _expand_file(filename, text), 'skipped': 0}
 
 
+
+def check_asset_zip(request: dict) -> dict:
+    """Inspect only explicitly uploaded asset files inside an ephemeral ZIP root."""
+    encoded = request.get('data_base64')
+    if not isinstance(encoded, str) or len(encoded) > MAX_ARCHIVE_BYTES * 2:
+        raise ValueError('Upload an asset ZIP within the size limit')
+    try:
+        content = base64.b64decode(encoded, validate=True)
+    except (ValueError, base64.binascii.Error) as exc:
+        raise ValueError('Invalid asset ZIP encoding') from exc
+    if len(content) > MAX_ARCHIVE_BYTES:
+        raise ValueError('Asset ZIP is too large')
+    try:
+        with ZipFile(BytesIO(content)) as archive, TemporaryDirectory(prefix='backbone_asset_check_') as tmp:
+            members = archive.infolist()
+            if len(members) > 2500:
+                raise ValueError('Too many asset ZIP entries')
+            root = Path(tmp)
+            total = 0
+            for member in members:
+                if member.is_dir():
+                    continue
+                name = member.filename
+                parts = PurePosixPath(name).parts
+                mode = member.external_attr >> 16
+                if (not name.startswith('assets/') or len(parts) < 3 or
+                        any(part in ('', '.', '..') for part in name.split('/')) or
+                        '\\' in name or ':' in name or
+                        stat.S_IFMT(mode) not in (0, stat.S_IFREG)):
+                    raise ValueError('Asset ZIP entries must be regular files under assets/ without traversal')
+                if (member.file_size > MAX_TOTAL_UNCOMPRESSED or
+                        member.file_size > member.compress_size * 250 + 1024):
+                    raise ValueError('Asset ZIP entry exceeds size/expansion limits')
+                total += member.file_size
+                if total > MAX_TOTAL_UNCOMPRESSED:
+                    raise ValueError('Asset ZIP expands beyond size limit')
+                destination = root.joinpath(*parts)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                if destination.exists():
+                    raise ValueError(f'Duplicate asset ZIP entry: {name}')
+                destination.write_bytes(archive.read(member))
+            return validate_asset_bundle(request.get('documents'), root)
+    except BadZipFile as exc:
+        raise ValueError('Invalid asset ZIP') from exc
+
 def _demo_manifest() -> dict:
     """Read the locally curated demo catalog; do not change Backbone registries."""
     DEMO_ROOT.mkdir(parents=True, exist_ok=True)
@@ -216,6 +265,8 @@ class AppHandler(BaseHTTPRequestHandler):
     server_version = 'BackboneGUI/1.0'
     public_hostname: str | None = None
     public_password: str | None = None
+    local_registry_root: Path | None = None
+    allow_config_overwrite: bool = False
 
     def log_message(self, format: str, *args: object) -> None:
         # Log requests only, never document bodies or secret review data.
@@ -278,9 +329,37 @@ class AppHandler(BaseHTTPRequestHandler):
         if not self._access_allowed():
             return
         path = self.path.split('?', 1)[0]
+        if path in ('/api/configurations', '/api/configuration'):
+            try:
+                if path == '/api/configurations':
+                    result = list_configurations()
+                else:
+                    params = parse_qs(urlsplit(self.path).query, strict_parsing=True)
+                    if set(params) != {'path'} or len(params['path']) != 1:
+                        raise ValueError('Exactly one configuration path is required')
+                    result = read_configuration(params['path'][0])
+                self._json(200, {'ok': True, 'result': result})
+            except (ValueError, OSError) as exc:
+                self._json(400, {'ok': False, 'code': 'CONFIG_LOOKUP_FAILED', 'error': str(exc)})
+            return
+        if path in ('/api/registry', '/api/registry/revision'):
+            try:
+                if path == '/api/registry':
+                    result = registry_listing(self.local_registry_root)
+                else:
+                    params = parse_qs(urlsplit(self.path).query, strict_parsing=True)
+                    if set(params) != {'source', 'kind', 'identity', 'revision'} or any(len(v) != 1 for v in params.values()):
+                        raise ValueError('Exact registry source, family, identity and revision required')
+                    result = registry_revision(*(params[key][0] for key in ('source', 'kind', 'identity', 'revision')),
+                                               self.local_registry_root)
+                self._json(200, {'ok': True, 'result': result})
+            except (ValueError, OSError, KeyError) as exc:
+                self._json(400, {'ok': False, 'code': 'REGISTRY_LOOKUP_FAILED', 'error': str(exc)})
+            return
         if path == '/api/meta':
             metadata = api_meta()
             metadata['hosted_mode'] = self.public_hostname is not None
+            metadata['local_config_overwrite'] = self.public_hostname is None and self.allow_config_overwrite
             self._json(200, metadata)
             return
         if path in ('/api/demo', '/api/templates'):
@@ -323,7 +402,7 @@ class AppHandler(BaseHTTPRequestHandler):
             self._handle_post()
 
     def _handle_post(self) -> None:
-        if self.path not in ('/api/import', '/api/validate', '/api/references', '/api/resolve', '/api/evaluate', '/api/format', '/api/check-command'):
+        if self.path not in ('/api/import', '/api/validate', '/api/references', '/api/resolve', '/api/evaluate', '/api/format', '/api/check-command', '/api/check-assets', '/api/registry/register', '/api/configuration/validate', '/api/configuration/write'):
             self._json(404, {'error': 'Unknown API endpoint'})
             return
         try:
@@ -339,7 +418,23 @@ class AppHandler(BaseHTTPRequestHandler):
                 return
             if not isinstance(body, dict):
                 raise ValueError('Request must be a JSON object')
-            if self.path == '/api/import':
+            if self.path == '/api/configuration/write':
+                if self.public_hostname is not None or not self.allow_config_overwrite:
+                    self._json(403, {'ok': False, 'code': 'CONFIG_READ_ONLY',
+                                     'error': 'Overwriting packaged YAML requires an explicitly enabled local server'})
+                    return
+                result = replace_configuration(body.get('path'), body.get('text'),
+                                               body.get('expected_sha256'), enabled=True)
+            elif self.path == '/api/configuration/validate':
+                result = validate_configuration(body.get('path'), body.get('text'))
+            elif self.path == '/api/registry/register':
+                if self.public_hostname is not None or self.local_registry_root is None:
+                    self._json(403, {'ok': False, 'code': 'REGISTRY_READ_ONLY',
+                                     'error': 'Registry writes are available only with --registry-root in local mode'})
+                    return
+                result = register_workspace_revision(body.get('documents'), body.get('file_id'),
+                                                    self.local_registry_root)
+            elif self.path == '/api/import':
                 result = import_payload(body)
             elif self.path == '/api/format':
                 raw = body.get('text')
@@ -352,13 +447,18 @@ class AppHandler(BaseHTTPRequestHandler):
                     return
                 result = {'text': json.dumps(parsed, ensure_ascii=False, indent=2, allow_nan=False) + '\n'}
             elif self.path == '/api/validate':
-                result = validate_workspace(body.get('documents'))
+                if 'file_id' in body:
+                    result = validate_document(body.get('documents'), body['file_id'])
+                else:
+                    result = validate_workspace(body.get('documents'))
             elif self.path == '/api/references':
                 result = reference_workspace(body.get('documents'))
             elif self.path == '/api/resolve':
                 result = resolve_document(body.get('documents'), body.get('file_id'),
                                           mode=body.get('mode', 'ASSISTED'),
                                           include_optional=body.get('include_optional', False))
+            elif self.path == '/api/check-assets':
+                result = check_asset_zip(body)
             elif self.path == '/api/check-command':
                 result = check_command(body.get('documents'), body.get('file_id'),
                                        current_state=body.get('current_state'),
@@ -372,6 +472,14 @@ class AppHandler(BaseHTTPRequestHandler):
                                        evaluated_at=body.get('evaluated_at'),
                                        max_feedback_age_s=body.get('max_feedback_age_s'))
             self._json(200, {'ok': True, 'result': result})
+        except PermissionError as exc:
+            self._json(403, {'ok': False, 'code': 'CONFIG_READ_ONLY', 'error': str(exc)})
+        except FileExistsError as exc:
+            if self.path == '/api/configuration/write':
+                self._json(409, {'ok': False, 'code': 'CONFIG_CHANGED', 'error': str(exc)})
+                return
+            self._json(409, {'ok': False, 'code': 'REVISION_CONFLICT',
+                             'error': 'Immutable registry identity/revision already exists; create a new revision'})
         except (ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
             self._json(400, {'ok': False, 'code': 'INVALID_REQUEST', 'error': str(exc)})
         except Exception:
@@ -387,11 +495,33 @@ def main() -> None:
     parser.add_argument('--port', type=int, default=8766)
     parser.add_argument('--hosted', action='store_true',
                         help='Serve through an HTTPS proxy (e.g., Render); localhost is the default')
+    parser.add_argument('--allow-config-overwrite', action='store_true',
+                        help='Local only: enable explicit overwrite of allowlisted packaged YAML files')
+    parser.add_argument('--registry-root', type=Path,
+                        help='Local-only offline immutable registry directory (explicit operator configuration)')
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error('Port must be between 1024 and 65535')
     handler = AppHandler
     address = '127.0.0.1'
+    if args.hosted and args.allow_config_overwrite:
+        parser.error('--allow-config-overwrite cannot be used in hosted mode')
+    if args.hosted and args.registry_root is not None:
+        parser.error('--registry-root is local-only; hosted registries are read-only samples')
+    if args.registry_root is not None:
+        if args.registry_root.is_symlink():
+            parser.error('Registry root cannot be a symlink')
+        root = args.registry_root.expanduser().resolve()
+        root.mkdir(parents=True, exist_ok=True)
+
+        class LocalRegistryHandler(AppHandler):
+            local_registry_root = root
+
+        handler = LocalRegistryHandler
+    if args.allow_config_overwrite:
+        class LocalConfigHandler(handler):
+            allow_config_overwrite = True
+        handler = LocalConfigHandler
     if args.hosted:
         hostname = os.environ.get('GUI_PUBLIC_HOSTNAME') or os.environ.get('RENDER_EXTERNAL_HOSTNAME', '')
         if not re.fullmatch(r'[a-z0-9][a-z0-9.-]*[a-z0-9]', hostname) or '.' not in hostname:

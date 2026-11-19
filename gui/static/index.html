@@ -16,33 +16,73 @@
         <label class="primary-action import-drop-zone" id="import-drop-zone" for="files" tabindex="0">＋ Import JSON / ZIP / YAML<span>or drag and drop files here</span></label>
         <input type="file" id="files" multiple accept=".json,.zip,.yaml,.yml" hidden>
         <p id="hosted-privacy-note" class="hosted-privacy-note" hidden><strong>Hosted demo · Data privacy</strong> Imported files and edited contracts are sent to the hosted Python service for processing. Do not submit confidential, personal, or unpublished project data. This is not private cloud storage; download your edits before leaving.</p>
-        <div class="action-row"><button id="demo" type="button">Load demo</button><button id="new" type="button">＋ New JSON</button></div>
+        <div class="action-row"><button id="demo" type="button" title="Illustrative contract records, not a connected source registry">Load demo samples</button><button id="new" type="button">＋ New JSON</button></div>
       </div>
-      <div class="sidebar-section"><div class="section-heading"><span>WORKSPACE FILES</span><span id="document-count">0</span></div><input id="filter-files" type="search" placeholder="Search files, IDs, types…" aria-label="Filter files"><div id="file-list" class="file-list" role="listbox" aria-label="Imported JSON documents"></div></div>
+      <div class="sidebar-nav" role="tablist" aria-label="Workbench sources"><button data-source="workspace" class="active">Files</button><button data-source="registry">Registry</button><button data-source="assets">Assets</button><button data-source="resolution-config">Rules</button><button data-source="checks-config">Checks</button></div>
+      <div id="sidebar-workspace" class="sidebar-section">
+        <div class="section-heading"><span>WORKSPACE FILES</span><span id="document-count">0</span></div>
+        <input id="filter-files" type="search" placeholder="Search paths, IDs, types…" aria-label="Filter files">
+        <div class="file-filters" role="group" aria-label="File type"><button data-file-type="all" class="active">All</button><button data-file-type="json">JSON</button><button data-file-type="yaml">YAML</button></div>
+        <div id="file-list" class="file-list" role="group" aria-label="Imported workspace documents"></div>
+      </div>
+      <div id="sidebar-registry" class="sidebar-section" hidden>
+        <div class="section-heading"><span>REVISION REGISTRY</span><button id="refresh-registry" type="button">Refresh</button></div>
+        <p class="sidebar-hint" id="registry-mode">Illustrative samples; offline only.</p>
+        <input id="filter-registry" type="search" placeholder="Find family, ID, revision…" aria-label="Filter registry revisions">
+        <div id="registry-list" class="file-list"></div>
+        <div class="registry-actions"><button id="registry-import" type="button">Import draft / ZIP</button><button id="register-selected" type="button" hidden>Register selected revision</button></div>
+        <p class="sidebar-hint">Imports are editable workspace drafts, never auto-registered. Registered revisions cannot be overwritten, activated, or trusted by this GUI.</p>
+      </div>
+      <div id="sidebar-assets" class="sidebar-section" hidden>
+        <div class="section-heading"><span>DECLARED ASSETS</span><span id="asset-count">0</span></div>
+        <p class="sidebar-hint">Asset URIs are metadata. Presence in a ZIP does not prove map registration or physical validity.</p>
+        <div id="asset-list" class="file-list"></div><button id="asset-sidebar-check" type="button">Check asset ZIP…</button>
+      </div>
+      <div id="sidebar-resolution-config" class="sidebar-section" hidden>
+        <div class="section-heading"><span>RESOLUTION YAML</span><button id="refresh-resolution-config" type="button">Refresh</button></div>
+        <p class="sidebar-hint">Contract rule modules, mode policies and selections. Opening creates an unsaved editor copy.</p>
+        <input id="filter-resolution-config" type="search" placeholder="Filter YAML paths…" aria-label="Filter resolution configuration">
+        <div id="list-resolution-config" class="file-list"></div>
+      </div>
+      <div id="sidebar-checks-config" class="sidebar-section" hidden>
+        <div class="section-heading"><span>VALIDATION YAML</span><button id="refresh-checks-config" type="button">Refresh</button></div>
+        <p class="sidebar-hint">Mathematical check bindings and companion requirements. Python check implementations remain fixed.</p>
+        <input id="filter-checks-config" type="search" placeholder="Filter YAML paths…" aria-label="Filter check configuration">
+        <div id="list-checks-config" class="file-list"></div>
+      </div>
       <div class="sidebar-bottom"><span class="tiny-dot"></span> <span id="workbench-mode">Offline workbench</span> <span>·</span> No robot commands <button id="clear" title="Clear in-browser workspace">Clear</button></div>
     </aside>
     <main class="main">
       <header class="topbar"><div><div class="eyebrow">ENGINEERING / CONTRACT WORKSPACE</div><h1>Contract validation <span>&amp;</span> verification</h1><p>Load linked JSON instances, edit fields, resolve candidates, validate contracts, inspect execution outcomes.</p></div><div class="topbar-actions"><button id="export-all">Export workspace</button><button id="download-doc">Save JSON…</button><button id="remove-doc" title="Remove selected document from browser workspace">Remove selected</button></div></header>
-      <nav class="tabs" role="tablist"><button data-tab="editor" class="active">JSON editor</button><button data-tab="resolve">Field resolution</button><button data-tab="validate">Validation report</button><button data-tab="complete">Task completion</button><button data-tab="command">Command preflight</button></nav>
+      <nav class="tabs" role="tablist"><button data-tab="editor" class="active">JSON editor</button><button data-tab="resolve">Field resolution</button><button data-tab="validate">Validation report</button><button data-tab="complete">Task completion</button><button data-tab="command">Command preflight</button><button data-tab="config">YAML editor</button></nav>
       <div id="notice" class="notice" role="status" aria-live="polite">Import files or load the included example to begin. Nothing is automatically trusted or saved to disk.</div>
       <section id="panel-editor" class="panel active">
         <div class="panel-heading"><div><div class="overline">SELECTED DOCUMENT</div><h2 id="selected-path">No document selected</h2><p id="editor-caption">Import files to inspect or edit JSON.</p></div><div class="inline-controls"><label for="kind">Contract type</label><select id="kind" aria-label="Contract type"></select><button id="open-dependency-popup" type="button" title="Explore links for this JSON">↗ Connections</button></div></div>
         <div class="subtabs"><button id="show-text" class="chosen">Raw JSON</button><button id="show-fields">Field editor</button><span class="subtabs-note" id="edit-state">Edits remain local until exported</span></div>
         <div id="text-editor"><textarea id="json-text" spellcheck="false" aria-label="JSON document source" placeholder="Select a document or create a new one..."></textarea></div>
         <div id="field-editor" hidden></div>
-        <div class="footerbar"><span id="parse-state">No document selected</span><div><button id="format-json">Format JSON</button><button id="validate-selected">Validate this workspace</button></div></div>
+        <div class="footerbar"><span id="parse-state">No document selected</span><div><button id="format-json">Format JSON</button><button id="validate-selected" title="Check selected JSON using Backbone schema, local, and available cross-file checks">Validate selected (L1 + L2)</button></div></div>
         <details id="dependency-explorer" class="dependency-explorer">
           <summary>Contract Dependency Explorer <span>Click to open / close · exact and contextual JSON references</span></summary>
           <div id="dependency-inline" class="dependency-content"></div>
         </details>
       </section>
+      <section id="panel-config" class="panel">
+        <div class="panel-heading"><div><div class="overline" id="config-category">PACKAGED CONFIGURATION · REVIEW COPY</div><h2 id="config-path">Select a configuration in Rules or Checks</h2><p>Edits are drafts. Validation uses the registered Backbone loaders; it does not activate policies or authorize robot execution.</p></div></div>
+        <div class="warning-block">Changing a rule, check tolerance or companion requirement cannot bypass fixed Python invariants. A local repository overwrite requires explicit opt-in and a restart. Hosted configurations are download-only; Render never stores your changes.</div>
+        <textarea id="config-text" spellcheck="false" aria-label="YAML configuration source" placeholder="Choose a YAML file from the Rules or Checks sidebar." disabled></textarea>
+        <div class="footerbar"><span id="config-status">No configuration selected</span><div><button id="reset-config" type="button" disabled>Discard edits</button><button id="validate-config" type="button" disabled>Validate YAML</button><button class="run" id="save-config" type="button" disabled>Save YAML…</button></div></div>
+      </section>
       <section id="panel-resolve" class="panel"><div class="panel-heading"><div><div class="overline">DECLARED INFORMATION → CANDIDATE</div><h2>Field resolution</h2><p>Calls the registered <code>ResolutionEngine</code>. No invented hardware, observations, or acceptance.</p></div></div>
         <div class="settings-grid"><label>Selected contract <select id="resolve-doc"></select></label><label>Default resolution mode <select id="mode"><option>STRICT</option><option selected>ASSISTED</option><option>FLEXIBLE</option></select></label><label class="checkline"><input type="checkbox" id="include-optional"> Include optional fields</label></div>
+        <p class="helper">Demo and sample-registry records are illustrative. The Registry sidebar supports offline browsing, but field resolution does not automatically treat registry records as approved value sources.</p>
         <p class="helper">To edit resolution rules, import a <code>resolution_rules</code> YAML/JSON module; to set per-field modes, import a <code>resolution_selection</code> document. Bundled rule files now live under <code>resolution/contracts/&lt;type&gt;/rules/</code>; policies and selections under <code>resolution/policies/</code>. Both imports are validated by the existing engine and may only use registered paths/actions.</p>
         <div class="runbar"><button class="run" id="run-resolve">Run field resolution</button><span>Candidate only · no automatic overwrite</span></div>
         <div id="resolve-report" class="result-empty">Select a document and run resolution.</div>
       </section>
-      <section id="panel-validate" class="panel"><div class="panel-heading"><div><div class="overline">STRUCTURE → LOCAL → CROSS-FILE</div><h2>Contract validation</h2><p>Schema validation, domain checks and exact references across your loaded workspace.</p></div><div class="validation-actions"><button class="run" id="run-validate">Run all checks</button><button id="cancel-validate" type="button" hidden>Cancel request</button></div></div>
+      <section id="panel-validate" class="panel"><div class="panel-heading"><div><div class="overline">STRUCTURE → LOCAL → CROSS-FILE</div><h2>Contract validation</h2><p>Schema validation, domain checks and exact references across your loaded workspace.</p></div><div class="validation-actions"><button class="run" id="run-validate">Run all checks</button><button id="cancel-validate" type="button" hidden>Cancel request</button><button id="save-report" type="button" disabled>Save report</button></div></div>
+        <details class="report-history"><summary>Recent reports (<span id="report-history-count">0</span>/5)</summary><label class="checkline"><input id="remember-reports" type="checkbox"> Keep history on this device across reloads</label><p id="report-history-hint" class="helper">Only completed validation reports are listed. Reports contain findings, not source JSON documents.</p><div id="report-history-list"></div><button id="clear-report-history" type="button" disabled>Clear history</button></details>
+        <details class="asset-check"><summary>Check physical asset availability (optional)</summary><p class="helper">Upload a ZIP containing exact root-relative <code>assets/…</code> paths, such as <code>assets/maps/lab/map.yaml</code>. The server checks only this temporary upload; it does not access local disks or certify map content/registration.</p><button id="check-assets" type="button">Check asset ZIP…</button><input id="asset-files" type="file" accept=".zip" hidden><div id="asset-report" class="result-empty">NOT_CHECKED · Provide a ZIP to inspect availability.</div></details>
         <div id="validation-report" class="result-empty">No validation run yet. Orphan feedback and missing policy references are reported explicitly.</div>
       </section>
       <section id="panel-complete" class="panel"><div class="panel-heading"><div><div class="overline">REPORTING ≠ PHYSICAL VERIFICATION</div><h2>Task outcome</h2><p>Bind feedback to an immutable task revision and execution. Compare reporting and independently trusted verification.</p></div></div>
@@ -62,14 +102,15 @@
   </div>
   <dialog id="dependency-dialog" aria-label="Contract dependency explorer"><div id="dependency-modal" class="dependency-content"></div></dialog>
   <dialog id="save-dialog" aria-label="Save JSON document">
-    <h2>Save JSON document</h2>
+    <h2 id="save-title">Save JSON document</h2>
     <p id="save-name"></p>
     <p id="save-hint"></p>
     <p class="helper">Saving does not change the Backbone validation result. Unsaved edits remain in this browser workspace.</p>
     <div class="dialog-actions save-actions">
       <button type="button" id="cancel-save">Cancel</button>
       <button type="button" id="download-copy">Download copy</button>
-      <button type="button" id="overwrite-doc">Overwrite saved file</button>
+      <button type="button" id="overwrite-doc">Overwrite selected file</button>
+      <button type="button" id="overwrite-local-config">Overwrite local package YAML</button>
       <button type="button" class="run" id="save-as-doc">Save As…</button>
     </div>
   </dialog>

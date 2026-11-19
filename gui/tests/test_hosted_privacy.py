@@ -121,3 +121,18 @@ def test_validation_cancel_and_explorer_controls_are_available():
     assert 'SERVER_BUSY' in app and 'CANCELLED' in app
     assert 'depEnablePan' in dependencies and 'depZoom' in dependencies
     assert '.dep-graph-viewport' in styles and '.dep-file-tray{flex-wrap:wrap' in styles
+
+
+def test_validation_report_navigation_and_refresh_recovery_exist():
+    root = Path(__file__).resolve().parents[1] / 'static'
+    app = (root / 'app.js').read_text(encoding='utf-8')
+    dependencies = (root / 'dependencies.js').read_text(encoding='utf-8')
+    styles = (root / 'styles.css').read_text(encoding='utf-8')
+    assert 'function openReportDocument(id)' in app
+    assert 'reportFileLink(item.id,item.path' in app
+    assert 'reportFileLink(target.id,target.path)' in app
+    assert "setEditorMode('text');selectDoc(id);switchTab('editor')" in app
+    assert "if(err.code!=='SERVER_BUSY'||attempt===2)throw err" in dependencies
+    assert 'if(depState.error&&depState.report)' in dependencies
+    assert 'depState.report=report;depState.error=' in dependencies
+    assert '.report-file-link:focus-visible' in styles

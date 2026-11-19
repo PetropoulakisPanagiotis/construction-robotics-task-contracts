@@ -1,0 +1,177 @@
+{
+  "topic_count": 6,
+  "topics": [
+    {
+      "name": "/demo/amcl_pose",
+      "messages": [
+        {
+          "type": "geometry_msgs/msg/PoseWithCovarianceStamped",
+          "resolved": true,
+          "fields": [
+            {
+              "path": "header.frame_id",
+              "type": "string"
+            },
+            {
+              "path": "pose.pose.position.x",
+              "type": "double"
+            },
+            {
+              "path": "pose.pose.orientation.w",
+              "type": "double"
+            },
+            {
+              "path": "pose.covariance",
+              "type": "double[36]"
+            }
+          ],
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "/demo/cmd_vel",
+      "messages": [
+        {
+          "type": "geometry_msgs/msg/Twist",
+          "resolved": true,
+          "fields": [
+            {
+              "path": "linear.x",
+              "type": "double"
+            },
+            {
+              "path": "linear.y",
+              "type": "double"
+            },
+            {
+              "path": "angular.z",
+              "type": "double"
+            }
+          ],
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "/demo/odom",
+      "messages": [
+        {
+          "type": "nav_msgs/msg/Odometry",
+          "resolved": true,
+          "fields": [
+            {
+              "path": "header.frame_id",
+              "type": "string"
+            },
+            {
+              "path": "child_frame_id",
+              "type": "string"
+            },
+            {
+              "path": "pose.pose.position.x",
+              "type": "double"
+            },
+            {
+              "path": "pose.covariance",
+              "type": "double[36]"
+            },
+            {
+              "path": "twist.twist.linear.x",
+              "type": "double"
+            },
+            {
+              "path": "twist.twist.angular.z",
+              "type": "double"
+            },
+            {
+              "path": "twist.covariance",
+              "type": "double[36]"
+            }
+          ],
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "/demo/imu",
+      "messages": [
+        {
+          "type": "sensor_msgs/msg/Imu",
+          "resolved": true,
+          "fields": [
+            {
+              "path": "orientation.x",
+              "type": "double"
+            },
+            {
+              "path": "orientation_covariance",
+              "type": "double[9]"
+            },
+            {
+              "path": "angular_velocity.z",
+              "type": "double"
+            },
+            {
+              "path": "angular_velocity_covariance",
+              "type": "double[9]"
+            },
+            {
+              "path": "linear_acceleration.x",
+              "type": "double"
+            }
+          ],
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "/demo/battery",
+      "messages": [
+        {
+          "type": "sensor_msgs/msg/BatteryState",
+          "resolved": true,
+          "fields": [
+            {
+              "path": "voltage",
+              "type": "float32"
+            },
+            {
+              "path": "current",
+              "type": "float32"
+            },
+            {
+              "path": "percentage",
+              "type": "float32"
+            }
+          ],
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "/demo/custom_robot_status",
+      "messages": [
+        {
+          "type": "sample_robot_msgs/msg/CustomStatus",
+          "resolved": true,
+          "fields": [
+            {
+              "path": "robot_odometry.twist.twist.linear.x",
+              "type": "double"
+            },
+            {
+              "path": "payload_pose.position.x",
+              "type": "double"
+            },
+            {
+              "path": "status",
+              "type": "string"
+            }
+          ],
+          "warning": null
+        }
+      ]
+    }
+  ]
+}

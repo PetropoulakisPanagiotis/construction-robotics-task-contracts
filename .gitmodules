@@ -1,0 +1,5 @@
+[submodule "ros2_adapter"]
+	path = ros2_adapter
+	url = git@github.com:FOR-5672/ros2_adapter.git
+        branch = panos
+	ignore = all

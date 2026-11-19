@@ -186,6 +186,88 @@
             <a class="text-link" href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/" target="_blank" rel="noopener noreferrer">Project repository ↗</a>
           </div>
         </div>
+        <section class="cq-panel" id="competency-questions" aria-labelledby="cq-heading">
+          <div class="cq-heading-row">
+            <div class="cq-heading-copy">
+              <span class="viewer-overline">RQ1 / REPRESENTATIONAL COVERAGE</span>
+              <h3 id="cq-heading">Competency-question assessment</h3>
+              <p>Five application-oriented questions assess whether the contracts can express and trace representative robot and task information. Select a question to inspect its recorded answer.</p>
+            </div>
+            <div class="cq-score" aria-label="5 of 5 predefined expected answers matched">
+              <strong>5<span>/5</span></strong>
+              <small>Expected answers<br>matched</small>
+            </div>
+          </div>
+          <div class="cq-list">
+          <details class="cq-item">
+            <summary>
+              <span class="cq-id">CQ1</span>
+              <span class="cq-question"><strong>Robot configurations</strong><span>Can one shared Robot Profile schema express base-only, mobile-manipulator, and manipulator-only configurations?</span></span>
+              <span class="cq-match">Expected answer matched</span>
+              <span class="cq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="cq-answer">
+              <p><strong>Observed result.</strong> Three subsystem configurations were retrieved from illustrative Robot Profile instances: <code>husky_base_01</code> (base), <code>husky_01</code> (base and manipulator), and <code>arm_demo_01</code> (manipulator).</p>
+              <p class="cq-limit">This establishes representation in the selected fixtures, not plug-and-play support for arbitrary new robots.</p>
+            </div>
+          </details>
+          <details class="cq-item">
+            <summary>
+              <span class="cq-id">CQ2</span>
+              <span class="cq-question"><strong>Capability dependencies</strong><span>Can declared navigation capability dependencies and sensor bindings be traced to a robot profile?</span></span>
+              <span class="cq-match">Expected answer matched</span>
+              <span class="cq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="cq-answer">
+              <p><strong>Observed result.</strong> The navigation capability declares a localization dependency and bindings to <code>primary_lidar</code> and <code>secondary_lidar</code>. The referenced capabilities, sensor IDs, and profile revision matched the supplied profile.</p>
+              <p class="cq-limit">Only declared dependencies and identifiers were checked; sensor health and actual navigation capability were not verified.</p>
+            </div>
+          </details>
+          <details class="cq-item">
+            <summary>
+              <span class="cq-id">CQ3</span>
+              <span class="cq-question"><strong>Zone and map references</strong><span>Can a navigation goal be connected to a semantic zone and an explicitly revisioned environment-map asset?</span></span>
+              <span class="cq-match">Expected answer matched</span>
+              <span class="cq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="cq-answer">
+              <p><strong>Observed result.</strong> The navigation task references zone <code>MATERIAL_ZONE_W12</code> and environment <code>ENV_LAB</code>, revision <code>1</code>, with asset <code>occupancy_2d</code> in frame <code>lab_f0_map</code>.</p>
+              <p class="cq-limit">Declared references matched. Spatial registration was not verified.</p>
+            </div>
+          </details>
+          <details class="cq-item">
+            <summary>
+              <span class="cq-id">CQ4</span>
+              <span class="cq-question"><strong>Task-specific requirements</strong><span>Can navigation, inspection, and transport tasks express distinct requirements using the same versioned task schema?</span></span>
+              <span class="cq-match">Expected answer matched</span>
+              <span class="cq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="cq-answer">
+              <p><strong>Observed result.</strong> Navigation includes goal pose and zone reference; inspection includes acquisition and analysis requests; transport includes source, destination, and payload descriptions.</p>
+              <p class="cq-limit">This demonstrates distinct fields in the selected task instances, not all possible task types.</p>
+            </div>
+          </details>
+          <details class="cq-item">
+            <summary>
+              <span class="cq-id">CQ5</span>
+              <span class="cq-question"><strong>Delivery-verification criteria</strong><span>Can a transport task reference load-unit-specific delivery checks and an explicit completion gate?</span></span>
+              <span class="cq-match">Expected answer matched</span>
+              <span class="cq-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="cq-answer">
+              <p><strong>Observed result.</strong> The transport policy for <code>bricks_unit_01</code> includes <code>destination_handover</code>, <code>payload_absent_from_carrier_after_unloading</code>, and <code>payload_at_destination</code> in the <code>task_completion</code> gate using <code>ALL_MANDATORY_ACCEPTED</code>.</p>
+              <p class="cq-limit">The required checks were found; no execution evidence or physical delivery was assessed.</p>
+            </div>
+          </details>
+          </div>
+          <div class="cq-foot">
+            <p><strong>Scope:</strong> Offline assessment of declared information in illustrative contract instances. These five questions are additional to the 250 E1–E4 cases; they do not establish runtime admission, map registration, new-robot interoperability, or physical task completion.</p>
+            <div class="cq-links">
+              <a class="text-link" href="data/competency_questions.json" download="competency_questions.json">Full results (JSON) ↓</a>
+              <a class="text-link" href="data/competency_questions.csv" download="competency_questions.csv">Questions (CSV) ↓</a>
+            </div>
+          </div>
+        </section>
         <details class="figure-details"><summary>Additional figure: semantic zones and spatial grounding <span>Expand figure</span></summary><figure><img src="assets/spatial-grounding.png" loading="lazy" alt="Detailed diagram showing semantic zone topology, geometry, environment resources, and resolution into robot task contracts"><figcaption>Illustrative zone-to-task grounding diagram. Environment metadata does not substitute for map assets, spatial registration or runtime transform checks.</figcaption></figure></details>
       </div>
     </section>

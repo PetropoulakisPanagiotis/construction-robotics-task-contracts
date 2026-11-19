@@ -17,3 +17,39 @@
 .syntax-key{color:#88c8f7}.syntax-string{color:#a6e6c8}.syntax-number{color:#f5c887}.syntax-null{color:#ef99a5}.syntax-comment{color:#7890ab}.syntax-rest{color:#cbd8e8}
 
 .experiment-results-note{font-size:11px;color:#7b8999;line-height:1.65;margin:16px 0 0}
+
+/* Offline competency-question assessment (RQ1), below evaluation and video. */
+.cq-panel{margin-top:32px;border:1px solid #dbe6f0;border-radius:15px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.cq-heading-row{display:flex;justify-content:space-between;align-items:center;gap:26px;padding:26px 28px;background:linear-gradient(110deg,#f4f8fd 0%,#fff 78%)}
+.cq-heading-copy{min-width:0}
+.cq-heading-copy h3{font-size:23px;letter-spacing:-.035em;color:#203955;margin:7px 0 8px}
+.cq-heading-copy p{font-size:12px;line-height:1.75;max-width:720px;margin:0}
+.cq-score{display:flex;align-items:center;gap:13px;flex:none;border-left:1px solid #dbe4ef;padding-left:25px}
+.cq-score strong{font-size:35px;line-height:1;font-weight:800;color:var(--blue);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.cq-score strong span{font-size:22px;color:#9cacc0}
+.cq-score small{font-size:11px;line-height:1.5;color:#536b83;font-weight:700}
+.cq-list{border-top:1px solid #e7eef5}
+.cq-item{border-bottom:1px solid #e8edf3}
+.cq-item:last-child{border-bottom:0}
+.cq-item summary{display:flex;align-items:center;gap:15px;cursor:pointer;padding:15px 28px;list-style:none}
+.cq-item summary::-webkit-details-marker{display:none}
+.cq-item summary:hover{background:#f8fbfe}
+.cq-id{font:800 11px var(--mono);color:var(--blue);border:1px solid #dbe7f6;border-radius:7px;background:#edf4fc;padding:5px 8px;flex:none}
+.cq-question{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cq-question strong{font-size:12px;color:#233950}
+.cq-question span{font-size:12px;color:#66778b;line-height:1.55}
+.cq-match{font-size:10px;font-weight:750;color:#187969;background:#e7f5f0;border-radius:20px;padding:5px 10px;white-space:nowrap}
+.cq-chevron{font-size:20px;color:#7d91a6;transition:transform .15s;line-height:1}
+.cq-item[open] .cq-chevron{transform:rotate(180deg)}
+.cq-answer{padding:2px 28px 18px 81px;background:#fbfdff}
+.cq-answer p{font-size:12px;line-height:1.75;margin:7px 0}
+.cq-answer strong{color:#344c65}
+.cq-answer code{font:11px var(--mono);color:#315e99;background:#edf4fb;border-radius:3px;padding:2px 4px;overflow-wrap:anywhere}
+.cq-answer .cq-limit{font-size:11px;color:#788699}
+.cq-foot{border-top:1px solid #e7edf4;background:#f8fafc;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cq-foot p{font-size:11px;line-height:1.75;margin:0;max-width:780px}
+.cq-foot p strong{color:#42576e}
+.cq-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;flex:none}
+.cq-links .text-link{font-size:11px}
+@media(max-width:840px){.cq-heading-row{align-items:start}.cq-foot{align-items:start;flex-direction:column;gap:10px}}
+@media(max-width:610px){.cq-heading-row{flex-direction:column;gap:15px;padding:20px}.cq-heading-copy h3{font-size:21px}.cq-score{border-left:0;padding-left:0}.cq-item summary{gap:9px;padding:14px}.cq-question span{font-size:11px}.cq-match{display:none}.cq-answer{padding:3px 16px 16px}.cq-foot{padding:15px}}

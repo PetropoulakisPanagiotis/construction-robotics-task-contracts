@@ -35,8 +35,9 @@ The public project/site name is **Construction Robotics Task Contracts**, matchi
 | Verification Rules / Policies / Issue Policies | `data/examples.js` → `verification` |
 | Resolution code examples / modes | `data/examples.js` → `resolution` and `assets/site.js` → `modeDescriptions` |
 | Offline mathematical-check YAML | `data/examples.js` → `validation_yaml` |
-| Project branding, hero description, abstract, authors, experimental results | `index.html` |
+| Project branding, hero description, abstract, authors, experimental results and CQ summary | `index.html` |
 | Colors, spacing, mobile layout | `assets/styles.css` |
+| CQ result exports | `data/competency_questions.json`, `data/competency_questions.csv` |
 | Figures | `assets/overview.svg` and `assets/spatial-grounding.png` |
 
 The homepage's primary button opens the interactive Python workbench in a new tab when `config.workbench_url` contains its deployed Render HTTPS URL. Until then, it says **Explore examples** and links to the existing on-page contract viewer (which is not the Python validator). Example:
@@ -50,6 +51,25 @@ Replace `YOUR-SERVICE` with the **actual** address shown in your Render dashboar
 The site automatically enables the paper/video links when non-empty valid HTTP(S) URLs are added. Empty values display **Coming soon** rather than dead links or a fabricated publication.
 
 Examples in the interactive viewer are deliberately **short excerpts**, not guaranteed to be valid standalone contract documents. The corresponding full example JSON files in `examples/` are copied from the accompanying contract library. Their null fields, revisions, and assumptions are not silently replaced. Example values are not proof of hardware limits or live robot capability.
+
+## Competency-question results (RQ1)
+
+The **Experiments & resources** section displays five competency questions (CQ1--CQ5)
+underneath the existing robot-video and E1--E4 evaluation grid. Each question shows its
+recorded expected-answer match and expands to a short observed result and limitation.
+
+- `data/competency_questions.json` is an unchanged copy of the generated CQ1--CQ5 report.
+- `data/competency_questions.csv` provides the original question list.
+- The static HTML summary in `index.html` mirrors the report and uses native
+  `<details>` elements, so it functions without JavaScript or a backend.
+- The source tests and their reproducibility instructions remain in
+  `experimental_evaluation/competency_questions/` in the contract library.
+
+The **5/5** result concerns predefined answers for illustrative contract instances,
+not physical execution, spatial registration, general model completeness, or
+plug-and-play new-robot compatibility. It is **not part of the 250 E1--E4 cases**.
+If a new evaluation changes the results, regenerate the two report files and
+update the displayed HTML accordingly.
 
 ## Project boundaries
 
@@ -72,6 +92,8 @@ assets/
   spatial-grounding.png
 data/
   examples.js
+  competency_questions.json
+  competency_questions.csv
 examples/
   ... copied example contracts and selected YAML configuration ...
 README.md

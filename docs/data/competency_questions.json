@@ -1,0 +1,197 @@
+{
+  "assessment": "CQ1-CQ5: RQ1 representational coverage",
+  "generated_at_utc": "2026-11-19T18:47:49.981316+00:00",
+  "dataset_sha256": "feb71961278d4ec093d247252049f54e575a6cde05ebaf6022a672c361ea4fa7",
+  "total": 5,
+  "matches_expected": 5,
+  "not_counted_in_e1_to_e4": true,
+  "runtime_admission": "NOT_ASSESSED",
+  "physical_evidence": "NOT_ASSESSED",
+  "questions": [
+    {
+      "id": "CQ1",
+      "question": "Can one shared Robot Profile schema express base-only, mobile-manipulator, and manipulator-only configurations?",
+      "source_files": [
+        "examples/robot_profiles/husky_base_01_profile.json",
+        "examples/robot_profiles/husky_01_profile.json",
+        "examples/robot_profiles/arm_demo_01_profile.json"
+      ],
+      "expected_answer": {
+        "arm_demo_01": [
+          "manipulator"
+        ],
+        "husky_01": [
+          "base",
+          "manipulator"
+        ],
+        "husky_base_01": [
+          "base"
+        ]
+      },
+      "observed_answer": {
+        "husky_base_01": [
+          "base"
+        ],
+        "husky_01": [
+          "base",
+          "manipulator"
+        ],
+        "arm_demo_01": [
+          "manipulator"
+        ]
+      },
+      "matches_expected": true,
+      "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"
+    },
+    {
+      "id": "CQ2",
+      "question": "Can declared navigation capability dependencies and sensor bindings be traced to a robot profile?",
+      "source_files": [
+        "experimental_evaluation/offline/E2_cross_contract/fixtures/profile.json",
+        "experimental_evaluation/offline/E2_cross_contract/fixtures/capabilities.json"
+      ],
+      "expected_answer": {
+        "robot_id": "husky_01",
+        "capability": "navigation",
+        "requires_capabilities": [
+          "localization"
+        ],
+        "bound_sensor_ids": [
+          "primary_lidar",
+          "secondary_lidar"
+        ],
+        "bindings_declared_in_profile": true,
+        "referenced_capabilities_present": true,
+        "profile_revision_matches": true
+      },
+      "observed_answer": {
+        "robot_id": "husky_01",
+        "capability": "navigation",
+        "requires_capabilities": [
+          "localization"
+        ],
+        "bound_sensor_ids": [
+          "primary_lidar",
+          "secondary_lidar"
+        ],
+        "bindings_declared_in_profile": true,
+        "referenced_capabilities_present": true,
+        "profile_revision_matches": true
+      },
+      "matches_expected": true,
+      "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"
+    },
+    {
+      "id": "CQ3",
+      "question": "Can a navigation goal be connected to a semantic zone and an explicitly revisioned environment-map asset?",
+      "source_files": [
+        "examples/tasks/navigation.example.json",
+        "experimental_evaluation/offline/E2_cross_contract/fixtures/zones.json",
+        "examples/environment_resources/env_lab.json"
+      ],
+      "expected_answer": {
+        "task_id": "nav_demo_001",
+        "zone_ref": "MATERIAL_ZONE_W12",
+        "resource_id": "ENV_LAB",
+        "resource_revision": 1,
+        "asset_id": "occupancy_2d",
+        "frame_id": "lab_f0_map",
+        "declared_references_match": true,
+        "registration_verified": false
+      },
+      "observed_answer": {
+        "task_id": "nav_demo_001",
+        "zone_ref": "MATERIAL_ZONE_W12",
+        "resource_id": "ENV_LAB",
+        "resource_revision": 1,
+        "asset_id": "occupancy_2d",
+        "frame_id": "lab_f0_map",
+        "declared_references_match": true,
+        "registration_verified": false
+      },
+      "matches_expected": true,
+      "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"
+    },
+    {
+      "id": "CQ4",
+      "question": "Can navigation, inspection, and transport tasks express distinct requirements using the same versioned task schema?",
+      "source_files": [
+        "examples/tasks/navigation.example.json",
+        "examples/tasks/inspection.example.json",
+        "examples/tasks/transport.example.json"
+      ],
+      "expected_answer": {
+        "navigation": [
+          "goal_pose",
+          "goal_zone_ref"
+        ],
+        "inspection": [
+          "acquisition",
+          "analysis_requests",
+          "target_zone_ref"
+        ],
+        "transport": [
+          "destination",
+          "payload",
+          "source"
+        ]
+      },
+      "observed_answer": {
+        "navigation": [
+          "goal_pose",
+          "goal_zone_ref"
+        ],
+        "inspection": [
+          "acquisition",
+          "analysis_requests",
+          "target_zone_ref"
+        ],
+        "transport": [
+          "destination",
+          "payload",
+          "source"
+        ]
+      },
+      "matches_expected": true,
+      "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"
+    },
+    {
+      "id": "CQ5",
+      "question": "Can a transport task reference load-unit-specific delivery checks and an explicit completion gate?",
+      "source_files": [
+        "examples/tasks/transport.example.json",
+        "examples/verification_policies/policy.transport.example.json"
+      ],
+      "expected_answer": {
+        "task_type": "transport",
+        "load_unit_id": "bricks_unit_01",
+        "policy_identity_matches": true,
+        "delivery_check_ids": [
+          "destination_handover",
+          "payload_absent_from_carrier_after_unloading",
+          "payload_at_destination"
+        ],
+        "completion_gate": "task_completion",
+        "completion_rule": "ALL_MANDATORY_ACCEPTED",
+        "delivery_requirements_in_completion_gate": true,
+        "execution_evidence_assessed": false
+      },
+      "observed_answer": {
+        "task_type": "transport",
+        "load_unit_id": "bricks_unit_01",
+        "policy_identity_matches": true,
+        "delivery_check_ids": [
+          "destination_handover",
+          "payload_absent_from_carrier_after_unloading",
+          "payload_at_destination"
+        ],
+        "completion_gate": "task_completion",
+        "completion_rule": "ALL_MANDATORY_ACCEPTED",
+        "delivery_requirements_in_completion_gate": true,
+        "execution_evidence_assessed": false
+      },
+      "matches_expected": true,
+      "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"
+    }
+  ]
+}

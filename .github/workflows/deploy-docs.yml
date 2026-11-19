@@ -13,14 +13,12 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  upload:
+    name: Prepare and upload website
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout without submodules
@@ -28,15 +26,31 @@ jobs:
         with:
           submodules: false
 
-      - name: Configure GitHub Pages
+      - name: Verify website exists
+        run: |
+          test -f docs/index.html
+          echo "Website found"
+          ls -la docs/
+
+      - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload documentation
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./docs
 
-      - name: Deploy
+  deploy:
+    name: Deploy website
+    needs: upload
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
 

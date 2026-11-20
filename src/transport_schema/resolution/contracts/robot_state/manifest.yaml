@@ -66,3 +66,17 @@ reviewed_inputs:
   power.sources[].supply_type: Profile supplies the expected source category; producer reports actual type.
   power.sources[].status: Real source must report state; UNKNOWN is not healthy.
   power.sources[].observed_at: Original source timestamp; cannot be inferred from snapshot time.
+  subsystems.cranes[].crane_id: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.cranes[].joints[].joint_name: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.cranes[].joints[].position: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.cranes[].joints[].velocity: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.cranes[].control_state: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].hook_occupancy: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].joint_state_status: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].joints: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].joints[].joint_type: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].joints[].position_unit: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].joints[].velocity_unit: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].load_swing_status: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].motion_state: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.cranes[].observed_at: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.

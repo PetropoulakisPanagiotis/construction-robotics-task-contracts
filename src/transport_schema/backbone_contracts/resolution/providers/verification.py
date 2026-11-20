@@ -16,6 +16,7 @@ TASK_CAPABILITY = {
     'inspection': 'inspection',
     'manipulation': 'manipulation',
     'grasping': 'grasping',
+    'lifting': 'lifting',
 }
 
 
@@ -86,7 +87,8 @@ def enabled_rules(rule: dict) -> dict[str, dict[str, dict]]:
     return {
         phase: {name: config for name, config in rule[phase]['rules'].items()
                 if config['enabled']}
-        for phase in ('loading', 'delivery', 'completion') if phase in rule
+        for phase in ('loading', 'delivery', 'completion', 'pre_lift', 'attachment',
+                      'transfer', 'placement', 'release') if phase in rule
     }
 
 

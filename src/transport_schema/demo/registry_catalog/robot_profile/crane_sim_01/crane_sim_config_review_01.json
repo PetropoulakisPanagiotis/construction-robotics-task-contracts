@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.13",
+  "profile_revision": "crane_sim_config_review_01",
+  "robot_id": "crane_sim_01",
+  "identity": {
+    "robot_type": "tower_crane",
+    "manufacturer": null,
+    "model": "labcrane_v2_without_swings (simulation model)",
+    "physical_properties": {
+      "total_system_mass_kg": null,
+      "overall_dimensions_m": {
+        "length": null,
+        "width": null,
+        "height": null
+      }
+    }
+  },
+  "subsystems": {
+    "crane": {
+      "type": "tower_crane",
+      "crane_id": "crane_subsystem_01",
+      "model_kind": "three_actuated_axes_without_explicit_swing_joints",
+      "frames": {
+        "base_frame_id": "base_link",
+        "hook_frame_id": "hook_link"
+      },
+      "joint_definitions": [
+        {
+          "joint_name": "slewing_joint",
+          "joint_type": "REVOLUTE",
+          "role": "slewing",
+          "actuation": "ACTUATED",
+          "command_interface": "position",
+          "position_unit": "RAD"
+        },
+        {
+          "joint_name": "trolley_joint",
+          "joint_type": "PRISMATIC",
+          "role": "trolley_travel",
+          "actuation": "ACTUATED",
+          "command_interface": "position",
+          "position_unit": "M"
+        },
+        {
+          "joint_name": "hook_joint",
+          "joint_type": "PRISMATIC",
+          "role": "hoisting",
+          "actuation": "ACTUATED",
+          "command_interface": "position",
+          "position_unit": "M"
+        }
+      ],
+      "lifting_limits": {
+        "max_total_suspended_mass_kg": null,
+        "max_swing_angle_rad": null,
+        "max_hook_speed_mps": null
+      }
+    }
+  },
+  "sensors": [],
+  "compute_systems": [],
+  "artifacts": [
+    {
+      "kind": "capability_profile",
+      "uri": "assets/capabilities/capabilities.json",
+      "revision": "crane_cap_review_01"
+    }
+  ],
+  "attachments": {
+    "hook_01": {
+      "attachment_id": "hook_01",
+      "type": "lifting_hook",
+      "roles": [
+        "load_attachment_interface"
+      ],
+      "mount": {
+        "parent_ref": "crane_subsystem_01"
+      },
+      "frames": {
+        "attachment_frame_id": "hook_link"
+      },
+      "payload_limits": {
+        "max_suspended_mass_kg": null
+      }
+    }
+  }
+}

@@ -94,6 +94,17 @@
         "payload_secured",
         "payload_absent_from_carrier_after_unloading"
       ]
+    },
+    "lifting": {
+      "type": "string",
+      "enum": [
+        "load_identity",
+        "mass_and_capacity_compatible",
+        "rigging_confirmed",
+        "transfer_within_limits",
+        "load_at_destination",
+        "load_supported_and_released"
+      ]
     }
   }
 }

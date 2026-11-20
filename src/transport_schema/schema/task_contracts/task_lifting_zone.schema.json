@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_contracts/task_lifting_zone.schema.json",
+  "title": "Load pickup/placement zone, not a navigation arrival goal",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "zone_ref": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "load_pose": {
+      "$ref": "task_pose.schema.json"
+    }
+  },
+  "required": [
+    "zone_ref"
+  ]
+}

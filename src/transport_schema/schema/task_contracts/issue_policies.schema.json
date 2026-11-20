@@ -64,7 +64,8 @@
               "enum": [
                 "navigation",
                 "transport",
-                "inspection"
+                "inspection",
+                "lifting"
               ]
             }
           }

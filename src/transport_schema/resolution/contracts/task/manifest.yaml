@@ -178,3 +178,50 @@ reviewed_inputs:
     contract producer, never synthesize.
   analysis_requests[].verification_rule_id: Producer-owned input; supply from the
     authoritative contract producer, never synthesize.
+  lifting.crane_ref: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  lifting.lifting_interface_ref: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  lifting.motion_target: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  lifting.motion_target.pose.frame_id: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  lifting.motion_target.joint.joint_name: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  lifting.motion_target.joints[].joint_name: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  payload.total_mass_kg: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  destination.load_pose.frame_id: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.orientation: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.orientation.w: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.orientation.x: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.orientation.y: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.orientation.z: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.position: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.position.x: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.position.y: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  destination.load_pose.position.z: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.joint: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.joint.position: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.joint.position_unit: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.joints: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.joints[].position: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.joints[].position_unit: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.orientation: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.orientation.w: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.orientation.x: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.orientation.y: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.orientation.z: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.position: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.position.x: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.position.y: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.pose.position.z: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.motion_target.target_type: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.required_capability: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  lifting.rigging_confirmation_required: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.frame_id: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.orientation: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.orientation.w: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.orientation.x: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.orientation.y: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.orientation.z: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.position: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.position.x: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.position.y: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  source.load_pose.position.z: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.

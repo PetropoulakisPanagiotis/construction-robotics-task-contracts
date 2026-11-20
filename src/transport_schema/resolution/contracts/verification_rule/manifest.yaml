@@ -73,3 +73,25 @@ reviewed_inputs:
     from its authoritative contract producer (no synthetic value).
   loading.rules.cosmetic_condition.enabled: Source-owned conditional verification data; request authoritative input, do not synthesize.
   loading.rules.cosmetic_condition.expected: Source-owned conditional verification data; request authoritative input, do not synthesize.
+  attachment: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  attachment.rules: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  attachment.rules.rigging_confirmed: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  attachment.rules.rigging_confirmed.enabled: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  placement: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  placement.rules: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  placement.rules.load_at_destination: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  placement.rules.load_at_destination.enabled: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  pre_lift: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  pre_lift.rules: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  pre_lift.rules.load_identity: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  pre_lift.rules.load_identity.enabled: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  pre_lift.rules.mass_and_capacity_compatible: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  pre_lift.rules.mass_and_capacity_compatible.enabled: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  release: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  release.rules: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  release.rules.load_supported_and_released: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  release.rules.load_supported_and_released.enabled: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  transfer: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  transfer.rules: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  transfer.rules.transfer_within_limits: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  transfer.rules.transfer_within_limits.enabled: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.

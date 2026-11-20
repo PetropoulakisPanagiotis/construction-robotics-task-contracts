@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.13",
+  "robot_id": "crane_sim_01",
+  "profile_revision": "crane_sim_config_review_01",
+  "sequence": 1,
+  "timestamp": "2026-11-20T09:00:00Z",
+  "operational_state": "UNKNOWN",
+  "status_message": "Illustrative contract only; not measured physical crane telemetry.",
+  "subsystems": {
+    "cranes": [
+      {
+        "crane_id": "crane_subsystem_01",
+        "motion_state": "UNKNOWN",
+        "joint_state_status": "UNKNOWN",
+        "control_state": "UNKNOWN",
+        "hook_occupancy": "UNKNOWN",
+        "attached_load_unit_id": null,
+        "load_swing_status": "UNKNOWN"
+      }
+    ]
+  },
+  "faults": {
+    "status": "UNKNOWN"
+  }
+}

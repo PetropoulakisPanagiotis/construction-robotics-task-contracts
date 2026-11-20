@@ -29,6 +29,11 @@ class RobotProfile(SchemaContract):
         return self.require_value('subsystems')
 
     @property
+    def crane(self) -> dict[str, Any] | None:
+        """Declared crane subsystem, when present; not a runtime capability proof."""
+        return self.subsystems.get('crane')
+
+    @property
     def sensors(self) -> list[dict[str, Any]]:
         return self.require_value('sensors')
 

@@ -128,6 +128,13 @@ class TaskOutcomeEvaluator:
         if not contract.valid:
             result['outcome'] = 'CONTRACT_INCONSISTENT'
             return result
+        if task['task_type'] == 'lifting':
+            # Lifting-specific live evidence comparison/receipt authorization is not
+            # implemented by the existing ground-transport evaluator. Fail closed.
+            result['verification']['problems'] = [
+                'Lifting execution verification requires a dedicated trusted-evidence evaluator'
+            ]
+            return result
         adapted, adaptation_problems = EvidenceRecordAdapter().adapt(
             evidence_records, evidence_bindings, task=task, execution_id=execution_id,
             started_at=started_at, evaluated_at=evaluated_at)

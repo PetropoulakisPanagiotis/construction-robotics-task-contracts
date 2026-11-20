@@ -48,7 +48,13 @@
         "navigating",
         "loading",
         "unloading",
-        "acquiring_data"
+        "acquiring_data",
+        "preparing_lift",
+        "awaiting_attachment",
+        "hoisting",
+        "transferring",
+        "placing",
+        "awaiting_release"
       ]
     },
     "stage_state": {

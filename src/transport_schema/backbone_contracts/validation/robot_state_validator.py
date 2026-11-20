@@ -109,6 +109,13 @@ class RobotStateProfileContext:
                        'Joint definitions must belong to declared manipulators',
                        'manipulator_joints', True)
 
+        crane_joint_entries = value.get('crane_joints', [])
+        crane_ids = [item['crane_id'] for item in crane_joint_entries]
+        if len(crane_ids) != len(set(crane_ids)) or not set(crane_ids).issubset(
+                set(value['subsystems'].get('cranes', []))):
+            report.add('context', Severity.ERROR.value, 'PROFILE.CRANE_JOINT_INVENTORY',
+                       'Crane joint definitions must belong to unique declared cranes',
+                       'crane_joints', True)
         if not report.valid:
             raise ContractValidationError(report)
 
@@ -132,6 +139,7 @@ class RobotStateProfileContext:
 
         subsystems = profile['subsystems']
         manipulator = subsystems.get('manipulator')
+        crane = subsystems.get('crane')
         grippers = [attachment_id for attachment_id, attachment in profile['attachments'].items()
                     if attachment['type'] == 'parallel_gripper' and
                     'end_effector' in attachment['roles']]
@@ -141,7 +149,7 @@ class RobotStateProfileContext:
                    [{'power_id': source['source_id'], 'supply_type': 'EXTERNAL'}
                     for source in power.get('external_power_sources', [])])
         data: dict[str, Any] = {
-            'context_version': '1.2',
+            'context_version': '1.3' if crane else '1.2',
             'kind': 'ROBOT_STATE_PROFILE_CONTEXT',
             'robot_id': profile['robot_id'],
             'profile_revision': profile['profile_revision'],
@@ -152,6 +160,12 @@ class RobotStateProfileContext:
             },
             'dynamic_mounts': [],
         }
+        if crane:
+            data['subsystems']['cranes'] = [crane['crane_id']]
+            data['crane_joints'] = [{
+                'crane_id': crane['crane_id'],
+                'joint_definitions': deepcopy(crane['joint_definitions']),
+            }]
         if sources:
             data['power_sources'] = sources
         if power.get('supply_connections'):
@@ -284,6 +298,7 @@ class RobotStateValidator:
         self._check_subsystem_identifiers(state, report)
 
         self._check_manipulator_joints(state, context, report)
+        self._check_crane_joints(state, context, report)
         self._check_mobile_base(state, context, report)
         # Additional approved YAML bindings run only after structural validation. #
         self.mathematical_checks.run_extensions(
@@ -337,6 +352,13 @@ class RobotStateValidator:
                 self._issue(report, 'context', Severity.ERROR.value, 'STATE.SUBSYSTEM_APPLICABILITY',
                             f'manipulators: expected {sorted(expected)}, received {sorted(actual)}',
                             'subsystems.manipulators', True)
+
+            crane_ids = {item['crane_id'] for item in subs.get('cranes', [])}
+            declared_cranes = set(want.get('cranes', []))
+            if crane_ids != declared_cranes:
+                self._issue(report, 'context', Severity.ERROR.value, 'STATE.CRANE_APPLICABILITY',
+                            f'cranes: expected {sorted(declared_cranes)}, received {sorted(crane_ids)}',
+                            'subsystems.cranes', True)
 
     def _check_power(self, state: Mapping[str, Any], context: StateContext,
                      report: ValidationReport) -> None:
@@ -467,7 +489,8 @@ class RobotStateValidator:
         Reject duplicate manipulator and gripper IDs in state arrays.
         """
         subs = state['subsystems']
-        for key, itemkey in (('manipulators', 'manipulator_id'), ('grippers', 'gripper_id')):
+        for key, itemkey in (('manipulators', 'manipulator_id'), ('grippers', 'gripper_id'),
+                             ('cranes', 'crane_id')):
             vals = [x[itemkey] for x in subs.get(key, [])]
             if len(set(vals)) != len(vals):
                 self._issue(report, 'semantic', Severity.ERROR.value, 'STATE.DUPLICATE_SUBSYSTEM_ID',
@@ -533,6 +556,40 @@ class RobotStateValidator:
                     self._issue(report, 'semantic', Severity.ERROR.value, 'STATE.STOPPED_JOINT_MOVING',
                                 'Manipulator STOPPED conflicts with reported joint speed',
                                 'subsystems.manipulators', True)
+
+    def _check_crane_joints(self, state: Mapping[str, Any], context: StateContext,
+                            report: ValidationReport) -> None:
+        """Check recorded crane joints against their declared physical types."""
+        declared = {}
+        if context.profile is not None:
+            declared = {entry['crane_id']: {joint['joint_name']: joint for joint in entry['joint_definitions']}
+                        for entry in context.profile.data.get('crane_joints', [])}
+        for crane in state['subsystems'].get('cranes', []):
+            path = f'subsystems.cranes.{crane["crane_id"]}.joints'
+            entries = crane.get('joints', [])
+            names = [joint['joint_name'] for joint in entries]
+            if len(names) != len(set(names)):
+                self._issue(report, 'semantic', Severity.ERROR.value, 'STATE.DUPLICATE_CRANE_JOINT',
+                            'Duplicate crane joint observation', path, True)
+            expected = declared.get(crane['crane_id'])
+            if expected is not None:
+                for joint in entries:
+                    definition = expected.get(joint['joint_name'])
+                    if definition is None or definition['joint_type'] != joint['joint_type']:
+                        self._issue(report, 'context', Severity.ERROR.value, 'STATE.CRANE_JOINT_MISMATCH',
+                                    f'Undeclared or mismatched crane joint {joint["joint_name"]}', path, True)
+                if context.require_complete_joint_positions:
+                    if (crane['joint_state_status'] != 'KNOWN' or set(names) != set(expected) or
+                            any('position' not in joint for joint in entries)):
+                        self._issue(report, 'runtime', Severity.UNKNOWN.value, 'STATE.CRANE_JOINT_COVERAGE',
+                                    'Complete crane joint positions required but unavailable', path, True)
+            if crane['motion_state'] == 'STOPPED' and crane['joint_state_status'] == 'KNOWN':
+                limits = {'M_PER_S': context.stopped_joint_linear_tolerance_mps,
+                          'RAD_PER_S': context.stopped_joint_angular_tolerance_radps}
+                if any(abs(joint['velocity']) > limits[joint['velocity_unit']]
+                       for joint in entries if 'velocity' in joint):
+                    self._issue(report, 'semantic', Severity.ERROR.value, 'STATE.STOPPED_CRANE_MOVING',
+                                'Crane STOPPED conflicts with measured joint speed', path, True)
 
     def _check_mobile_base(self, state: Mapping[str, Any], context: StateContext,
                            report: ValidationReport) -> None:
@@ -605,7 +662,7 @@ class RobotStateValidator:
         if base:
             controllers.append(base['control_state'])
             motion.append(base['motion_state'])
-        for name in ('manipulators', 'grippers'):
+        for name in ('manipulators', 'grippers', 'cranes'):
             for subsystem in subs.get(name, []):
                 controllers.append(subsystem['control_state'])
                 if 'motion_state' in subsystem:
@@ -699,9 +756,9 @@ class RobotStateValidator:
                 self._check_observation_timestamp(base['velocity'],
                                                   'subsystems.mobile_base.velocity', context, timestamp, report)
 
-        for key in ('manipulators', 'grippers'):
+        for key in ('manipulators', 'grippers', 'cranes'):
             for idx, entry in enumerate(subs.get(key, [])):
-                status = entry.get('joint_state_status' if key == 'manipulators' else 'state')
+                status = entry.get('joint_state_status' if key in ('manipulators', 'cranes') else 'state')
                 if status != 'UNKNOWN' or 'observed_at' in entry:
                     self._check_observation_timestamp(entry, f'subsystems.{key}.{idx}',
                                                       context, timestamp, report)

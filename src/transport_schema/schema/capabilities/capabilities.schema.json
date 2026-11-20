@@ -5,7 +5,10 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "1.11"
+      "enum": [
+        "1.11",
+        "1.12"
+      ]
     },
     "robot_id": {
       "type": "string",
@@ -48,6 +51,9 @@
         },
         "payload_assessment": {
           "$ref": "payload_assessment.schema.json"
+        },
+        "lifting": {
+          "$ref": "lifting.schema.json"
         }
       },
       "required": [],

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "verification_rule_id": "lifting_rule_review_01",
+  "task_type": "lifting",
+  "description": "Illustrative mandatory lifting checks; enabled is not PASS; external evidence required.",
+  "pre_lift": {
+    "rules": {
+      "load_identity": {
+        "enabled": true
+      },
+      "mass_and_capacity_compatible": {
+        "enabled": true
+      }
+    }
+  },
+  "attachment": {
+    "rules": {
+      "rigging_confirmed": {
+        "enabled": true
+      }
+    }
+  },
+  "transfer": {
+    "rules": {
+      "transfer_within_limits": {
+        "enabled": true
+      }
+    }
+  },
+  "placement": {
+    "rules": {
+      "load_at_destination": {
+        "enabled": true
+      }
+    }
+  },
+  "release": {
+    "rules": {
+      "load_supported_and_released": {
+        "enabled": true
+      }
+    }
+  }
+}

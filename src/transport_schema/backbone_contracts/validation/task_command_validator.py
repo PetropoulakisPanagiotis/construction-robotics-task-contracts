@@ -99,6 +99,10 @@ class TaskCommandValidator:
         elif power and power['status'] == 'DEGRADED':
             add('COMMAND.POWER_DEGRADED', 'Power is degraded; check task feasibility')
 
+        if starts and task['task_type'] == 'lifting':
+            add('COMMAND.LIFTING_RUNTIME_ADMISSION_REQUIRED',
+                'Lifting requires separately verified crane-local admission and execution control',
+                review=True)
         base = state['subsystems'].get('mobile_base')
         requires_base = task['task_type'] in ('navigation', 'transport')
         if requires_base and starts and not base:

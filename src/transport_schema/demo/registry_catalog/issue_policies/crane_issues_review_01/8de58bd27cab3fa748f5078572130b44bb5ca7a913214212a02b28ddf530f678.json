@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "policy_set_id": "crane_issues_review_01",
+  "policies": [
+    {
+      "issue_code": "LIFT_ATTACHMENT_UNCONFIRMED",
+      "severity": "requires_human",
+      "response": "hold_for_human",
+      "timeout_s": 120,
+      "authorized_actor_ids": [
+        "rigging_operator_01"
+      ],
+      "applies_to_task_types": [
+        "lifting"
+      ]
+    },
+    {
+      "issue_code": "LIFT_LIMIT_UNKNOWN",
+      "severity": "critical",
+      "response": "safe_stop",
+      "applies_to_task_types": [
+        "lifting"
+      ]
+    },
+    {
+      "issue_code": "CRANE_CONTROLLER_FAULT",
+      "severity": "critical",
+      "response": "safe_stop",
+      "applies_to_task_types": [
+        "lifting"
+      ]
+    }
+  ]
+}

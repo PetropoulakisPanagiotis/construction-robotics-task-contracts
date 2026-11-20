@@ -24,6 +24,11 @@ class Task(SchemaContract):
         return self.require_value('task_type')
 
     @property
+    def lifting(self) -> dict | None:
+        """Optional lifting intent; motion planning remains robot-local."""
+        return self.get_value('lifting')
+
+    @property
     def verification_policy_ref(self) -> dict | None:
         return self.get_value('verification_policy_ref')
 

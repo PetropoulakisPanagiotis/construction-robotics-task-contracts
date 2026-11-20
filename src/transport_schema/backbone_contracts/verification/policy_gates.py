@@ -27,9 +27,9 @@ class VerificationGateEvaluator:
                  authorized_review_actors: frozenset[str] = frozenset(),
                  checkpoint_times: Mapping[str, str] | None = None) -> dict[str, Any]:
         """Trust sets must come from external ingestion/authentication, not submitted JSON."""
-        if policy.get('schema_version') != '1.3' or not self.schemas.check(
+        if policy.get('schema_version') not in ('1.3', '1.4') or not self.schemas.check(
                 policy, 'verification_policy.schema.json').valid:
-            raise ValueError('Validated revision 1.3 verification policy required')
+            raise ValueError('Validated verification policy revision required')
         if not VerificationPolicyValidator(self.schemas).check(policy, task, rules=rules).valid:
             raise ValueError('Inconsistent verification policy, enabled checks or gate coverage')
         if task.get('verification_policy_ref') != {

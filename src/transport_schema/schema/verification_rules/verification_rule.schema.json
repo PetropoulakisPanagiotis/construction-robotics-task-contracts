@@ -17,6 +17,9 @@
     },
     {
       "$ref": "grasping_verification_rule.schema.json"
+    },
+    {
+      "$ref": "lifting_verification_rule.schema.json"
     }
   ]
 }

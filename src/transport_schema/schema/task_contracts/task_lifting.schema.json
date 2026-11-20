@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_contracts/task_lifting.schema.json",
+  "title": "High-level lifting intent, not planned trajectories",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "required_capability": {
+      "const": "lifting"
+    },
+    "crane_ref": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "lifting_interface_ref": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "motion_target": {
+      "$ref": "task_lifting_motion_target.schema.json"
+    },
+    "rigging_confirmation_required": {
+      "const": true
+    },
+    "motion_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clearance_margin_m": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maximum_swing_angle_rad": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "required_capability",
+    "crane_ref",
+    "lifting_interface_ref",
+    "motion_target",
+    "rigging_confirmation_required"
+  ]
+}

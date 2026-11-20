@@ -11,6 +11,9 @@
     },
     {
       "$ref": "profile_gripper.schema.json"
+    },
+    {
+      "$ref": "lifting_hook.schema.json"
     }
   ]
 }

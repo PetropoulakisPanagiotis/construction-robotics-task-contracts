@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "robot_id": "crane_sim_01",
+  "profile_revision": "crane_sim_config_review_01",
+  "revision": "ctx_crane_demo_01",
+  "allowed_room_refs": [
+    "LAB_ROOM"
+  ],
+  "authorized_zone_refs": [
+    "MATERIAL_ZONE_00",
+    "MATERIAL_ZONE_W12"
+  ]
+}

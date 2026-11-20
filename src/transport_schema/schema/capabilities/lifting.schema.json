@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capabilities/lifting.schema.json",
+  "title": "Declared lifting capability, not proof of load rating or safe motion",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires_capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "crane_ref": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "lifting_interface_ref": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "supported_operations": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "slewing",
+          "trolley_travel",
+          "hoisting",
+          "lowering"
+        ]
+      }
+    },
+    "supported_motion_modes": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "cartesian_load_pose",
+          "cartesian_hook_pose",
+          "joint_position",
+          "joint_positions"
+        ]
+      }
+    },
+    "load_handling_modes": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "human_assisted",
+          "autonomous"
+        ]
+      }
+    },
+    "max_suspended_mass_kg": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verification_support": {
+      "allOf": [
+        {
+          "$ref": "../common/verification_support.schema.json"
+        },
+        {
+          "properties": {
+            "evidence_providers": {
+              "items": {
+                "properties": {
+                  "supported_checks": {
+                    "items": {
+                      "$ref": "../common/check_ids.schema.json#/$defs/lifting"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "description",
+    "crane_ref",
+    "lifting_interface_ref",
+    "supported_operations",
+    "supported_motion_modes",
+    "load_handling_modes",
+    "max_suspended_mass_kg"
+  ]
+}

@@ -172,6 +172,83 @@ window.TASK_CONTRACTS_DATA = {
       "filename": "navigation.evidence_record.example.json",
       "path": "examples/feedback/navigation.evidence_record.example.json",
       "code": "{\n  \"event_id\": \"pose_at_navigation_arrival_01\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"execution_id\": \"exec_navigation_001\",\n  \"captured_at\": \"2026-10-29T17:02:29Z\",\n  \"event_type\": \"pose\",\n  \"pose\": {\n    \"frame_id\": \"lab_f0_map\",\n    \"position\": {\n      \"x\": 8.4,\n      \"y\": 0,\n      \"z\": 0\n    },\n    \"orientation\": {\n      \"x\": 0,\n      \"y\": 0,\n      \"z\": 0,\n      \"w\": 1\n    }\n  }\n}"
+    },
+    {
+      "id": "profile_crane",
+      "group": "robot",
+      "title": "Robot Profile · tower crane",
+      "kicker": "CRANE PROFILE",
+      "description": "Three declared position-command axes; unknown load limits; no trajectory interface.",
+      "tag": "Crane",
+      "filename": "crane_sim_01_profile.json",
+      "path": "examples/robot_profiles/crane_sim_01_profile.json",
+      "code": "{\n  \"schema_version\": \"1.13\",\n  \"robot_id\": \"crane_sim_01\",\n  \"subsystems\": {\n    \"crane\": {\n      \"type\": \"tower_crane\",\n      \"crane_id\": \"crane_subsystem_01\",\n      \"model_kind\": \"three_actuated_axes_without_explicit_swing_joints\",\n      \"frames\": {\n        \"base_frame_id\": \"base_link\",\n        \"hook_frame_id\": \"hook_link\"\n      },\n      \"joint_definitions\": [\n        {\n          \"joint_name\": \"slewing_joint\",\n          \"joint_type\": \"REVOLUTE\",\n          \"role\": \"slewing\",\n          \"actuation\": \"ACTUATED\",\n          \"command_interface\": \"position\",\n          \"position_unit\": \"RAD\"\n        },\n        {\n          \"joint_name\": \"trolley_joint\",\n          \"joint_type\": \"PRISMATIC\",\n          \"role\": \"trolley_travel\",\n          \"actuation\": \"ACTUATED\",\n          \"command_interface\": \"position\",\n          \"position_unit\": \"M\"\n        },\n        {\n          \"joint_name\": \"hook_joint\",\n          \"joint_type\": \"PRISMATIC\",\n          \"role\": \"hoisting\",\n          \"actuation\": \"ACTUATED\",\n          \"command_interface\": \"position\",\n          \"position_unit\": \"M\"\n        }\n      ],\n      \"lifting_limits\": {\n        \"max_total_suspended_mass_kg\": null,\n        \"max_swing_angle_rad\": null,\n        \"max_hook_speed_mps\": null\n      }\n    }\n  }\n}"
+    },
+    {
+      "id": "capability_lifting",
+      "group": "robot",
+      "title": "Robot Capabilities · lifting",
+      "kicker": "LIFTING CAPABILITY",
+      "description": "Only verified motion modes may be advertised. Example declares joint-position intent; Cartesian capability remains unverified.",
+      "tag": "Lifting",
+      "filename": "crane_sim_01_capabilities.json",
+      "path": "examples/capabilities/crane_sim_01_capabilities.json",
+      "code": "{\n  \"schema_version\": \"1.12\",\n  \"robot_id\": \"crane_sim_01\",\n  \"capability_profiles\": {\n    \"lifting\": {\n      \"description\": \"Illustrative lifting capability for a crane with three position-command interfaces; neither autonomous pickup nor a pose planner is verified.\",\n      \"crane_ref\": \"crane_subsystem_01\",\n      \"lifting_interface_ref\": \"hook_01\",\n      \"supported_operations\": [\n        \"slewing\",\n        \"trolley_travel\",\n        \"hoisting\",\n        \"lowering\"\n      ],\n      \"supported_motion_modes\": [\n        \"joint_position\",\n        \"joint_positions\"\n      ],\n      \"load_handling_modes\": [\n        \"human_assisted\"\n      ],\n      \"max_suspended_mass_kg\": null,\n      \"verification_support\": {\n        \"evidence_providers\": [\n          {\n            \"provider_id\": \"lift_operator_review\",\n            \"method\": \"human_attestation\",\n            \"description\": \"Proposed human verification source; external actor authorization and trusted evidence required.\",\n            \"supported_checks\": [\n              \"load_identity\",\n              \"mass_and_capacity_compatible\",\n              \"rigging_confirmed\",\n              \"load_at_destination\",\n              \"load_supported_and_released\"\n            ]\n          },\n          {\n            \"provider_id\": \"crane_motion_assessment\",\n            \"method\": \"state_motion_check\",\n            \"description\": \"Candidate local crane state monitor only; not implemented in this package.\",\n            \"supported_checks\": [\n              \"transfer_within_limits\"\n            ]\n          }\n        ]\n      }\n    }\n  }\n}"
+    },
+    {
+      "id": "state_crane",
+      "group": "robot",
+      "title": "Robot State · crane",
+      "kicker": "CRANE STATE",
+      "description": "Crane-specific subsystem observations; missing telemetry remains UNKNOWN.",
+      "tag": "State",
+      "filename": "crane_sim_01_state.json",
+      "path": "examples/robot_states/crane_sim_01_state.json",
+      "code": "{\n  \"schema_version\": \"2.13\",\n  \"robot_id\": \"crane_sim_01\",\n  \"subsystems\": {\n    \"cranes\": [\n      {\n        \"crane_id\": \"crane_subsystem_01\",\n        \"motion_state\": \"UNKNOWN\",\n        \"joint_state_status\": \"UNKNOWN\",\n        \"control_state\": \"UNKNOWN\",\n        \"hook_occupancy\": \"UNKNOWN\",\n        \"attached_load_unit_id\": null,\n        \"load_swing_status\": \"UNKNOWN\"\n      }\n    ]\n  }\n}"
+    },
+    {
+      "id": "task_lifting_joints",
+      "group": "tasks",
+      "title": "Lifting · joint positions",
+      "kicker": "LIFTING TASK",
+      "description": "One lifting intent with joint-position goals; planning and actuator commands remain local.",
+      "tag": "Joint goal",
+      "filename": "lifting.joint_positions.example.json",
+      "path": "examples/tasks/lifting.joint_positions.example.json",
+      "code": "{\n  \"schema_version\": \"1.10\",\n  \"task_id\": \"lift_demo_001\",\n  \"task_revision\": 1,\n  \"task_type\": \"lifting\",\n  \"robot_id\": \"crane_sim_01\",\n  \"lifting\": {\n    \"required_capability\": \"lifting\",\n    \"crane_ref\": \"crane_subsystem_01\",\n    \"lifting_interface_ref\": \"hook_01\",\n    \"rigging_confirmation_required\": true,\n    \"motion_target\": {\n      \"target_type\": \"joint_positions\",\n      \"joints\": [\n        {\n          \"joint_name\": \"slewing_joint\",\n          \"position\": 0.523599,\n          \"position_unit\": \"RAD\"\n        },\n        {\n          \"joint_name\": \"trolley_joint\",\n          \"position\": 1.5,\n          \"position_unit\": \"M\"\n        },\n        {\n          \"joint_name\": \"hook_joint\",\n          \"position\": 0.6,\n          \"position_unit\": \"M\"\n        }\n      ]\n    },\n    \"motion_constraints\": {\n      \"clearance_margin_m\": null,\n      \"maximum_swing_angle_rad\": null\n    }\n  },\n  \"verification_policy_ref\": {\n    \"policy_id\": \"lifting_policy_review_01\",\n    \"policy_revision\": 1\n  }\n}"
+    },
+    {
+      "id": "task_lifting_single",
+      "group": "tasks",
+      "title": "Lifting · single joint",
+      "kicker": "LIFTING TASK",
+      "description": "Single joint-position target for a locally admitted crane execution request.",
+      "tag": "Single joint",
+      "filename": "lifting.single_joint.example.json",
+      "path": "examples/tasks/lifting.single_joint.example.json",
+      "code": "{\n  \"schema_version\": \"1.10\",\n  \"task_id\": \"lift_demo_single_joint_001\",\n  \"task_revision\": 1,\n  \"task_type\": \"lifting\",\n  \"robot_id\": \"crane_sim_01\",\n  \"lifting\": {\n    \"required_capability\": \"lifting\",\n    \"crane_ref\": \"crane_subsystem_01\",\n    \"lifting_interface_ref\": \"hook_01\",\n    \"rigging_confirmation_required\": true,\n    \"motion_target\": {\n      \"target_type\": \"joint_position\",\n      \"joint\": {\n        \"joint_name\": \"slewing_joint\",\n        \"position\": 0.4,\n        \"position_unit\": \"RAD\"\n      }\n    },\n    \"motion_constraints\": {\n      \"clearance_margin_m\": null,\n      \"maximum_swing_angle_rad\": null\n    }\n  },\n  \"verification_policy_ref\": {\n    \"policy_id\": \"lifting_policy_review_01\",\n    \"policy_revision\": 1\n  }\n}"
+    },
+    {
+      "id": "task_lifting_load_pose",
+      "group": "tasks",
+      "title": "Lifting · Cartesian load pose",
+      "kicker": "LIFTING TASK",
+      "description": "Target load pose; structural example only until frame registration and Cartesian planner capability are verified.",
+      "tag": "XYZ load",
+      "filename": "lifting.cartesian.example.json",
+      "path": "examples/tasks/lifting.cartesian.example.json",
+      "code": "{\n  \"schema_version\": \"1.10\",\n  \"task_id\": \"lift_demo_xyz_001\",\n  \"task_revision\": 1,\n  \"task_type\": \"lifting\",\n  \"robot_id\": \"crane_sim_01\",\n  \"lifting\": {\n    \"required_capability\": \"lifting\",\n    \"crane_ref\": \"crane_subsystem_01\",\n    \"lifting_interface_ref\": \"hook_01\",\n    \"rigging_confirmation_required\": true,\n    \"motion_target\": {\n      \"target_type\": \"cartesian_load_pose\",\n      \"pose\": {\n        \"frame_id\": \"unregistered_crane_example_frame\",\n        \"position\": {\n          \"x\": 3.0,\n          \"y\": 2.0,\n          \"z\": 0.2\n        },\n        \"orientation\": {\n          \"x\": 0.0,\n          \"y\": 0.0,\n          \"z\": 0.0,\n          \"w\": 1.0\n        }\n      }\n    },\n    \"motion_constraints\": {\n      \"clearance_margin_m\": null,\n      \"maximum_swing_angle_rad\": null\n    }\n  },\n  \"verification_policy_ref\": {\n    \"policy_id\": \"lifting_policy_review_01\",\n    \"policy_revision\": 1\n  }\n}"
+    },
+    {
+      "id": "task_lifting_hook_pose",
+      "group": "tasks",
+      "title": "Lifting · Cartesian hook pose",
+      "kicker": "LIFTING TASK",
+      "description": "Hook target in a registered frame, distinct from proof of load delivery.",
+      "tag": "XYZ hook",
+      "filename": "lifting.hook_pose.example.json",
+      "path": "examples/tasks/lifting.hook_pose.example.json",
+      "code": "{\n  \"schema_version\": \"1.10\",\n  \"task_id\": \"lift_demo_hook_pose_001\",\n  \"task_revision\": 1,\n  \"task_type\": \"lifting\",\n  \"robot_id\": \"crane_sim_01\",\n  \"lifting\": {\n    \"required_capability\": \"lifting\",\n    \"crane_ref\": \"crane_subsystem_01\",\n    \"lifting_interface_ref\": \"hook_01\",\n    \"rigging_confirmation_required\": true,\n    \"motion_target\": {\n      \"target_type\": \"cartesian_hook_pose\",\n      \"pose\": {\n        \"frame_id\": \"unregistered_crane_example_frame\",\n        \"position\": {\n          \"x\": 3.0,\n          \"y\": 2.0,\n          \"z\": 0.2\n        },\n        \"orientation\": {\n          \"x\": 0.0,\n          \"y\": 0.0,\n          \"z\": 0.0,\n          \"w\": 1.0\n        }\n      }\n    },\n    \"motion_constraints\": {\n      \"clearance_margin_m\": null,\n      \"maximum_swing_angle_rad\": null\n    }\n  },\n  \"verification_policy_ref\": {\n    \"policy_id\": \"lifting_policy_review_01\",\n    \"policy_revision\": 1\n  }\n}"
     }
   ],
   "verification": [
@@ -201,6 +278,24 @@ window.TASK_CONTRACTS_DATA = {
       "filename": "issue_policies.example.json",
       "path": "examples/issue_policies/issue_policies.example.json",
       "code": "{\n  \"schema_version\": \"1.0\",\n  \"policy_set_id\": \"issues_demo_001\",\n  \"policies\": [\n    {\n      \"issue_code\": \"NAV_BLOCKED\",\n      \"severity\": \"recoverable\",\n      \"response\": \"bounded_retry\",\n      \"max_retries\": 2,\n      \"timeout_s\": 60,\n      \"applies_to_task_types\": [\n        \"navigation\"\n      ]\n    },\n    {\n      \"issue_code\": \"PAYLOAD_UNCERTAIN\",\n      \"severity\": \"requires_human\",\n      \"response\": \"hold_for_human\",\n      \"timeout_s\": 120,\n      \"authorized_actor_ids\": [\n        \"operator_01\"\n      ],\n      \"applies_to_task_types\": [\n        \"transport\"\n      ]\n    },\n    {\n      \"issue_code\": \"LOCALIZATION_LOST\",\n      \"severity\": \"critical\",\n      \"response\": \"safe_stop\",\n      \"applies_to_task_types\": [\n        \"navigation\",\n        \"transport\"\n      ]\n    },\n    {\n      \"issue_code\": \"DATA_CAPTURE_DELAY\",\n      \"severity\": \"warning\",\n      \"response\": \"record\",\n      \"applies_to_task_types\": [\n        \"inspection\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "id": "crane_lifting_rule",
+      "title": "Lifting checks",
+      "label": "LIFTING RULE",
+      "description": "Lifting-phase rule definitions; unknown mass, attachment, placement or release are never verified.",
+      "filename": "lifting_example.json",
+      "path": "examples/verification_rules/lifting_example.json",
+      "code": "{\n  \"schema_version\": \"1.0\",\n  \"verification_rule_id\": \"lifting_rule_review_01\",\n  \"task_type\": \"lifting\",\n  \"description\": \"Illustrative mandatory lifting checks; enabled is not PASS; external evidence required.\",\n  \"pre_lift\": {\n    \"rules\": {\n      \"load_identity\": {\n        \"enabled\": true\n      },\n      \"mass_and_capacity_compatible\": {\n        \"enabled\": true\n      }\n    }\n  },\n  \"attachment\": {\n    \"rules\": {\n      \"rigging_confirmed\": {\n        \"enabled\": true\n      }\n    }\n  },\n  \"transfer\": {\n    \"rules\": {\n      \"transfer_within_limits\": {\n        \"enabled\": true\n      }\n    }\n  },\n  \"placement\": {\n    \"rules\": {\n      \"load_at_destination\": {\n        \"enabled\": true\n      }\n    }\n  },\n  \"release\": {\n    \"rules\": {\n      \"load_supported_and_released\": {\n        \"enabled\": true\n      }\n    }\n  }\n}"
+    },
+    {
+      "id": "crane_lifting_policy",
+      "title": "Lifting checkpoints & gates",
+      "label": "LIFTING POLICY",
+      "description": "Human attachment confirmation and independent evidence gates; not autonomous or tested crane execution.",
+      "filename": "lifting_example.json",
+      "path": "examples/verification_policies/lifting_example.json",
+      "code": "{\n  \"schema_version\": \"1.4\",\n  \"policy_id\": \"lifting_policy_review_01\",\n  \"policy_revision\": 1,\n  \"requirements\": [\n    {\n      \"requirement_id\": \"r1_identity\",\n      \"target\": {\n        \"kind\": \"lifting_phase\",\n        \"phase\": \"pre_lift\",\n        \"load_unit_id\": \"load_unit_01\",\n        \"check_id\": \"load_identity\"\n      },\n      \"checkpoint\": \"before_hoisting\",\n      \"required_verifiers\": [\n        {\n          \"type\": \"human\",\n          \"actor_id\": \"rigging_operator_01\"\n        }\n      ],\n      \"depends_on\": [],\n      \"handling\": {\n        \"level\": \"blocking\"\n      }\n    },\n    {\n      \"requirement_id\": \"r2_capacity\",\n      \"target\": {\n        \"kind\": \"lifting_phase\",\n        \"phase\": \"pre_lift\",\n        \"load_unit_id\": \"load_unit_01\",\n        \"check_id\": \"mass_and_capacity_compatible\"\n      },\n      \"checkpoint\": \"before_hoisting\",\n      \"required_verifiers\": [\n        {\n          \"type\": \"human\",\n          \"actor_id\": \"rigging_operator_01\"\n        }\n      ],\n      \"depends_on\": [\n        \"r1_identity\"\n      ],\n      \"handling\": {\n        \"level\": \"blocking\"\n      }\n    },\n    {\n      \"requirement_id\": \"r3_rigging\",\n      \"target\": {\n        \"kind\": \"lifting_phase\",\n        \"phase\": \"attachment\",\n        \"load_unit_id\": \"load_unit_01\",\n        \"check_id\": \"rigging_confirmed\"\n      },\n      \"checkpoint\": \"before_hoisting\",\n      \"required_verifiers\": [\n        {\n          \"type\": \"human\",\n          \"actor_id\": \"rigging_operator_01\"\n        }\n      ],\n      \"depends_on\": [\n        \"r2_capacity\"\n      ],\n      \"handling\": {\n        \"level\": \"blocking\"\n      }\n    },\n    {\n      \"requirement_id\": \"r4_transfer\",\n      \"target\": {\n        \"kind\": \"lifting_phase\",\n        \"phase\": \"transfer\",\n        \"load_unit_id\": \"load_unit_01\",\n        \"check_id\": \"transfer_within_limits\"\n      },\n      \"checkpoint\": \"before_placement\",\n      \"required_verifiers\": [\n        {\n          \"type\": \"robot\",\n          \"robot_id\": \"crane_sim_01\"\n        }\n      ],\n      \"depends_on\": [],\n      \"handling\": {\n        \"level\": \"blocking\"\n      }\n    },\n    {\n      \"requirement_id\": \"r5_placement\",\n      \"target\": {\n        \"kind\": \"lifting_phase\",\n        \"phase\": \"placement\",\n        \"load_unit_id\": \"load_unit_01\",\n        \"check_id\": \"load_at_destination\"\n      },\n      \"checkpoint\": \"task_completion\",\n      \"required_verifiers\": [\n        {\n          \"type\": \"human\",\n          \"actor_id\": \"rigging_operator_01\"\n        }\n      ],\n      \"depends_on\": [],\n      \"handling\": {\n        \"level\": \"blocking\"\n      }\n    },\n    {\n      \"requirement_id\": \"r6_release\",\n      \"target\": {\n        \"kind\": \"lifting_phase\",\n        \"phase\": \"release\",\n        \"load_unit_id\": \"load_unit_01\",\n        \"check_id\": \"load_supported_and_released\"\n      },\n      \"checkpoint\": \"task_completion\",\n      \"required_verifiers\": [\n        {\n          \"type\": \"human\",\n          \"actor_id\": \"rigging_operator_01\"\n        }\n      ],\n      \"depends_on\": [\n        \"r5_placement\"\n      ],\n      \"handling\": {\n        \"level\": \"blocking\"\n      }\n    }\n  ],\n  \"gates\": [\n    {\n      \"gate\": \"before_hoisting\",\n      \"requirements\": [\n        \"r1_identity\",\n        \"r2_capacity\",\n        \"r3_rigging\"\n      ],\n      \"completion\": \"ALL_MANDATORY_ACCEPTED\"\n    },\n    {\n      \"gate\": \"before_placement\",\n      \"requirements\": [\n        \"r4_transfer\"\n      ],\n      \"completion\": \"ALL_MANDATORY_ACCEPTED\"\n    },\n    {\n      \"gate\": \"task_completion\",\n      \"requirements\": [\n        \"r5_placement\",\n        \"r6_release\"\n      ],\n      \"completion\": \"ALL_MANDATORY_ACCEPTED\"\n    }\n  ]\n}"
     }
   ],
   "resolution": {

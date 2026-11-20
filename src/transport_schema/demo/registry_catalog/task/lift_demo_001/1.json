@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.10",
+  "task_id": "lift_demo_001",
+  "task_revision": 1,
+  "task_type": "lifting",
+  "robot_id": "crane_sim_01",
+  "issue_policy_set_id": "crane_issues_review_01",
+  "description": "Illustrative: move one load unit from a pickup area to a placement area using human-assisted rigging.",
+  "source": {
+    "zone_ref": "MATERIAL_ZONE_00",
+    "load_pose": {
+      "frame_id": "unregistered_crane_example_frame",
+      "position": {
+        "x": 2.0,
+        "y": 1.0,
+        "z": 0.2
+      },
+      "orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      }
+    }
+  },
+  "destination": {
+    "zone_ref": "MATERIAL_ZONE_W12",
+    "load_pose": {
+      "frame_id": "unregistered_crane_example_frame",
+      "position": {
+        "x": 3.0,
+        "y": 2.0,
+        "z": 0.2
+      },
+      "orientation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      }
+    }
+  },
+  "payload": {
+    "payload_id": "payload_01",
+    "load_units": [
+      {
+        "load_unit_id": "load_unit_01",
+        "category": "material",
+        "type": "illustrative_load",
+        "quantity": 1,
+        "unit_mass_kg": null,
+        "verification_rule_id": "lifting_rule_review_01"
+      }
+    ],
+    "total_mass_kg": null
+  },
+  "lifting": {
+    "required_capability": "lifting",
+    "crane_ref": "crane_subsystem_01",
+    "lifting_interface_ref": "hook_01",
+    "rigging_confirmation_required": true,
+    "motion_target": {
+      "target_type": "joint_positions",
+      "joints": [
+        {
+          "joint_name": "slewing_joint",
+          "position": 0.523599,
+          "position_unit": "RAD"
+        },
+        {
+          "joint_name": "trolley_joint",
+          "position": 1.5,
+          "position_unit": "M"
+        },
+        {
+          "joint_name": "hook_joint",
+          "position": 0.6,
+          "position_unit": "M"
+        }
+      ]
+    },
+    "motion_constraints": {
+      "clearance_margin_m": null,
+      "maximum_swing_angle_rad": null
+    }
+  },
+  "destination_receipt_required": true,
+  "verification_policy_ref": {
+    "policy_id": "lifting_policy_review_01",
+    "policy_revision": 1
+  },
+  "load_handling_mode": "human_assisted"
+}

@@ -33,7 +33,7 @@ backbone-contract evaluate-task --help
 | 7 | Verification rules: enabled physical checks and comparisons | `schema/verification_rules/verification_rule.schema.json`, `examples/verification_rules/` |
 | 8 | Verification policies: per-task requirements, dependencies, handling and gates | `schema/task_contracts/verification_policy.schema.json`, `examples/verification_policies/` |
 | 9 | Issue policies and responses | `schema/task_contracts/issue_policies.schema.json`, `examples/issue_policies/` |
-| 10 | Navigation, transport, inspection and composite task contracts | `schema/task_contracts/task.schema.json`, `examples/tasks/` |
+| 10 | Navigation, transport, inspection, lifting and composite task contracts | `schema/task_contracts/task.schema.json`, `examples/tasks/` |
 | 11 | Commands, stage feedback, observation evidence and human review records | `schema/task_contracts/`, `examples/commands/`, `examples/feedback/` |
 
 The contract files are **JSON examples, not JSON Schemas**; only files ending `.schema.json` define structural validation. A schema-valid sample does not prove any hardware measurement, safety margin, authorization or authenticated observation.
@@ -470,3 +470,33 @@ started_at=..., evaluated_at=..., max_feedback_age_s=...,
 evidence_bindings=..., trusted_evidence_ids=...)` to use them directly.
 The CLI equivalent is `evaluate-task ... --registry-root ROOT`; it cannot
 attest imported records, even when the catalog itself is immutable.
+
+## Crane subsystem and lifting contracts (offline examples)
+
+The library now includes an optional `subsystems.crane` profile, `subsystems.cranes`
+robot-state observations, and a dedicated `capability_profiles.lifting`. The crane
+profile declares individual joint type, functional role, actuation, units and an
+optional command interface. Passive joints cannot claim a command interface.
+
+The `lifting` task defines the load unit, source and destination, lifting interface,
+verification policy and exactly **one** motion target: `cartesian_load_pose`,
+`cartesian_hook_pose`, `joint_position` or `joint_positions`. Revolute positions
+use radians; prismatic positions use metres. **Joint trajectories, time-indexed
+waypoints, actuator efforts and controller commands are not supported by the
+lifting task.** Motion planning remains the responsibility of a separately
+verified crane-local executor. Cartesian capability must not be declared until
+its frame registration, conversion and local interface are verified.
+
+The illustrative crane profile and lifting tasks are in `examples/robot_profiles/`,
+`examples/capabilities/`, `examples/robot_states/`, `examples/tasks/`,
+`examples/verification_rules/` and `examples/verification_policies/`. The demo
+workbench exposes the same linked documents through `demo/manifest.json` and the
+read-only sample registry. The website displays copies of the complete examples.
+
+**Execution boundary:** lifting-capacity, load mass, rigging, swing and clearance
+limits in these examples are UNKNOWN. Static validation may identify missing or
+conflicting information but does not authorize a physical lift. The outcome
+evaluator conservatively returns `REVIEW_REQUIRED` for lifting until a trusted
+crane-specific physical-evidence evaluator is implemented. The ROS 2 adapter,
+robot controller, original 250-case evaluation and five competency questions are
+unchanged.

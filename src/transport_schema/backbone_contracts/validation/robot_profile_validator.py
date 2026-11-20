@@ -33,6 +33,20 @@ class RobotProfileValidator:
             report.add('consistency', Severity.ERROR.value, code, message,
                        path, blocking=True)
 
+        crane = subsystems.get('crane')
+        for owner, subsystem in (('crane', crane), ('manipulator', subsystems.get('manipulator'))):
+            if not subsystem or 'joint_definitions' not in subsystem:
+                continue
+            declared = subsystem['joint_definitions']
+            names = [joint['joint_name'] for joint in declared]
+            if len(names) != len(set(names)):
+                report.add('consistency', Severity.ERROR.value, 'PROFILE.DUPLICATE_JOINT',
+                           f'{owner}: repeated joint_name', f'subsystems.{owner}.joint_definitions', True)
+            if owner == 'manipulator' and subsystem.get('joint_names') is not None:
+                if set(names) != set(subsystem['joint_names']):
+                    report.add('consistency', Severity.ERROR.value, 'PROFILE.JOINT_INVENTORY',
+                               'Manipulator joint_names and joint_definitions disagree',
+                               'subsystems.manipulator.joint_definitions', True)
         if capabilities is None:
             return report
         capability_report = self.schema_validator.check(capabilities, 'capabilities.schema.json')

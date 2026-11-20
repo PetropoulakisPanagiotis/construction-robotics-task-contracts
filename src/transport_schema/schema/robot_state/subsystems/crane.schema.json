@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "robot_state/subsystems/crane.schema.json",
+  "title": "Crane subsystem runtime state",
+  "description": "Observed crane joint state and load handling reports, not rigging or destination proof.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "crane_id",
+    "motion_state",
+    "joint_state_status",
+    "control_state",
+    "hook_occupancy",
+    "load_swing_status"
+  ],
+  "properties": {
+    "motion_state": {
+      "type": "string",
+      "enum": [
+        "STOPPED",
+        "MOVING",
+        "UNKNOWN"
+      ]
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "joint_name",
+          "joint_type"
+        ],
+        "properties": {
+          "joint_name": {
+            "$ref": "../../common/common.schema.json#/$defs/identifier"
+          },
+          "joint_type": {
+            "type": "string",
+            "enum": [
+              "REVOLUTE",
+              "CONTINUOUS",
+              "PRISMATIC",
+              "FIXED"
+            ]
+          },
+          "position": {
+            "type": "number"
+          },
+          "velocity": {
+            "type": "number"
+          },
+          "position_unit": {
+            "type": "string",
+            "enum": [
+              "RAD",
+              "M"
+            ]
+          },
+          "velocity_unit": {
+            "type": "string",
+            "enum": [
+              "RAD_PER_S",
+              "M_PER_S"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "joint_type": {
+                  "enum": [
+                    "REVOLUTE",
+                    "CONTINUOUS"
+                  ]
+                }
+              },
+              "required": [
+                "joint_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "position_unit": {
+                  "const": "RAD"
+                },
+                "velocity_unit": {
+                  "const": "RAD_PER_S"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "joint_type": {
+                  "enum": [
+                    "PRISMATIC",
+                    "FIXED"
+                  ]
+                }
+              },
+              "required": [
+                "joint_type"
+              ]
+            },
+            "then": {
+              "properties": {
+                "position_unit": {
+                  "const": "M"
+                },
+                "velocity_unit": {
+                  "const": "M_PER_S"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "position"
+              ]
+            },
+            "then": {
+              "required": [
+                "position_unit"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "velocity"
+              ]
+            },
+            "then": {
+              "required": [
+                "velocity_unit"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "observed_at": {
+      "$ref": "../../common/common.schema.json#/$defs/timestamp"
+    },
+    "joint_state_status": {
+      "type": "string",
+      "enum": [
+        "KNOWN",
+        "UNKNOWN"
+      ]
+    },
+    "control_state": {
+      "type": "string",
+      "enum": [
+        "ENABLED",
+        "DISABLED",
+        "FAULT",
+        "UNKNOWN"
+      ],
+      "description": "Required reported controller availability for this subsystem. UNKNOWN is permitted when availability cannot be established; ENABLED does not authorize actuation or replace task admission/local safety checks."
+    },
+    "crane_id": {
+      "$ref": "../../common/common.schema.json#/$defs/identifier"
+    },
+    "hook_occupancy": {
+      "enum": [
+        "OCCUPIED",
+        "EMPTY",
+        "UNKNOWN"
+      ]
+    },
+    "attached_load_unit_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "load_swing_status": {
+      "enum": [
+        "KNOWN",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "joint_state_status": {
+            "const": "KNOWN"
+          }
+        },
+        "required": [
+          "joint_state_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "joints",
+          "observed_at"
+        ],
+        "properties": {
+          "joints": {
+            "minItems": 1,
+            "items": {
+              "anyOf": [
+                {
+                  "required": [
+                    "position"
+                  ]
+                },
+                {
+                  "required": [
+                    "velocity"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "joints"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "hook_occupancy": {
+            "const": "EMPTY"
+          }
+        },
+        "required": [
+          "hook_occupancy"
+        ]
+      },
+      "then": {
+        "properties": {
+          "attached_load_unit_id": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

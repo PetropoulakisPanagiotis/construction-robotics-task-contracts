@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.4",
+  "policy_id": "lifting_policy_review_01",
+  "policy_revision": 1,
+  "requirements": [
+    {
+      "requirement_id": "r1_identity",
+      "target": {
+        "kind": "lifting_phase",
+        "phase": "pre_lift",
+        "load_unit_id": "load_unit_01",
+        "check_id": "load_identity"
+      },
+      "checkpoint": "before_hoisting",
+      "required_verifiers": [
+        {
+          "type": "human",
+          "actor_id": "rigging_operator_01"
+        }
+      ],
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "r2_capacity",
+      "target": {
+        "kind": "lifting_phase",
+        "phase": "pre_lift",
+        "load_unit_id": "load_unit_01",
+        "check_id": "mass_and_capacity_compatible"
+      },
+      "checkpoint": "before_hoisting",
+      "required_verifiers": [
+        {
+          "type": "human",
+          "actor_id": "rigging_operator_01"
+        }
+      ],
+      "depends_on": [
+        "r1_identity"
+      ],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "r3_rigging",
+      "target": {
+        "kind": "lifting_phase",
+        "phase": "attachment",
+        "load_unit_id": "load_unit_01",
+        "check_id": "rigging_confirmed"
+      },
+      "checkpoint": "before_hoisting",
+      "required_verifiers": [
+        {
+          "type": "human",
+          "actor_id": "rigging_operator_01"
+        }
+      ],
+      "depends_on": [
+        "r2_capacity"
+      ],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "r4_transfer",
+      "target": {
+        "kind": "lifting_phase",
+        "phase": "transfer",
+        "load_unit_id": "load_unit_01",
+        "check_id": "transfer_within_limits"
+      },
+      "checkpoint": "before_placement",
+      "required_verifiers": [
+        {
+          "type": "robot",
+          "robot_id": "crane_sim_01"
+        }
+      ],
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "r5_placement",
+      "target": {
+        "kind": "lifting_phase",
+        "phase": "placement",
+        "load_unit_id": "load_unit_01",
+        "check_id": "load_at_destination"
+      },
+      "checkpoint": "task_completion",
+      "required_verifiers": [
+        {
+          "type": "human",
+          "actor_id": "rigging_operator_01"
+        }
+      ],
+      "depends_on": [],
+      "handling": {
+        "level": "blocking"
+      }
+    },
+    {
+      "requirement_id": "r6_release",
+      "target": {
+        "kind": "lifting_phase",
+        "phase": "release",
+        "load_unit_id": "load_unit_01",
+        "check_id": "load_supported_and_released"
+      },
+      "checkpoint": "task_completion",
+      "required_verifiers": [
+        {
+          "type": "human",
+          "actor_id": "rigging_operator_01"
+        }
+      ],
+      "depends_on": [
+        "r5_placement"
+      ],
+      "handling": {
+        "level": "blocking"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "gate": "before_hoisting",
+      "requirements": [
+        "r1_identity",
+        "r2_capacity",
+        "r3_rigging"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    },
+    {
+      "gate": "before_placement",
+      "requirements": [
+        "r4_transfer"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    },
+    {
+      "gate": "task_completion",
+      "requirements": [
+        "r5_placement",
+        "r6_release"
+      ],
+      "completion": "ALL_MANDATORY_ACCEPTED"
+    }
+  ]
+}

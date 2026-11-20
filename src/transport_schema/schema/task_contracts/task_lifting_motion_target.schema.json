@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "task_contracts/task_lifting_motion_target.schema.json",
+  "title": "Lifting motion goal (no trajectories or actuator commands)",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_type": {
+          "const": "cartesian_load_pose"
+        },
+        "pose": {
+          "$ref": "task_pose.schema.json"
+        }
+      },
+      "required": [
+        "target_type",
+        "pose"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_type": {
+          "const": "cartesian_hook_pose"
+        },
+        "pose": {
+          "$ref": "task_pose.schema.json"
+        }
+      },
+      "required": [
+        "target_type",
+        "pose"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_type": {
+          "const": "joint_position"
+        },
+        "joint": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "joint_name": {
+              "$ref": "../common/common.schema.json#/$defs/identifier"
+            },
+            "position": {
+              "type": "number"
+            },
+            "position_unit": {
+              "enum": [
+                "RAD",
+                "M"
+              ]
+            }
+          },
+          "required": [
+            "joint_name",
+            "position",
+            "position_unit"
+          ]
+        }
+      },
+      "required": [
+        "target_type",
+        "joint"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_type": {
+          "const": "joint_positions"
+        },
+        "joints": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "joint_name": {
+                "$ref": "../common/common.schema.json#/$defs/identifier"
+              },
+              "position": {
+                "type": "number"
+              },
+              "position_unit": {
+                "enum": [
+                  "RAD",
+                  "M"
+                ]
+              }
+            },
+            "required": [
+              "joint_name",
+              "position",
+              "position_unit"
+            ]
+          }
+        }
+      },
+      "required": [
+        "target_type",
+        "joints"
+      ]
+    }
+  ]
+}

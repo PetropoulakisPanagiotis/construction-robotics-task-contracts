@@ -185,3 +185,25 @@ reviewed_inputs:
     never synthesized by resolution.
   manipulator_motion_limits: Source-owned conditional property; must be provided and
     reviewed, never synthesized by resolution.
+  subsystems.crane.crane_id: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.frames.base_frame_id: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.frames.hook_frame_id: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.joint_definitions[].joint_name: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.joint_definitions[].joint_type: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.joint_definitions[].actuation: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.joint_definitions[].command_interface: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.lifting_limits.max_total_suspended_mass_kg: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.lifting_limits.max_swing_angle_rad: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.lifting_limits.max_hook_speed_mps: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  subsystems.crane.artifacts[].kind: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.crane.artifacts[].uri: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.crane.frames: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.crane.joint_definitions: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.crane.joint_definitions[].position_unit: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.crane.lifting_limits: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.crane.type: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.manipulator.joint_definitions[].actuation: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.manipulator.joint_definitions[].command_interface: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.manipulator.joint_definitions[].joint_name: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.manipulator.joint_definitions[].joint_type: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  subsystems.manipulator.joint_definitions[].position_unit: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.

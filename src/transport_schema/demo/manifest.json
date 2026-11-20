@@ -30,7 +30,18 @@
     "advanced/review.json",
     "configuration/resolution_selection.json",
     "configuration/resolution_rules.json",
-    "verification_rule/transport_destination_receipt.json"
+    "verification_rule/transport_destination_receipt.json",
+    "robot_profile/crane_sim_01.json",
+    "capabilities/crane_sim_01.json",
+    "operating_context/crane_sim_01.json",
+    "robot_state/crane_sim_01.json",
+    "issue_policies/crane_issues.json",
+    "tasks/lifting.json",
+    "tasks/lifting_cartesian.json",
+    "tasks/lifting_single_joint.json",
+    "tasks/lifting_hook_pose.json",
+    "verification_rule/lifting.json",
+    "verification_policy/lifting.json"
   ],
   "templates": [
     {
@@ -311,6 +322,105 @@
       "group": "Policies & verification",
       "description": "Transport rule referenced by the example transport policy; not proof of delivery.",
       "filename": "new_transport_destination_receipt.json"
+    },
+    {
+      "id": "crane_robot_profile_crane_sim_01",
+      "kind": "robot_profile",
+      "path": "robot_profile/crane_sim_01.json",
+      "title": "Robot Profile · tower crane",
+      "group": "Robot & environment",
+      "description": "Simulated three-axis crane inventory; unverified lifting limits.",
+      "filename": "crane_crane_sim_01.json"
+    },
+    {
+      "id": "crane_capabilities_crane_sim_01",
+      "kind": "capabilities",
+      "path": "capabilities/crane_sim_01.json",
+      "title": "Crane lifting capability",
+      "group": "Robot & environment",
+      "description": "Declared joint-position modes; no trajectory interface or Cartesian planner.",
+      "filename": "crane_crane_sim_01.json"
+    },
+    {
+      "id": "crane_operating_context_crane_sim_01",
+      "kind": "operating_context",
+      "path": "operating_context/crane_sim_01.json",
+      "title": "Crane operating context",
+      "group": "Robot & environment",
+      "description": "Illustrative zone declarations, not lift-area authorization.",
+      "filename": "crane_crane_sim_01.json"
+    },
+    {
+      "id": "crane_robot_state_crane_sim_01",
+      "kind": "robot_state",
+      "path": "robot_state/crane_sim_01.json",
+      "title": "Crane state",
+      "group": "Robot & environment",
+      "description": "UNKNOWN observations; no fabricated crane telemetry.",
+      "filename": "crane_crane_sim_01.json"
+    },
+    {
+      "id": "crane_issue_policies_crane_issues",
+      "kind": "issue_policies",
+      "path": "issue_policies/crane_issues.json",
+      "title": "Crane issue policies",
+      "group": "Verification & operations",
+      "description": "Example hold and safe-stop responses for lifting issues.",
+      "filename": "crane_crane_issues.json"
+    },
+    {
+      "id": "crane_tasks_lifting",
+      "kind": "task",
+      "path": "tasks/lifting.json",
+      "title": "Lifting task · joint positions",
+      "group": "Tasks",
+      "description": "High-level load intent with joint-position goal; unresolved admission requirements.",
+      "filename": "crane_lifting.json"
+    },
+    {
+      "id": "crane_tasks_lifting_cartesian",
+      "kind": "task",
+      "path": "tasks/lifting_cartesian.json",
+      "title": "Lifting task · Cartesian load pose",
+      "group": "Tasks",
+      "description": "Alternative XYZ load target; requires a separately verified pose-goal planner.",
+      "filename": "crane_lifting_cartesian.json"
+    },
+    {
+      "id": "crane_tasks_lifting_single_joint",
+      "kind": "task",
+      "path": "tasks/lifting_single_joint.json",
+      "title": "Lifting task · single joint",
+      "group": "Tasks",
+      "description": "Single-axis target within lifting; does not demonstrate delivery.",
+      "filename": "crane_lifting_single_joint.json"
+    },
+    {
+      "id": "crane_tasks_lifting_hook_pose",
+      "kind": "task",
+      "path": "tasks/lifting_hook_pose.json",
+      "title": "Lifting task · Cartesian hook pose",
+      "group": "Tasks",
+      "description": "Hook goal, not evidence of load placement.",
+      "filename": "crane_lifting_hook_pose.json"
+    },
+    {
+      "id": "crane_verification_rule_lifting",
+      "kind": "verification_rule",
+      "path": "verification_rule/lifting.json",
+      "title": "Lifting verification rule",
+      "group": "Verification & operations",
+      "description": "Pre-lift, attachment, transfer, placement and release checks.",
+      "filename": "crane_lifting.json"
+    },
+    {
+      "id": "crane_verification_policy_lifting",
+      "kind": "verification_policy",
+      "path": "verification_policy/lifting.json",
+      "title": "Lifting verification policy",
+      "group": "Verification & operations",
+      "description": "Blocking verification gates; no inferred PASS.",
+      "filename": "crane_lifting.json"
     }
   ]
 }

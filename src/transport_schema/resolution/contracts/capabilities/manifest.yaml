@@ -523,3 +523,21 @@ reviewed_inputs:
     supply from the authoritative contract producer, never synthesize.
   capability_profiles.inspection.data_sources[].method: Producer-owned input; supply
     from the authoritative contract producer, never synthesize.
+  capability_profiles.lifting.crane_ref: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  capability_profiles.lifting.lifting_interface_ref: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  capability_profiles.lifting.supported_motion_modes: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  capability_profiles.lifting.max_suspended_mass_kg: Reviewed producer-supplied lifting information; never infer from an illustrative profile or geometry.
+  capability_profiles.lifting.description: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.load_handling_modes: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.supported_operations: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].artifacts[].kind: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].artifacts[].uri: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].compute_bindings[].compute_ref: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].compute_bindings[].roles: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].description: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].method: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].provider_id: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].sensor_bindings[].roles: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].sensor_bindings[].sensor_ref: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  capability_profiles.lifting.verification_support.evidence_providers[].supported_checks: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.

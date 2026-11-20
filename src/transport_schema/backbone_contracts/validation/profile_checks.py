@@ -102,6 +102,9 @@ def cross_check(profile: dict, capabilities: dict):
                    and 'end_effector' in item.get('roles', [])
                    and 'gripper_properties' in item}
     components = {'base'} if 'base' in profile['subsystems'] else set()
+    crane = profile['subsystems'].get('crane')
+    if crane:
+        components.add(crane['crane_id'])
     arm = profile['subsystems'].get('manipulator')
     arm_id = arm['manipulator_id'] if arm else None
     if arm_id:
@@ -174,6 +177,17 @@ def cross_check(profile: dict, capabilities: dict):
                 errors.append(f'conflicting frame references: {name} and {other} both use {frame}')
     if 'manipulation' in cp and cp['manipulation']['manipulator_ref'] != arm_id:
         errors.append('manipulation: missing or mismatched physical manipulator')
+    if 'lifting' in cp:
+        lifting = cp['lifting']
+        if not crane or lifting['crane_ref'] != crane['crane_id']:
+            errors.append('lifting: missing or mismatched physical crane')
+        attachment = attachments.get(lifting['lifting_interface_ref'])
+        if (not attachment or attachment['type'] != 'lifting_hook' or
+                'load_attachment_interface' not in attachment['roles'] or
+                not crane or attachment['mount']['parent_ref'] != crane['crane_id']):
+            errors.append('lifting: missing or mismatched hook attachment')
+        if 'autonomous' in lifting['load_handling_modes']:
+            errors.append('lifting: autonomous attachment requires independently verified actuator interface')
     if 'grasping' in cp:
         grasp = cp['grasping']
         if 'manipulation' not in grasp.get('requires_capabilities', []):

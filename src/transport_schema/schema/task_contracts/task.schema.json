@@ -1,13 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "task_contracts/task.schema.json",
-  "title": "Navigation, transport, inspection and composite task contracts",
+  "title": "Navigation, transport, inspection, lifting and composite task contracts",
   "type": "object",
   "properties": {
     "schema_version": {
       "enum": [
         "1.8",
-        "1.9"
+        "1.9",
+        "1.10"
       ]
     },
     "task_id": {
@@ -24,7 +25,8 @@
         "navigation",
         "transport",
         "inspection",
-        "composite"
+        "composite",
+        "lifting"
       ]
     },
     "robot_id": {
@@ -63,186 +65,207 @@
       "$ref": "task_navigation_goal_pose.schema.json"
     },
     "source": {
-      "type": "object",
-      "properties": {
-        "zone_ref": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
-        },
-        "arrival_pose": {
-          "$ref": "task_navigation_goal_pose.schema.json"
-        }
-      },
-      "required": [
-        "zone_ref",
-        "arrival_pose"
-      ],
-      "additionalProperties": false
-    },
-    "destination": {
-      "type": "object",
-      "properties": {
-        "zone_ref": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
-        },
-        "arrival_pose": {
-          "$ref": "task_navigation_goal_pose.schema.json"
-        }
-      },
-      "required": [
-        "zone_ref",
-        "arrival_pose"
-      ],
-      "additionalProperties": false
-    },
-    "payload": {
-      "type": "object",
-      "properties": {
-        "payload_id": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
-        },
-        "carrier_ref": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
-        },
-        "load_units": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "properties": {
-              "load_unit_id": {
-                "type": "string",
-                "minLength": 1,
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
-              },
-              "category": {
-                "type": "string",
-                "minLength": 1
-              },
-              "type": {
-                "type": "string",
-                "minLength": 1
-              },
-              "quantity": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "color": {
-                "type": "string",
-                "minLength": 1
-              },
-              "material": {
-                "type": "string",
-                "minLength": 1
-              },
-              "contents": {
-                "type": "array",
-                "minItems": 1,
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "category": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "type": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "quantity": {
-                      "type": "integer",
-                      "minimum": 1
-                    },
-                    "resource_ref": {
-                      "type": "string",
-                      "minLength": 1,
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
-                    }
-                  },
-                  "required": [
-                    "category",
-                    "quantity"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "hazard_class": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "minLength": 1
-              },
-              "unit_mass_kg": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "minimum": 0
-              },
-              "verification_rule_id": {
-                "type": "string",
-                "minLength": 1,
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
-              }
-            },
-            "required": [
-              "load_unit_id",
-              "category",
-              "quantity",
-              "verification_rule_id"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "total_mass_kg": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "retention": {
+      "oneOf": [
+        {
           "type": "object",
           "properties": {
-            "method": {
-              "enum": [
-                "straps",
-                "latches",
-                "container_lock",
-                "other",
-                "unknown"
-              ]
-            },
-            "description": {
+            "zone_ref": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
             },
-            "confirmation_required": {
-              "const": true
+            "arrival_pose": {
+              "$ref": "task_navigation_goal_pose.schema.json"
             }
           },
           "required": [
-            "method",
-            "confirmation_required"
+            "zone_ref",
+            "arrival_pose"
           ],
           "additionalProperties": false
+        },
+        {
+          "$ref": "task_lifting_zone.schema.json"
         }
-      },
-      "required": [
-        "payload_id",
-        "carrier_ref",
-        "load_units",
-        "retention"
-      ],
-      "additionalProperties": false
+      ]
+    },
+    "destination": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "zone_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "arrival_pose": {
+              "$ref": "task_navigation_goal_pose.schema.json"
+            }
+          },
+          "required": [
+            "zone_ref",
+            "arrival_pose"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "task_lifting_zone.schema.json"
+        }
+      ]
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "payload_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "carrier_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "load_units": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "load_unit_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                  },
+                  "category": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "color": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "material": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "contents": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "category": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "resource_ref": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                        }
+                      },
+                      "required": [
+                        "category",
+                        "quantity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "hazard_class": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "unit_mass_kg": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "verification_rule_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                  }
+                },
+                "required": [
+                  "load_unit_id",
+                  "category",
+                  "quantity",
+                  "verification_rule_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "total_mass_kg": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "retention": {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "enum": [
+                    "straps",
+                    "latches",
+                    "container_lock",
+                    "other",
+                    "unknown"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "confirmation_required": {
+                  "const": true
+                }
+              },
+              "required": [
+                "method",
+                "confirmation_required"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "payload_id",
+            "carrier_ref",
+            "load_units",
+            "retention"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "task_lifting_payload.schema.json"
+        }
+      ]
     },
     "acquisition": {
       "type": "object",
@@ -446,6 +469,9 @@
         ],
         "additionalProperties": false
       }
+    },
+    "lifting": {
+      "$ref": "task_lifting.schema.json"
     }
   },
   "required": [
@@ -520,6 +546,11 @@
               "required": [
                 "analysis_requests"
               ]
+            },
+            {
+              "required": [
+                "lifting"
+              ]
             }
           ]
         },
@@ -585,6 +616,11 @@
               "required": [
                 "analysis_requests"
               ]
+            },
+            {
+              "required": [
+                "lifting"
+              ]
             }
           ]
         },
@@ -596,7 +632,191 @@
               }
             }
           }
-        ]
+        ],
+        "properties": {
+          "source": {
+            "type": "object",
+            "properties": {
+              "zone_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "arrival_pose": {
+                "$ref": "task_navigation_goal_pose.schema.json"
+              }
+            },
+            "required": [
+              "zone_ref",
+              "arrival_pose"
+            ],
+            "additionalProperties": false
+          },
+          "destination": {
+            "type": "object",
+            "properties": {
+              "zone_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "arrival_pose": {
+                "$ref": "task_navigation_goal_pose.schema.json"
+              }
+            },
+            "required": [
+              "zone_ref",
+              "arrival_pose"
+            ],
+            "additionalProperties": false
+          },
+          "payload": {
+            "type": "object",
+            "properties": {
+              "payload_id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "carrier_ref": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+              },
+              "load_units": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "load_unit_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                    },
+                    "category": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "color": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "material": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "contents": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "category": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "type": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "quantity": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "resource_ref": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                          }
+                        },
+                        "required": [
+                          "category",
+                          "quantity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "hazard_class": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1
+                    },
+                    "unit_mass_kg": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "verification_rule_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+                    }
+                  },
+                  "required": [
+                    "load_unit_id",
+                    "category",
+                    "quantity",
+                    "verification_rule_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "total_mass_kg": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "retention": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "enum": [
+                      "straps",
+                      "latches",
+                      "container_lock",
+                      "other",
+                      "unknown"
+                    ]
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "confirmation_required": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "method",
+                  "confirmation_required"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "payload_id",
+              "carrier_ref",
+              "load_units",
+              "retention"
+            ],
+            "additionalProperties": false
+          }
+        }
       }
     },
     {
@@ -655,6 +875,11 @@
             {
               "required": [
                 "steps"
+              ]
+            },
+            {
+              "required": [
+                "lifting"
               ]
             }
           ]
@@ -763,6 +988,82 @@
             {
               "required": [
                 "analysis_requests"
+              ]
+            },
+            {
+              "required": [
+                "lifting"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "lifting"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schema_version": {
+            "const": "1.10"
+          },
+          "source": {
+            "$ref": "task_lifting_zone.schema.json"
+          },
+          "destination": {
+            "$ref": "task_lifting_zone.schema.json"
+          },
+          "payload": {
+            "$ref": "task_lifting_payload.schema.json"
+          }
+        },
+        "required": [
+          "source",
+          "destination",
+          "payload",
+          "lifting",
+          "load_handling_mode",
+          "destination_receipt_required",
+          "verification_policy_ref"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "goal_pose"
+              ]
+            },
+            {
+              "required": [
+                "goal_zone_ref"
+              ]
+            },
+            {
+              "required": [
+                "target_zone_ref"
+              ]
+            },
+            {
+              "required": [
+                "acquisition"
+              ]
+            },
+            {
+              "required": [
+                "analysis_requests"
+              ]
+            },
+            {
+              "required": [
+                "steps"
               ]
             }
           ]

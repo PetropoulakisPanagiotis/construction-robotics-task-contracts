@@ -108,3 +108,33 @@ https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/
 The site reflects the accompanying manuscript and its **250 controlled offline assessment cases**: E1 100, E2 50, E3 50, and E4 50. These are deliberately constructed synthetic inputs, not real-world robot performance metrics. E4 positive cases demonstrate verification-gate assessment with simulated trust/evidence, not physical delivery. The physical platform application mentions the Husky A200-based mobile manipulator and autonomous crane without inventing unreported success rates.
 
 Public paper and video URLs remain unset until verified links are available.
+
+## Crane subsystem and lifting contracts (offline examples)
+
+The library now includes an optional `subsystems.crane` profile, `subsystems.cranes`
+robot-state observations, and a dedicated `capability_profiles.lifting`. The crane
+profile declares individual joint type, functional role, actuation, units and an
+optional command interface. Passive joints cannot claim a command interface.
+
+The `lifting` task defines the load unit, source and destination, lifting interface,
+verification policy and exactly **one** motion target: `cartesian_load_pose`,
+`cartesian_hook_pose`, `joint_position` or `joint_positions`. Revolute positions
+use radians; prismatic positions use metres. **Joint trajectories, time-indexed
+waypoints, actuator efforts and controller commands are not supported by the
+lifting task.** Motion planning remains the responsibility of a separately
+verified crane-local executor. Cartesian capability must not be declared until
+its frame registration, conversion and local interface are verified.
+
+The illustrative crane profile and lifting tasks are in `examples/robot_profiles/`,
+`examples/capabilities/`, `examples/robot_states/`, `examples/tasks/`,
+`examples/verification_rules/` and `examples/verification_policies/`. The demo
+workbench exposes the same linked documents through `demo/manifest.json` and the
+read-only sample registry. The website displays copies of the complete examples.
+
+**Execution boundary:** lifting-capacity, load mass, rigging, swing and clearance
+limits in these examples are UNKNOWN. Static validation may identify missing or
+conflicting information but does not authorize a physical lift. The outcome
+evaluator conservatively returns `REVIEW_REQUIRED` for lifting until a trusted
+crane-specific physical-evidence evaluator is implemented. The ROS 2 adapter,
+robot controller, original 250-case evaluation and five competency questions are
+unchanged.

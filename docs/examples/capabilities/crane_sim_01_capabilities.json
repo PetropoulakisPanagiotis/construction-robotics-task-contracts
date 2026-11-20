@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.12",
+  "robot_id": "crane_sim_01",
+  "profile_revision": "crane_sim_config_review_01",
+  "capability_revision": "crane_cap_review_01",
+  "capability_profiles": {
+    "lifting": {
+      "description": "Illustrative lifting capability for a crane with three position-command interfaces; neither autonomous pickup nor a pose planner is verified.",
+      "crane_ref": "crane_subsystem_01",
+      "lifting_interface_ref": "hook_01",
+      "supported_operations": [
+        "slewing",
+        "trolley_travel",
+        "hoisting",
+        "lowering"
+      ],
+      "supported_motion_modes": [
+        "joint_position",
+        "joint_positions"
+      ],
+      "load_handling_modes": [
+        "human_assisted"
+      ],
+      "max_suspended_mass_kg": null,
+      "verification_support": {
+        "evidence_providers": [
+          {
+            "provider_id": "lift_operator_review",
+            "method": "human_attestation",
+            "description": "Proposed human verification source; external actor authorization and trusted evidence required.",
+            "supported_checks": [
+              "load_identity",
+              "mass_and_capacity_compatible",
+              "rigging_confirmed",
+              "load_at_destination",
+              "load_supported_and_released"
+            ]
+          },
+          {
+            "provider_id": "crane_motion_assessment",
+            "method": "state_motion_check",
+            "description": "Candidate local crane state monitor only; not implemented in this package.",
+            "supported_checks": [
+              "transfer_within_limits"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

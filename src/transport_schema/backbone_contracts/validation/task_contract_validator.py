@@ -47,10 +47,10 @@ class TaskContractValidator:
             ref = task['verification_policy_ref']
             verification_policy = verification_policies.get(
                 (ref['policy_id'], ref['policy_revision']))
-        if task_type == 'transport':
+        if task_type in ('transport', 'lifting'):
             unit_ids = [unit['load_unit_id'] for unit in task['payload']['load_units']]
             if len(unit_ids) != len(set(unit_ids)):
-                problem('TASK.DUPLICATE_LOAD_UNIT', 'Transport load_unit_id values must be unique')
+                problem('TASK.DUPLICATE_LOAD_UNIT', 'Task load_unit_id values must be unique')
         elif task_type == 'inspection':
             requests = (task['acquisition'].get('sensor_requests', []) +
                         task.get('analysis_requests', []))
@@ -146,6 +146,9 @@ class TaskContractValidator:
             elif task_type == 'transport':
                 requests.extend(((task['source']['zone_ref'], 'loading'),
                                  (task['destination']['zone_ref'], 'unloading')))
+            elif task_type == 'lifting':
+                requests.extend(((task['source']['zone_ref'], 'loading'),
+                                 (task['destination']['zone_ref'], 'unloading')))
             elif task_type == 'inspection' and task.get('target_zone_ref'):
                 requests.append((task['target_zone_ref'], 'inspection'))
             for zone_ref, operation in requests:
@@ -188,11 +191,16 @@ class TaskContractValidator:
                  [task['source']['arrival_pose'], task['destination']['arrival_pose']]
                  if task_type == 'transport' else
                  [task['acquisition']['robot_goal_pose']]
-                 if task['acquisition']['mode'] == 'at_robot_goal' else [])
+                 if task_type == 'inspection' and task['acquisition']['mode'] == 'at_robot_goal'
+                 else [task['lifting']['motion_target']['pose']]
+                 if task_type == 'lifting' and task['lifting']['motion_target']['target_type'].startswith('cartesian_')
+                 else [])
         if zones is not None:
             zone_ids = ([task.get('goal_zone_ref')] if task_type == 'navigation' else
                         [task['source']['zone_ref'], task['destination']['zone_ref']]
-                        if task_type == 'transport' else [task.get('target_zone_ref')])
+                        if task_type == 'transport' else
+                        [task['destination']['zone_ref']] if task_type == 'lifting' else
+                        [task.get('target_zone_ref')])
             relevant = [zones.get('zones', {}).get(zone_id) if zone_id else None for zone_id in zone_ids]
             for goal, zone in zip(goals, relevant):
                 if zone is not None and zone['geometry_resource_ref']['resource_type'] == 'environment_resource':
@@ -236,7 +244,7 @@ class TaskContractValidator:
             if profile is not None and operating_context.get('profile_revision') != profile.get('profile_revision'):
                 problem('TASK.CONTEXT_PROFILE', 'Operating context refers to another profile revision')
             requested_zones = ([task.get('goal_zone_ref')] if task_type == 'navigation' else
-                               [task['source']['zone_ref'], task['destination']['zone_ref']] if task_type == 'transport' else
+                               [task['source']['zone_ref'], task['destination']['zone_ref']] if task_type in ('transport', 'lifting') else
                                [task.get('target_zone_ref')])
             permitted_zones = set(operating_context.get('authorized_zone_refs', []))
             for zone_id in requested_zones:
@@ -270,6 +278,60 @@ class TaskContractValidator:
                     problem('TASK.UNIT_RULE', 'Load unit missing verification rule')
             if not task.get('destination_receipt_required'):
                 problem('TASK.DELIVERY_RECEIPT', 'Transport must require destination-linked receipt', unknown=True)
+        if task_type == 'lifting':
+            lifting = task['lifting']
+            payload = task['payload']
+            mode = lifting['motion_target']['target_type']
+            if not task.get('destination_receipt_required'):
+                problem('TASK.LIFT_RECEIPT', 'Lifting requires destination receipt')
+            if payload.get('total_mass_kg') is None or payload['total_mass_kg'] <= 0:
+                problem('TASK.LIFT_MASS_UNKNOWN', 'Trusted positive suspended mass required', unknown=True)
+            crane = profile.get('subsystems', {}).get('crane') if profile else None
+            hook = profile.get('attachments', {}).get(lifting['lifting_interface_ref']) if profile else None
+            if profile is not None:
+                if not crane or crane['crane_id'] != lifting['crane_ref']:
+                    problem('TASK.CRANE_REF', 'Lifting crane subsystem not declared')
+                if (not hook or hook.get('type') != 'lifting_hook' or not crane or
+                        hook['mount']['parent_ref'] != crane['crane_id']):
+                    problem('TASK.HOOK_REF', 'Lifting interface not mounted on declared crane')
+            capability = (capabilities.get('capability_profiles', {}).get('lifting')
+                          if capabilities else None)
+            if capability:
+                if mode not in capability['supported_motion_modes']:
+                    problem('TASK.LIFT_GOAL_MODE', f'Crane does not declare {mode} motion-target support')
+                if task['load_handling_mode'] not in capability['load_handling_modes']:
+                    problem('TASK.LIFT_HANDLING_MODE', 'Load handling mode not supported')
+                if (capability['crane_ref'] != lifting['crane_ref'] or
+                        capability['lifting_interface_ref'] != lifting['lifting_interface_ref']):
+                    problem('TASK.LIFT_CAPABILITY_REF', 'Lifting capability references differ')
+            if crane:
+                limits = [crane['lifting_limits']['max_total_suspended_mass_kg']]
+                if hook:
+                    limits.append(hook['payload_limits']['max_suspended_mass_kg'])
+                if capability:
+                    limits.append(capability['max_suspended_mass_kg'])
+                if any(value is None for value in limits):
+                    problem('TASK.LIFT_CAPACITY_UNKNOWN', 'Lifting capacity not verified', unknown=True)
+                elif payload.get('total_mass_kg') is not None and any(
+                        payload['total_mass_kg'] > value for value in limits):
+                    problem('TASK.LIFT_OVER_CAPACITY', 'Suspended mass exceeds a declared lifting limit')
+                targets = (lifting['motion_target'].get('joints') or
+                           ([lifting['motion_target']['joint']] if 'joint' in lifting['motion_target'] else []))
+                declared = {joint['joint_name']: joint for joint in crane['joint_definitions']}
+                names = [joint['joint_name'] for joint in targets]
+                if len(names) != len(set(names)):
+                    problem('TASK.LIFT_DUPLICATE_JOINT', 'Joint goal repeats a joint')
+                for joint in targets:
+                    configured = declared.get(joint['joint_name'])
+                    if not configured or configured['actuation'] != 'ACTUATED':
+                        problem('TASK.LIFT_JOINT', f'Joint {joint["joint_name"]} is not an actuated crane axis')
+                    elif joint['position_unit'] != configured['position_unit']:
+                        problem('TASK.LIFT_JOINT_UNIT', f'Joint {joint["joint_name"]} unit mismatch')
+                    elif configured.get('command_interface') != 'position':
+                        problem('TASK.LIFT_JOINT_INTERFACE', 'Joint does not declare position control')
+            if 'motion_constraints' not in lifting or any(
+                    value is None for value in lifting['motion_constraints'].values()):
+                problem('TASK.LIFT_CONSTRAINTS_UNKNOWN', 'Lifting motion constraints require review', unknown=True)
         if issue_policies is None:
             problem('TASK.ISSUE_POLICY_MISSING', 'Issue policy document not supplied', unknown=True)
         else:
@@ -294,7 +356,8 @@ class TaskContractValidator:
                     problem('TASK.RULE_MISMATCH', f'Rule identity/type mismatch: {rule_id}')
                 if capabilities is not None:
                     cap_profiles = capabilities.get('capability_profiles', {})
-                    for phase in ('completion', 'loading', 'delivery'):
+                    for phase in ('completion', 'loading', 'delivery', 'pre_lift', 'attachment',
+                                  'transfer', 'placement', 'release'):
                         for check, config in rule.get(phase, {}).get('rules', {}).items():
                             if config.get('enabled') and not provider_candidates(cap_profiles, TASK_CAPABILITY[rule_type], check):
                                 problem('TASK.EVIDENCE_PROVIDER_MISSING',
@@ -315,6 +378,9 @@ def referenced_rules(task: Mapping[str, Any]) -> list[tuple[str, str]]:
             result.append((task[endpoint]['arrival_pose']['navigation_verification_rule_id'], 'navigation'))
         for unit in task['payload']['load_units']:
             result.append((unit['verification_rule_id'], 'transport'))
+    elif kind == 'lifting':
+        for unit in task['payload']['load_units']:
+            result.append((unit['verification_rule_id'], 'lifting'))
     elif kind == 'inspection':
         for request in (task['acquisition'].get('sensor_requests', []) +
                         task.get('analysis_requests', [])):

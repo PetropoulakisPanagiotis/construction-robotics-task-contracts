@@ -10,7 +10,9 @@ from .schema_validator import SchemaValidator
 
 
 # Physical obligations cannot be weakened by an application warning policy.
-BLOCKING_CHECKS = {'payload_secured', 'payload_in_transport_position', 'robot_stopped'}
+BLOCKING_CHECKS = {'payload_secured', 'payload_in_transport_position', 'robot_stopped',
+                   'load_identity', 'mass_and_capacity_compatible', 'rigging_confirmed',
+                   'transfer_within_limits', 'load_at_destination', 'load_supported_and_released'}
 PROTECTED_CHECKS = BLOCKING_CHECKS | {
     'payload_presence', 'payload_type', 'payload_quantity', 'material',
     'payload_at_destination', 'destination_handover', 'goal_position', 'goal_orientation',
@@ -52,6 +54,14 @@ class VerificationPolicyValidator:
                             task.get('analysis_requests', [])):
                 targets[('inspection_request', request['request_id'])] = (
                     request['verification_rule_id'], 'completion', 'inspection:' + request['request_id'])
+        elif family == 'lifting':
+            checkpoints = {'pre_lift': 'before_hoisting', 'attachment': 'before_hoisting',
+                           'transfer': 'before_placement', 'placement': 'task_completion',
+                           'release': 'task_completion'}
+            for unit in task['payload']['load_units']:
+                for phase, checkpoint in checkpoints.items():
+                    targets[('lifting_phase', unit['load_unit_id'], phase)] = (
+                        unit['verification_rule_id'], phase, checkpoint)
         elif family == 'transport':
             nav(task['source']['arrival_pose'], 'source', 'source_arrival')
             nav(task['destination']['arrival_pose'], 'destination', 'destination_arrival')
@@ -63,6 +73,8 @@ class VerificationPolicyValidator:
 
     @staticmethod
     def _gate_name(checkpoint: str) -> str:
+        if checkpoint in ('before_hoisting', 'before_placement'):
+            return checkpoint
         if checkpoint == 'source_arrival':
             return 'before_loading'
         if checkpoint.startswith('loading:'):
@@ -91,7 +103,7 @@ class VerificationPolicyValidator:
         if not isinstance(rules, Mapping):
             error('POLICY.RULES_INVALID', 'Verification rules must be an ID-indexed mapping')
             return report
-        if task['task_type'] == 'transport':
+        if task['task_type'] in ('transport', 'lifting'):
             unit_ids = [unit['load_unit_id'] for unit in task['payload']['load_units']]
             if len(unit_ids) != len(set(unit_ids)):
                 error('POLICY.DUPLICATE_LOAD_UNIT', 'Transport load_unit_id values must be unique')
@@ -112,7 +124,8 @@ class VerificationPolicyValidator:
             if not rule_report.valid:
                 continue
             rule_type = ('navigation' if key[0] == 'navigation_goal' else
-                         'inspection' if key[0] == 'inspection_request' else 'transport')
+                         'inspection' if key[0] == 'inspection_request' else
+                         'lifting' if key[0] == 'lifting_phase' else 'transport')
             if rule['verification_rule_id'] != rid or rule['task_type'] != rule_type:
                 error('POLICY.RULE_MISMATCH', f'Rule {rid} does not match its ID or {rule_type} task family')
                 continue
@@ -199,6 +212,22 @@ class VerificationPolicyValidator:
             gate_name = self._gate_name(checkpoint)
             if rid not in gates.get(gate_name, {}).get('requirements', []):
                 error('POLICY.GATE_COVERAGE', f'{rid} missing from {gate_name}')
+        if task['task_type'] == 'lifting':
+            mandatory = {'pre_lift': {'load_identity', 'mass_and_capacity_compatible'},
+                         'attachment': {'rigging_confirmed'},
+                         'transfer': {'transfer_within_limits'},
+                         'placement': {'load_at_destination'},
+                         'release': {'load_supported_and_released'}}
+            for unit in task['payload']['load_units']:
+                rule = rules.get(unit['verification_rule_id'], {})
+                for phase, required in mandatory.items():
+                    available = set(enabled_rules(dict(rule)).get(phase, {})) if phase in rule else set()
+                    if not required <= available:
+                        error('POLICY.LIFTING_SAFETY_FLOOR',
+                              f'{unit["load_unit_id"]}/{phase}: mandatory lifting checks disabled/missing')
+            for requirement in policy['requirements']:
+                if requirement['handling']['level'] != 'blocking':
+                    error('POLICY.LIFTING_BLOCKING', 'All lifting gates must be blocking')
         if task['task_type'] == 'transport':
             for endpoint in ('source', 'destination'):
                 rule_id = task[endpoint]['arrival_pose']['navigation_verification_rule_id']

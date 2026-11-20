@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/joint_definition.schema.json",
+  "title": "Joint inventory: physical type, functional role and commandability",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "joint_name": {
+      "$ref": "common.schema.json#/$defs/identifier"
+    },
+    "joint_type": {
+      "enum": [
+        "REVOLUTE",
+        "CONTINUOUS",
+        "PRISMATIC",
+        "FIXED"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actuation": {
+      "enum": [
+        "ACTUATED",
+        "PASSIVE"
+      ]
+    },
+    "command_interface": {
+      "enum": [
+        "position",
+        "velocity",
+        "effort"
+      ]
+    },
+    "position_unit": {
+      "enum": [
+        "RAD",
+        "M"
+      ]
+    }
+  },
+  "required": [
+    "joint_name",
+    "joint_type",
+    "actuation",
+    "position_unit"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "joint_type": {
+            "enum": [
+              "REVOLUTE",
+              "CONTINUOUS"
+            ]
+          }
+        },
+        "required": [
+          "joint_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "position_unit": {
+            "const": "RAD"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "joint_type": {
+            "enum": [
+              "PRISMATIC",
+              "FIXED"
+            ]
+          }
+        },
+        "required": [
+          "joint_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "position_unit": {
+            "const": "M"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "actuation": {
+            "const": "PASSIVE"
+          }
+        },
+        "required": [
+          "actuation"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "command_interface"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "actuation": {
+            "const": "ACTUATED"
+          }
+        },
+        "required": [
+          "actuation"
+        ]
+      },
+      "then": {
+        "required": [
+          "command_interface"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "joint_type": {
+            "const": "FIXED"
+          }
+        },
+        "required": [
+          "joint_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actuation": {
+            "const": "PASSIVE"
+          }
+        }
+      }
+    }
+  ]
+}

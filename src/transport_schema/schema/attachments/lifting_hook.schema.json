@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "attachments/lifting_hook.schema.json",
+  "title": "Declared lifting interface, not an automatic rigging certificate",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "attachment_id": {
+      "$ref": "../common/common.schema.json#/$defs/identifier"
+    },
+    "type": {
+      "const": "lifting_hook"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "contains": {
+        "const": "load_attachment_interface"
+      }
+    },
+    "mount": {
+      "type": "object",
+      "required": [
+        "parent_ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "parent_ref": {
+          "$ref": "../common/common.schema.json#/$defs/identifier"
+        }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "required": [
+        "attachment_frame_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attachment_frame_id": {
+          "$ref": "../common/common.schema.json#/$defs/identifier"
+        }
+      }
+    },
+    "payload_limits": {
+      "type": "object",
+      "required": [
+        "max_suspended_mass_kg"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_suspended_mass_kg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "manufacturer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/artifact.schema.json"
+      }
+    }
+  },
+  "required": [
+    "attachment_id",
+    "type",
+    "roles",
+    "mount",
+    "frames",
+    "payload_limits"
+  ]
+}

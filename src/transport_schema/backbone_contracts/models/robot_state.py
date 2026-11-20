@@ -99,6 +99,10 @@ class RobotState(ContractModel):
         return self.get_value('subsystems.manipulators', [])
 
     @property
+    def cranes(self) -> list[dict[str, Any]]:
+        return self.get_value('subsystems.cranes', [])
+
+    @property
     def grippers(self) -> list[dict[str, Any]]:
         return self.get_value('subsystems.grippers', [])
 

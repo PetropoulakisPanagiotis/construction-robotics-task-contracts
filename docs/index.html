@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Construction Robotics Task Contracts | Robot-Grounded Information Framework">
   <meta property="og:description" content="Modular contracts · configurable resolution · conservative task screening · evidence-based verification">
-  <meta property="og:image" content="assets/overview.svg">
+  <meta property="og:image" content="assets/architecture-framework.png">
   <title>Construction Robotics Task Contracts | IBRC Information Contracts</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/styles.css">
@@ -53,13 +53,14 @@
           </div>
           <div class="byline">
             <strong>Panagiotis Petropoulakis</strong> · Tamira Wrabel · Sebastian Esser<br>
-            Suhyung Jang · Mohammad Reza Kolani · André Borrmann
+            Mohammad Reza Kolani · André Borrmann
             <span>Technical University of Munich · Georg Nemetschek Institute</span>
           </div>
         </div>
-        <div class="hero-visual" role="img" aria-label="Architecture illustrating construction intent, revisioned information contracts, validation and screening, and execution evidence leading to verified outcomes">
-          <img src="assets/overview.svg" alt="Task-centric information flow from construction intent through revisioned contracts, resolution and validation to execution feedback and outcome verification" width="670" height="528">
-        </div>
+        <figure class="hero-visual paper-figure paper-figure-architecture">
+          <img src="assets/architecture-framework.png" alt="Contract-based extension of the Information Backbone: construction planners, resource storage, agent registry, contract library, information resolution, layered validation and outcome verification, connected to robotic platforms through Kafka." width="2048" height="1605" decoding="async">
+          <figcaption><strong>Framework architecture (paper Figure 1).</strong> Revisioned definitions and rules, registered instances, supporting resources, and validation are separated from robot-local execution.</figcaption>
+        </figure>
       </div>
       <div class="container hero-caption"><span class="caption-line"></span> Information correctness is not physical task completion.</div>
     </section>
@@ -84,6 +85,10 @@
           <div class="workflow-step"><span class="step-n">03</span><h3>Validate</h3><p>Check contract structure, consistency and unresolved prerequisites.</p><span class="step-foot">L1–L4 assessment</span></div>
           <div class="workflow-step"><span class="step-n">04</span><h3>Verify</h3><p>Assess execution feedback and evidence against task-specific criteria.</p><span class="step-foot">Outcome assessment</span></div>
         </div>
+        <figure class="paper-figure paper-figure-flow">
+          <img src="assets/information-verification-flow.png" alt="Information processing and verification flow: specify task, bind information, resolve permitted gaps, validate and screen, robot-side admission, robot execution, feedback and evidence, then outcome verification and issue handling." width="2048" height="1381" loading="lazy" decoding="async">
+          <figcaption><strong>Information processing and verification (paper Figure 2).</strong> Offline assessment precedes robot-side admission; execution feedback and evidence support outcome verification and possible task revision.</figcaption>
+        </figure>
         <p class="workflow-caution"><strong>Execution lifecycle.</strong> Robot State shows the latest current_execution (READY → STARTING → RUNNING → VERIFYING); Feedback carries command_ack (ACCEPTED / REJECTED), execution_state transitions, stage progress and evidence. COMPLETED requires reconciled Backbone verification. IFC targets identify elements in a model revision, not physical navigation goals.</p>
         <p class="workflow-caution"><strong>Runtime boundary.</strong> Static screening does not authorize robot motion; live admission and local safety controls are separate.</p>
       </div>
@@ -269,12 +274,11 @@
             </div>
           </div>
         </section>
-        <details class="figure-details"><summary>Additional figure: semantic zones and spatial grounding <span>Expand figure</span></summary><figure><img src="assets/spatial-grounding.png" loading="lazy" alt="Detailed diagram showing semantic zone topology, geometry, environment resources, and resolution into robot task contracts"><figcaption>Illustrative zone-to-task grounding diagram. Environment metadata does not substitute for map assets, spatial registration or runtime transform checks.</figcaption></figure></details>
       </div>
     </section>
 
     <section class="section publication-section" id="publication" aria-labelledby="publication-heading">
-      <div class="container publication-grid"><div><div class="section-label">08 / PAPER</div><h2 id="publication-heading">Paper & citation</h2><p>Grounding Construction Information in Robotic Tasks: A Task-Centric Framework for Context-Aware Validation and Evidence-Based Verification.</p><p class="pub-authors">P. Petropoulakis, T. Wrabel, S. Esser, S. Jang, M. R. Kolani, A. Borrmann</p></div><div class="publication-card"><span class="viewer-overline">PUBLICATION STATUS</span><h3>Paper link coming soon</h3><p>Add the publication URL in <code>data/examples.js</code> when it becomes available. The site updates its paper buttons automatically.</p><a class="text-link" href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></div>
+      <div class="container publication-grid"><div><div class="section-label">08 / PAPER</div><h2 id="publication-heading">Paper & citation</h2><p>Grounding Construction Information in Robotic Tasks: A Task-Centric Framework for Context-Aware Validation and Evidence-Based Verification.</p><p class="pub-authors">P. Petropoulakis, T. Wrabel, S. Esser, M. R. Kolani, A. Borrmann</p></div><div class="publication-card"><span class="viewer-overline">PUBLICATION STATUS</span><h3>Paper link coming soon</h3><p>Add the publication URL in <code>data/examples.js</code> when it becomes available. The site updates its paper buttons automatically.</p><a class="text-link" href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></div>
     </section>
   </main>
 

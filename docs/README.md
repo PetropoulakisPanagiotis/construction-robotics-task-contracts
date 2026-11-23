@@ -38,7 +38,7 @@ The public project/site name is **Construction Robotics Task Contracts**, matchi
 | Project branding, hero description, abstract, authors, experimental results and CQ summary | `index.html` |
 | Colors, spacing, mobile layout | `assets/styles.css` |
 | CQ result exports | `data/competency_questions.json`, `data/competency_questions.csv` |
-| Figures | `assets/overview.svg` and `assets/spatial-grounding.png` |
+| Figures | `assets/architecture-framework.png` (paper Fig. 1) and `assets/information-verification-flow.png` (paper Fig. 2) |
 
 The homepage's primary button opens the interactive Python workbench in a new tab when `config.workbench_url` contains its deployed Render HTTPS URL. Until then, it says **Explore examples** and links to the existing on-page contract viewer (which is not the Python validator). Example:
 
@@ -87,9 +87,9 @@ index.html
 assets/
   styles.css
   site.js
-  overview.svg
+  architecture-framework.png
+  information-verification-flow.png
   favicon.svg
-  spatial-grounding.png
 data/
   examples.js
   competency_questions.json

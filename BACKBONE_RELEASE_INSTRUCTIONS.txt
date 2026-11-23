@@ -1,0 +1,22 @@
+BACKBONE CONTRACTS — VERSION & RELEASE RULES
+Repository: PetropoulakisPanagiotis/construction-robotics-task-contracts
+Canonical branch: main
+Scope: Standalone/decentralized contracts package; independent of husky-main/autonomy.
+Python distribution: backbone-contracts | Python import: backbone_contracts
+Current version on main (verified 2026-11-23): 3.23.0
+A package version is NOT proof of a published Git tag or GitHub Release.
+
+MANDATORY FOR EVERY UPDATE
+1. Inspect this repository's main branch before editing. Use pyproject.toml [project].version as the single package-version source of truth. Never use another repository's branch/version rules.
+2. Update this file IN THE SAME COMMIT: add one short release-note entry (version | added/changed/removed | migration if breaking). Keep the version shown above synchronized with pyproject.toml.
+3. Use SemVer: PATCH = compatible fix, MINOR = backward-compatible feature, MAJOR = breaking API/contract change. Each schema_version is separate; update changed schemas and their references explicitly.
+4. Keep one clean current API. Remove replaced fields, aliases, obsolete examples, and legacy wrappers unless compatibility is explicitly requested. Document breaking migrations; do not silently accept old payloads.
+5. Update schemas, Python models, validators, admission logic, builders (if implemented), examples, docs, CLI/GUI, and tests together. Preserve existing style and make focused changes.
+6. Adapter-facing helpers may be added: build_task(...), build_command(...), build_feedback(...), build_robot_state(...). These are PROPOSED until implemented; validate output against the contracts, do not invent required facts, and keep ROS/Kafka adapters outside the contract core.
+7. Prefer one adapter-facing validation entry point, if implemented: validate_payload(kind, payload, context) -> ValidationReport (structured findings and decision). Reuse existing validators; do not build a second validation engine. Schema validity is not task admission or robot-local safety authorization.
+8. Run the repository's tests (e.g. bash scripts/test_contracts.sh -q), including schema/example checks and relevant regression tests. Check identity/revisions, duplicates, stale commands, and unknown critical properties.
+9. After tests pass on a finalized main commit, create an annotated Git tag vX.Y.Z IN THIS REPOSITORY and optionally publish a GitHub Release. Verify that the tag points to the tested commit. Never claim a tag/release exists until checked.
+10. Adapters and other repositories consume a pinned release/tag; do not require them to follow this repository's main branch or modify their files as part of a contracts release.
+
+RELEASE NOTES — newest first; one concise entry per release
+3.23.0 | Current package version on main as of 2026-11-23; baseline for future changes. | Git tag/release not established by version metadata alone.

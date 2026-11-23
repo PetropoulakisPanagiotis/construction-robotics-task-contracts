@@ -10,7 +10,7 @@ from .robot_state_validator import RobotStateValidator
 
 
 LEGAL_STATES = {'START': ('READY',), 'PAUSE': ('RUNNING',),
-                'RESUME': ('PAUSED',), 'CANCEL': ('READY', 'RUNNING', 'PAUSED')}
+                'RESUME': ('PAUSED',), 'CANCEL': ('READY', 'STARTING', 'RUNNING', 'PAUSING', 'PAUSED', 'RESUMING')}
 MOTION_START_ACTIONS = frozenset(('START', 'RESUME'))
 
 
@@ -66,6 +66,18 @@ class TaskCommandValidator:
                 review=starts)
             return blocking, other
 
+        execution = state.get('current_execution')
+        if execution is not None:
+            mismatched = [field for field in ('task_id', 'task_revision')
+                          if execution[field] != task[field]]
+            if mismatched:
+                add('COMMAND.ACTIVE_TASK_CONFLICT',
+                    'Robot current_execution does not match task: ' + ', '.join(mismatched), block=starts)
+            expected_status = 'READY' if action == 'START' else 'PAUSED' if action == 'RESUME' else None
+            if expected_status is not None and execution['status'] != expected_status:
+                add('COMMAND.EXECUTION_STATUS_CONFLICT',
+                    f'{action} requires current_execution.status {expected_status}, '
+                    f'reported {execution["status"]}', block=True)
         operational = state['operational_state']
         if starts:
             expected = 'READY' if action == 'START' else 'PAUSED'
@@ -204,6 +216,10 @@ class TaskCommandValidator:
         if (current_state != command['expected_state'] or
                 current_state not in LEGAL_STATES[command['action']]):
             problems.append('stale precondition or illegal command transition')
+        if robot_state is not None and isinstance(robot_state, Mapping):
+            active = robot_state.get('current_execution')
+            if isinstance(active, Mapping) and active.get('execution_id') != execution_id:
+                problems.append('robot current_execution execution_id mismatch')
         composite = task['task_type'] == 'composite'
         findings: list[dict] = []
         if not composite and not problems:

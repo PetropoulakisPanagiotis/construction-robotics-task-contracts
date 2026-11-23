@@ -225,3 +225,7 @@ reviewed_inputs:
   source.load_pose.position.x: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
   source.load_pose.position.y: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
   source.load_pose.position.z: Reviewed, producer-owned declaration or observation; never inferred or automatically filled.
+  targets[].element_ref: Task producer declares the intended IFC element reference; never infer identity from geometry.
+  targets[].element_ref.model_ref: Source model identity must be registered and verified externally.
+  targets[].element_ref.revision_ref: Exact model revision must be supplied, not guessed.
+  targets[].element_ref.global_id: IFC GlobalId requires authoritative model lookup; declaration alone is not proof.

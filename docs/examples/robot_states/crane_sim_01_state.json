@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.13",
+  "schema_version": "3.0",
   "robot_id": "crane_sim_01",
   "profile_revision": "crane_sim_config_review_01",
   "sequence": 1,

@@ -27,6 +27,17 @@ class TaskFeedback(SchemaContract):
     def event_id(self) -> str:
         return self.require_value('event_id')
 
+    @property
+    def event_type(self) -> str:
+        return self.require_value('event_type')
+
+    @property
+    def command_id(self) -> str | None:
+        """Command identity only on command acknowledgment feedback."""
+        if self.event_type != 'command_ack':
+            return None
+        return self.get_value('data.command_id')
+
     def check_local(self):
         """Validate the timestamp chain within a single feedback envelope."""
         from ..timestamps import parse_timestamp

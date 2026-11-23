@@ -95,7 +95,7 @@ def test_localized_requires_pose_frame_and_timestamp(status):
 
 def test_global_status_enum_and_optional_velocity_unchanged():
     schema=SchemaRegistry().schemas['robot_state.schema.json']
-    assert schema['properties']['schema_version']['const']=='2.12'
+    assert schema['properties']['schema_version']['const']=='3.0'
     assert schema['properties']['operational_state']['enum']==['STANDBY','READY','EXECUTING','PAUSED','FAULT','ESTOP','UNKNOWN']
     for kind in ('mobile_base','manipulator','gripper'):
         spec=SchemaRegistry().schemas[f'{kind}.schema.json']

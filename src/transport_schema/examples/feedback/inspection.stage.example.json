@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "inspect_demo_001",
     "task_revision": 4,
     "execution_id": "exec_inspection_001",
@@ -13,7 +13,7 @@
     "message": "acquiring_data running"
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "inspect_demo_001",
     "task_revision": 4,
     "execution_id": "exec_inspection_001",

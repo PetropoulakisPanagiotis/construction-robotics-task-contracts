@@ -4,3 +4,6 @@ CQ2,Can declared navigation capability dependencies and sensor bindings be trace
 CQ3,Can a navigation goal be connected to a semantic zone and an explicitly revisioned environment-map asset?,True,OFFLINE_DECLARED_INFORMATION_ONLY
 CQ4,"Can navigation, inspection, and transport tasks express distinct requirements using the same versioned task schema?",True,OFFLINE_DECLARED_INFORMATION_ONLY
 CQ5,Can a transport task reference load-unit-specific delivery checks and an explicit completion gate?,True,OFFLINE_DECLARED_INFORMATION_ONLY
+CQ6,Can an accepted task/run be read from Robot State without duplicating the command acknowledgment?,True,OFFLINE_DECLARED_INFORMATION_ONLY
+CQ7,Can command acceptance be distinguished from the subsequent RUNNING execution transition?,True,OFFLINE_DECLARED_INFORMATION_ONLY
+CQ8,Can inspection tasks reference IFC elements while explicitly keeping model verification unresolved?,True,OFFLINE_DECLARED_INFORMATION_ONLY

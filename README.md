@@ -18,6 +18,10 @@ Revisioned information contracts, offline validation, information resolution, an
 
 The public Python import name remains `backbone_contracts`; only its source location changed. Contract schemas, examples, demo fixtures, local registry, resolution settings, test suite, and offline experimental evaluation remain together under `src/transport_schema/`.
 
+## Execution lifecycle (v4.0.0, unreleased)
+
+Robot State includes optional `current_execution` (task ID/revision/run/status) without command history. Feedback carries `command_ack` (ACCEPTED/REJECTED linked to `command_id`), `execution_state` transitions, `task_rejection`, plus existing stage/observation/issue reports. Verified `COMPLETED` requires independent Backbone verification reconciliation. Task `targets[]` references IFC elements within an exact model/revision. Localization positions use `x/y/z` in metres, not `x_m/y_m/z_m`. See [the contract library guide](src/transport_schema/README.md) and the [site examples](docs/index.html). Breaking migration details are in `BACKBONE_RELEASE_INSTRUCTIONS.txt`.
+
 ## Installation
 
 From the repository root (Python 3.10+):

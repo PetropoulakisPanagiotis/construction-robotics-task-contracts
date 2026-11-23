@@ -18,7 +18,7 @@ def test_predeclared_competency_answer(question):
 
 def test_competency_catalog_is_distinct_from_e1_to_e4():
     questions = run.load_questions()
-    assert [question['id'] for question in questions] == [f'CQ{i}' for i in range(1, 6)]
+    assert [question['id'] for question in questions] == [f'CQ{i}' for i in range(1, 9)]
     assert all(question['sources'] and question['expected_answer'] for question in questions)
 
 
@@ -37,7 +37,7 @@ def test_cli_reports_all_questions(tmp_path):
     assert run.main(['--strict', '--output', str(tmp_path)]) == 0
     import json
     result = json.loads((tmp_path / 'questions.json').read_text(encoding='utf-8'))
-    assert result['total'] == result['matches_expected'] == 5
+    assert result['total'] == result['matches_expected'] == 8
     assert result['not_counted_in_e1_to_e4'] is True
     assert result['runtime_admission'] == 'NOT_ASSESSED'
     assert result['physical_evidence'] == 'NOT_ASSESSED'

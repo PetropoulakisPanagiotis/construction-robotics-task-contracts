@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "robot_state/robot_state.schema.json",
-  "title": "Robot State v2.12 — map-independent localization observations",
-  "description": "Generic robot-state snapshot with at least one functional subsystem; each reported base, manipulator or gripper requires control_state. Optional top-level power; status and motion are independent; controller ENABLED is not task admission. STANDBY means healthy but not immediately execution-ready; READY does not grant task admission.",
+  "title": "Robot State v3.0 — current execution and map-independent observations",
+  "description": "Generic robot-state snapshot with at least one functional subsystem; each reported base, manipulator or gripper requires control_state. Optional top-level power; status and motion are independent; controller ENABLED is not task admission. STANDBY means healthy but not immediately execution-ready; READY does not grant task admission. current_execution is a robot-local snapshot; it does not acknowledge commands or independently establish verified completion.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -17,10 +17,7 @@
   ],
   "properties": {
     "schema_version": {
-      "enum": [
-        "2.12",
-        "2.13"
-      ]
+      "const": "3.0"
     },
     "robot_id": {
       "$ref": "../common/common.schema.json#/$defs/identifier"
@@ -166,6 +163,48 @@
       "description": "Current status of declared runtime-changeable mounts only. Omit for a robot without dynamic mounts; when declared, profile context requires a report per mount. ATTACHED is a report, not proof of mechanical locking.",
       "items": {
         "$ref": "attachments/attachment.schema.json"
+      }
+    },
+    "current_execution": {
+      "type": "object",
+      "description": "Optional accepted task/run binding; omit when no execution is reserved. COMPLETED only after authoritative verification is reconciled.",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "task_revision",
+        "execution_id",
+        "status"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "task_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "execution_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "STARTING",
+            "RUNNING",
+            "PAUSING",
+            "PAUSED",
+            "RESUMING",
+            "CANCELING",
+            "CANCELED",
+            "VERIFYING",
+            "COMPLETED",
+            "FAILED"
+          ]
+        }
       }
     }
   }

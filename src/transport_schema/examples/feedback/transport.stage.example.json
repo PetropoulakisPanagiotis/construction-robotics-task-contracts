@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -22,7 +22,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -44,7 +44,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -57,7 +57,7 @@
     "message": "loading running"
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -70,7 +70,7 @@
     "message": "loading completed"
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -92,7 +92,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -114,7 +114,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -127,7 +127,7 @@
     "message": "unloading running"
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",

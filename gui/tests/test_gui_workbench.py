@@ -432,7 +432,10 @@ def test_curated_demo_covers_top_level_gui_document_kinds():
     assert len({d['path'] for d in documents}) == len(documents)
     report = validate_workspace([dict(id=f'demo_{i}', **d)
                                  for i, d in enumerate(documents)])
-    assert report['summary']['rejected'] == 0
+    rejected = {item['path'] for item in report['documents']
+                if item['report']['decision'] == 'REJECTED'}
+    # Deliberately unregistered crane Cartesian frames must be rejected, not treated as admissible.
+    assert rejected == {'tasks/lifting_cartesian.json', 'tasks/lifting_hook_pose.json'}
     # Offline samples may require review; they do not grant execution or evidence trust.
     assert report['summary']['review_required'] > 0
 
@@ -441,7 +444,7 @@ def test_curated_templates_copy_actual_demo_documents():
     templates = load_demo_templates()['templates']
     families = {json.loads(t['text']).get('task_type') for t in templates
                 if t['kind'] == 'task'}
-    assert families == {'navigation', 'transport', 'inspection', 'composite'}
+    assert families == {'navigation', 'transport', 'inspection', 'composite', 'lifting'}
     assert {t['group'] for t in templates} >= {
         'Tasks', 'Robot & environment', 'Policies & verification',
         'Configuration', 'Advanced · execution & evidence',
@@ -572,3 +575,24 @@ def test_http_hosted_optional_password():
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+
+def test_execution_and_ifc_templates_follow_current_schemas():
+    """The workbench exposes updated contract examples, not legacy payload shapes."""
+    from backbone_contracts.validation.schema_validator import SchemaValidator
+    validator = SchemaValidator()
+    templates = {entry['id']: entry for entry in load_demo_templates()['templates']}
+    expected = {
+        'task_ifc_targets': 'task.schema.json',
+        'state_task_ready': 'robot_state.schema.json',
+        'feedback_start_ack': 'feedback.schema.json',
+        'feedback_running': 'feedback.schema.json',
+        'feedback_task_rejected': 'feedback.schema.json',
+    }
+    for identity, schema in expected.items():
+        assert identity in templates
+        data = json.loads(templates[identity]['text'])
+        assert validator.check(data, schema).valid, identity
+    assert 'last_command' not in json.loads(templates['state_task_ready']['text'])
+    assert json.loads(templates['feedback_start_ack']['text'])['data']['status'] == 'ACCEPTED'
+    assert json.loads(templates['task_ifc_targets']['text'])['targets'][0]['element_ref']['model_ref'] == 'LAB_BIM'

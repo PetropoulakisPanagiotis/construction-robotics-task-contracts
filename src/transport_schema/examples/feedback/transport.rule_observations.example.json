@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "robot_id": "husky_01",
@@ -25,7 +25,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "robot_id": "husky_01",
@@ -50,7 +50,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "robot_id": "husky_01",
@@ -75,7 +75,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "robot_id": "husky_01",
@@ -100,7 +100,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "robot_id": "husky_01",
@@ -125,7 +125,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "robot_id": "husky_01",
@@ -146,7 +146,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -168,7 +168,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -181,7 +181,7 @@
     "event_at": "2026-10-29T17:02:01Z"
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",
@@ -203,7 +203,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "transport_demo_001",
     "task_revision": 4,
     "execution_id": "exec_transport_001",

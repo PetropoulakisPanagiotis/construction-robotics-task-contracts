@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "event_id": "rgb_record_01",
     "task_id": "inspect_vlm_only_demo_001",
     "task_revision": 4,
@@ -21,7 +21,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "event_id": "depth_record_01",
     "task_id": "inspect_vlm_only_demo_001",
     "task_revision": 4,
@@ -42,7 +42,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "event_id": "vlm_result_01",
     "task_id": "inspect_vlm_only_demo_001",
     "task_revision": 4,
@@ -73,7 +73,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "inspect_vlm_only_demo_001",
     "task_revision": 4,
     "execution_id": "exec_inspection_vlm_001",

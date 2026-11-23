@@ -152,7 +152,7 @@ def test_conditional_required_fields():
     loc['status'] = 'LOST'
     assert validator.check(doc, 'robot_state.schema.json').valid  # LOST must not carry pose.
     loc['pose'] = {
-        'position': {'x_m': 0, 'y_m': 0, 'z_m': 0},
+        'position': {'x': 0, 'y': 0, 'z': 0},
         'orientation': {'x': 0, 'y': 0, 'z': 0, 'w': 1}}
     assert not validator.check(doc, 'robot_state.schema.json').valid
     resolved = ResolutionEngine('ASSISTED', document_type='robot_state').resolve(doc)

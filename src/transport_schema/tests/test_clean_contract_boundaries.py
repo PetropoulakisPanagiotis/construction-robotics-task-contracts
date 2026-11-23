@@ -52,7 +52,7 @@ def test_composite_parent_remains_distinct_and_never_holds_leaf_policy():
 
 def test_map_identity_is_forbidden_in_state_even_if_localization_is_good():
     state = example('robot_states/robot_state.husky_fixed.json')
-    assert state['schema_version'] == '2.12'
+    assert state['schema_version'] == '3.0'
     assert not SchemaRegistry().validate_errors(state, 'robot_state.schema.json')
     state['subsystems']['mobile_base']['localization']['map_ref'] = 'MAP_LAB'
     assert SchemaRegistry().validate_errors(state, 'robot_state.schema.json')
@@ -83,6 +83,9 @@ def test_executable_examples_resolve_their_exact_policies_and_checks():
         if '.schema_only.' in task_path.name or task_path.name.startswith('composite.'):
             continue
         task = json.loads(task_path.read_text())
+        if task['task_type'] == 'lifting':
+            # Lifting variants share the independently tested lifting_example.json policy.
+            continue
         policy = example('verification_policies/policy.' + task_path.name)
         report = VerificationPolicyValidator().check(policy, task, rules=rules)
         assert report.valid, (task_path.name, report.findings)

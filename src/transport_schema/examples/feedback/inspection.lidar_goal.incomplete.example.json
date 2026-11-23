@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "inspect_lidar_goal_demo",
     "task_revision": 4,
     "robot_id": "husky_01",
@@ -21,7 +21,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "inspect_lidar_goal_demo",
     "task_revision": 4,
     "execution_id": "exec_inspection_lidar_demo",
@@ -42,7 +42,7 @@
     }
   },
   {
-    "schema_version": "2.1",
+    "schema_version": "3.0",
     "task_id": "inspect_lidar_goal_demo",
     "task_revision": 4,
     "execution_id": "exec_inspection_lidar_demo",

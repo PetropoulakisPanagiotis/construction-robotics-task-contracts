@@ -28,7 +28,7 @@ def test_3d_pose_is_structurally_required_and_quaternion_normalized():
     doc = husky()
     loc=doc['subsystems']['mobile_base']['localization']
     assert set(loc['pose']) == {'position', 'orientation'}
-    assert all(x in loc['pose']['position'] for x in ('x_m', 'y_m', 'z_m'))
+    assert all(x in loc['pose']['position'] for x in ('x', 'y', 'z'))
     assert validate(doc).valid
     assert abs(sum(x*x for x in loc['pose']['orientation'].values())-1.0) < 1e-9
 
@@ -60,7 +60,7 @@ def test_known_localization_requires_complete_pose_context(field):
 
 def test_yaw_only_pose_is_not_accepted():
     doc=husky()
-    doc['subsystems']['mobile_base']['localization']['pose']={'x_m':1,'y_m':2,'yaw_rad':0.4}
+    doc['subsystems']['mobile_base']['localization']['pose']={'x':1,'y':2,'yaw_rad':0.4}
     assert not validate(doc).valid
 
 
@@ -146,17 +146,17 @@ def test_localization_replacement_uses_schema_and_unavailable_helper():
     with pytest.raises(ContractValidationError):
         model.set_value('subsystems.mobile_base.localization', {
             'status': 'OK',
-            'pose': {'x_m': 0, 'y_m': 0, 'yaw_rad': 0},
+            'pose': {'x': 0, 'y': 0, 'yaw_rad': 0},
         })
     assert model.to_dict() == original
     model.set_value('subsystems.mobile_base.localization', {
         'status': 'OK',
         'frame_id': 'map',
-        'pose': {'position': {'x_m': 1, 'y_m': 2, 'z_m': 3},
+        'pose': {'position': {'x': 1, 'y': 2, 'z': 3},
                  'orientation': {'x': 0, 'y': 0, 'z': 0, 'w': 1}},
         'observed_at': '2026-10-19T11:59:59Z',
     })
-    assert model.mobile_base['localization']['pose']['position']['z_m'] == 3
+    assert model.mobile_base['localization']['pose']['position']['z'] == 3
     with pytest.warns(UserWarning, match='pose removed'):
         model.set_localization_unavailable('LOST', observed_at='2026-10-19T12:00:00Z')
     assert 'pose' not in model.mobile_base['localization']

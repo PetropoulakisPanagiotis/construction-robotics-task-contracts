@@ -81,3 +81,7 @@ reviewed_inputs:
     producer, never synthesize.
   data.outputs[].evidence_ref: Producer-owned input; supply from the authoritative
     contract producer, never synthesize.
+  data.action: Command acknowledgement copies the original requested action; never infer from execution state.
+  data.command_id: Command acknowledgement must identify the actual command_id, with durable deduplication.
+  data.reason_code: Rejection code comes from the rejecting executor/admission component.
+  data.status: Acknowledgment or execution transition status comes from its authoritative owner.

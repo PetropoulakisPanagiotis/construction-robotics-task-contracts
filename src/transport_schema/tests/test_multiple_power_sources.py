@@ -25,7 +25,7 @@ def profile(name):
 
 def test_schema_structure_version_and_required_nonempty_subsystems():
     schema = SchemaRegistry().schemas['robot_state.schema.json']
-    assert schema['properties']['schema_version']['const'] == '2.12'
+    assert schema['properties']['schema_version']['const'] == '3.0'
     assert 'power' not in schema['required']
     assert 'power' not in schema['properties']['subsystems']['properties']
     assert schema['properties']['subsystems']['minProperties'] == 1

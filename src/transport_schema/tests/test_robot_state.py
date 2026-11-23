@@ -51,7 +51,7 @@ def test_all_local_schemas_load():
     r = SchemaRegistry()
     assert 'attachment.schema.json' in r.schemas
     assert 'robot_state_profile_context.schema.json' in r.schemas
-    assert r.schemas['robot_state.schema.json']['properties']['schema_version']['const'] == '2.12'
+    assert r.schemas['robot_state.schema.json']['properties']['schema_version']['const'] == '3.0'
     assert 'active_carrier_id' not in r.schemas['robot_state.schema.json']['properties']
 
 

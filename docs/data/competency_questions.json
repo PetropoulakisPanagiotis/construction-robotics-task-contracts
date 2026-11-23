@@ -1,9 +1,9 @@
 {
-  "assessment": "CQ1-CQ5: RQ1 representational coverage",
-  "generated_at_utc": "2026-11-19T18:47:49.981316+00:00",
-  "dataset_sha256": "feb71961278d4ec093d247252049f54e575a6cde05ebaf6022a672c361ea4fa7",
-  "total": 5,
-  "matches_expected": 5,
+  "assessment": "CQ1-CQ8: offline representational and execution-contract coverage",
+  "generated_at_utc": "2026-11-23T09:41:42.915504+00:00",
+  "dataset_sha256": "b521cb5c8062d8fbcdcb4037b81a8e643028b89d17e4fed143668f5c1fd3d1f7",
+  "total": 8,
+  "matches_expected": 8,
   "not_counted_in_e1_to_e4": true,
   "runtime_admission": "NOT_ASSESSED",
   "physical_evidence": "NOT_ASSESSED",
@@ -189,6 +189,80 @@
         "completion_rule": "ALL_MANDATORY_ACCEPTED",
         "delivery_requirements_in_completion_gate": true,
         "execution_evidence_assessed": false
+      },
+      "matches_expected": true,
+      "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"
+    },
+    {
+      "id": "CQ6",
+      "question": "Can an accepted task/run be read from Robot State without duplicating the command acknowledgment?",
+      "source_files": [
+        "examples/robot_states/robot_state.husky_task_ready.example.json",
+        "examples/commands/start.example.json"
+      ],
+      "expected_answer": {
+        "robot_id": "husky_01",
+        "accepted_task_id": "nav_demo_001",
+        "execution_id_matches": true,
+        "revision_matches": true,
+        "ready_before_start": true,
+        "command_ack_in_state": false
+      },
+      "observed_answer": {
+        "robot_id": "husky_01",
+        "accepted_task_id": "nav_demo_001",
+        "execution_id_matches": true,
+        "revision_matches": true,
+        "ready_before_start": true,
+        "command_ack_in_state": false
+      },
+      "matches_expected": true,
+      "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"
+    },
+    {
+      "id": "CQ7",
+      "question": "Can command acceptance be distinguished from the subsequent RUNNING execution transition?",
+      "source_files": [
+        "examples/commands/start.example.json",
+        "examples/feedback/event.command_ack.start.example.json",
+        "examples/feedback/event.execution.running.example.json"
+      ],
+      "expected_answer": {
+        "ack_status": "ACCEPTED",
+        "command_id_matches": true,
+        "transition_status": "RUNNING",
+        "same_execution": true,
+        "running_is_distinct_from_ack": true
+      },
+      "observed_answer": {
+        "ack_status": "ACCEPTED",
+        "command_id_matches": true,
+        "transition_status": "RUNNING",
+        "same_execution": true,
+        "running_is_distinct_from_ack": true
+      },
+      "matches_expected": true,
+      "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"
+    },
+    {
+      "id": "CQ8",
+      "question": "Can inspection tasks reference IFC elements while explicitly keeping model verification unresolved?",
+      "source_files": [
+        "examples/tasks/inspection.ifc_targets.example.json"
+      ],
+      "expected_answer": {
+        "target_count": 1,
+        "model_revision_declared": true,
+        "all_have_global_id": true,
+        "element_type": "IfcWall",
+        "model_existence_verified": false
+      },
+      "observed_answer": {
+        "target_count": 1,
+        "model_revision_declared": true,
+        "all_have_global_id": true,
+        "element_type": "IfcWall",
+        "model_existence_verified": false
       },
       "matches_expected": true,
       "assessment_scope": "OFFLINE_DECLARED_INFORMATION_ONLY"

@@ -421,6 +421,51 @@
       "group": "Verification & operations",
       "description": "Blocking verification gates; no inferred PASS.",
       "filename": "crane_lifting.json"
+    },
+    {
+      "id": "task_ifc_targets",
+      "kind": "task",
+      "path": "tasks/inspection.ifc_targets.json",
+      "title": "Inspection with IFC targets",
+      "group": "Tasks",
+      "description": "Unresolved illustrative IFC identity; model/revision/GlobalId require independent lookup.",
+      "filename": "inspection_ifc_targets.json"
+    },
+    {
+      "id": "state_task_ready",
+      "kind": "robot_state",
+      "path": "robot_state/husky_ready.json",
+      "title": "Robot state — task READY",
+      "group": "Robot & environment",
+      "description": "Illustrative accepted task binding; no START command.",
+      "filename": "robot_state_task_ready.json"
+    },
+    {
+      "id": "feedback_start_ack",
+      "kind": "feedback",
+      "path": "feedback/event.command_ack.start.example.json",
+      "title": "Feedback — START accepted",
+      "group": "Commands & feedback",
+      "description": "Command correlation by command_id; acceptance does not prove running.",
+      "filename": "feedback_start_ack.json"
+    },
+    {
+      "id": "feedback_running",
+      "kind": "feedback",
+      "path": "feedback/event.execution.running.example.json",
+      "title": "Feedback — RUNNING",
+      "group": "Commands & feedback",
+      "description": "Event transition from local executor.",
+      "filename": "feedback_running.json"
+    },
+    {
+      "id": "feedback_task_rejected",
+      "kind": "feedback",
+      "path": "feedback/event.task_rejection.example.json",
+      "title": "Feedback — task rejected",
+      "group": "Commands & feedback",
+      "description": "Rejected before acceptance; unchanged Robot State.",
+      "filename": "feedback_task_rejection.json"
     }
   ]
 }

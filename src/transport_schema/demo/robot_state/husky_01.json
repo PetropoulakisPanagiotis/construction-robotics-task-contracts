@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.12",
+  "schema_version": "3.0",
   "robot_id": "husky_01",
   "profile_revision": "config_10_remove_observed_carrier",
   "sequence": 42,
@@ -13,9 +13,9 @@
         "status": "OK",
         "pose": {
           "position": {
-            "x_m": 3.42,
-            "y_m": -0.81,
-            "z_m": 0.0
+            "x": 3.42,
+            "y": -0.81,
+            "z": 0.0
           },
           "orientation": {
             "x": 0.0,

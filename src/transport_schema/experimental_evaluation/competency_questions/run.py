@@ -166,12 +166,58 @@ def _answer_transport_verification_requirements(documents: list[dict[str, Any]])
     }
 
 
+def _answer_execution_lifecycle(documents: list[dict[str, Any]]) -> dict[str, Any]:
+    state, command = documents
+    _require_schema(state, 'robot_state.schema.json')
+    _require_schema(command, 'command.schema.json')
+    current = state['current_execution']
+    return {
+        'robot_id': state['robot_id'],
+        'accepted_task_id': current['task_id'],
+        'execution_id_matches': current['execution_id'] == command['execution_id'],
+        'revision_matches': current['task_revision'] == command['task_revision'],
+        'ready_before_start': current['status'] == command['expected_state'] == 'READY',
+        'command_ack_in_state': 'last_command' in state,
+    }
+
+
+def _answer_command_feedback(documents: list[dict[str, Any]]) -> dict[str, Any]:
+    command, ack, transition = documents
+    _require_schema(command, 'command.schema.json')
+    _require_schema(ack, 'feedback.schema.json')
+    _require_schema(transition, 'feedback.schema.json')
+    return {
+        'ack_status': ack['data']['status'],
+        'command_id_matches': ack['data']['command_id'] == command['command_id'],
+        'transition_status': transition['data']['status'],
+        'same_execution': all(document['execution_id'] == command['execution_id']
+                              for document in (ack, transition)),
+        'running_is_distinct_from_ack': ack['event_type'] != transition['event_type'],
+    }
+
+
+def _answer_ifc_targets(documents: list[dict[str, Any]]) -> dict[str, Any]:
+    (task,) = documents
+    _require_schema(task, 'task.schema.json')
+    refs = [item['element_ref'] for item in task['targets']]
+    return {
+        'target_count': len(refs),
+        'model_revision_declared': all(item.get('model_ref') and item.get('revision_ref') for item in refs),
+        'all_have_global_id': all(bool(item.get('global_id')) for item in refs),
+        'element_type': refs[0].get('ifc_type'),
+        'model_existence_verified': False,
+    }
+
+
 ASSESSORS = {
     'robot_composition': _answer_robot_composition,
     'navigation_dependencies': _answer_navigation_dependencies,
     'navigation_spatial_reference': _answer_navigation_spatial_reference,
     'task_specialization': _answer_task_specialization,
     'transport_verification_requirements': _answer_transport_verification_requirements,
+    'execution_lifecycle': _answer_execution_lifecycle,
+    'command_feedback': _answer_command_feedback,
+    'ifc_targets': _answer_ifc_targets,
 }
 
 
@@ -224,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
                          'error': str(exc), 'assessment_scope': 'OFFLINE_DECLARED_INFORMATION_ONLY'})
     matched = sum(row['matches_expected'] for row in rows)
     report = {
-        'assessment': 'CQ1-CQ5: RQ1 representational coverage',
+        'assessment': 'CQ1-CQ8: offline representational and execution-contract coverage',
         'generated_at_utc': datetime.now(timezone.utc).isoformat(),
         'dataset_sha256': _dataset_sha256(questions),
         'total': len(rows), 'matches_expected': matched,

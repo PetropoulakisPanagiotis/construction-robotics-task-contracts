@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.12",
+  "schema_version": "3.0",
   "robot_id": "arm_fixed_01",
   "profile_revision": "config_04",
   "sequence": 42,

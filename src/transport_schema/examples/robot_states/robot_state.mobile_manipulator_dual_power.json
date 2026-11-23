@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.12",
+  "schema_version": "3.0",
   "robot_id": "mobile_manipulator_demo",
   "profile_revision": "config_01",
   "sequence": 42,
@@ -13,9 +13,9 @@
         "status": "OK",
         "pose": {
           "position": {
-            "x_m": 3.42,
-            "y_m": -0.81,
-            "z_m": 0.0
+            "x": 3.42,
+            "y": -0.81,
+            "z": 0.0
           },
           "orientation": {
             "x": 0.0,

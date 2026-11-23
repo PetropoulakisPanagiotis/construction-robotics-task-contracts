@@ -4,7 +4,7 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "1.1"
+      "const": "1.2"
     },
     "command_id": {
       "type": "string",
@@ -45,8 +45,11 @@
     "expected_state": {
       "enum": [
         "READY",
+        "STARTING",
         "RUNNING",
-        "PAUSED"
+        "PAUSING",
+        "PAUSED",
+        "RESUMING"
       ]
     },
     "reason": {

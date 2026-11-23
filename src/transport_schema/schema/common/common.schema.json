@@ -41,21 +41,22 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "x_m",
-            "y_m",
-            "z_m"
+            "x",
+            "y",
+            "z"
           ],
           "properties": {
-            "x_m": {
+            "x": {
               "type": "number"
             },
-            "y_m": {
+            "y": {
               "type": "number"
             },
-            "z_m": {
+            "z": {
               "type": "number"
             }
-          }
+          },
+          "description": "Cartesian position in metres, expressed in the declared frame_id."
         },
         "orientation": {
           "type": "object",

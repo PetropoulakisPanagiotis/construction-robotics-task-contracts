@@ -17,6 +17,10 @@ rule_modules:
 - robot_state/faults
 reviewed_inputs:
   schema_version: Producer declares the contract version; never guessed.
+  current_execution.task_id: Authoritative executor reports the accepted task identity; not inferred from robot readiness.
+  current_execution.task_revision: The immutable admitted task revision must come from the authoritative executor binding.
+  current_execution.execution_id: Executor supplies its reserved run identity; never invented.
+  current_execution.status: Executor supplies the current run state; verified completion requires Backbone reconciliation.
   subsystems: Producer provides at least one functional subsystem report; empty objects fail schema validation.
   faults.active: Producer reports complete active faults when status KNOWN.
   faults.observed_at: KNOWN faults require original diagnostic assessment time; do not invent.
@@ -48,9 +52,9 @@ reviewed_inputs:
   subsystems.mobile_base.localization: Mobile-base source must supply localization status.
   subsystems.mobile_base.localization.pose: Fresh full 3D pose required only when OK/DEGRADED.
   subsystems.mobile_base.localization.pose.position: Complete observed 3D position, never filled with zero.
-  subsystems.mobile_base.localization.pose.position.x_m: Actual 3D pose component from estimator.
-  subsystems.mobile_base.localization.pose.position.y_m: Actual 3D pose component from estimator.
-  subsystems.mobile_base.localization.pose.position.z_m: Actual 3D pose component from estimator.
+  subsystems.mobile_base.localization.pose.position.x: Actual 3D pose component from estimator.
+  subsystems.mobile_base.localization.pose.position.y: Actual 3D pose component from estimator.
+  subsystems.mobile_base.localization.pose.position.z: Actual 3D pose component from estimator.
   subsystems.mobile_base.localization.pose.orientation: Complete measured/estimated quaternion.
   subsystems.mobile_base.localization.pose.orientation.x: Estimated quaternion component.
   subsystems.mobile_base.localization.pose.orientation.y: Estimated quaternion component.

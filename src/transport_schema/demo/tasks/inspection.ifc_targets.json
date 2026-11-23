@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.8",
+  "task_revision": 4,
+  "robot_id": "husky_01",
+  "issue_policy_set_id": "issues_demo_001",
+  "task_id": "inspection_ifc_targets_demo",
+  "task_type": "inspection",
+  "target_zone_ref": "MATERIAL_ZONE_W12",
+  "acquisition": {
+    "mode": "at_current_pose",
+    "sensor_requests": [
+      {
+        "sensor_ref": "payload_camera",
+        "data_type": "rgb",
+        "capture_duration_s": 2.0,
+        "request_id": "capture_payload_camera_rgb_01",
+        "verification_rule_id": "inspection_evidence_example"
+      },
+      {
+        "sensor_ref": "payload_camera",
+        "data_type": "depth",
+        "capture_duration_s": 2.0,
+        "request_id": "capture_payload_camera_depth_02",
+        "verification_rule_id": "inspection_evidence_example"
+      }
+    ]
+  },
+  "verification_policy_ref": {
+    "policy_id": "policy_inspect_demo_001",
+    "policy_revision": 1
+  },
+  "analysis_requests": [
+    {
+      "request_id": "inspect_cargo",
+      "source_ref": "cargo_vlm",
+      "question": "What objects are visible on the Husky platform?",
+      "verification_rule_id": "inspection_evidence_example"
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "wall_01",
+      "element_ref": {
+        "model_ref": "LAB_BIM",
+        "revision_ref": "LAB_BIM_REV_01",
+        "global_id": "EXAMPLE_IFC_GLOBAL_ID_UNVERIFIED",
+        "ifc_type": "IfcWall"
+      }
+    }
+  ]
+}

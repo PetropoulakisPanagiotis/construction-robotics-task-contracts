@@ -41,6 +41,19 @@ class TaskContractValidator:
             report.add('consistency', Severity.UNKNOWN.value if unknown else Severity.ERROR.value,
                        code, message, blocking=not unknown)
 
+        targets = task.get('targets', [])
+        target_ids = [item['target_id'] for item in targets if 'target_id' in item]
+        if len(target_ids) != len(set(target_ids)):
+            problem('TASK.DUPLICATE_TARGET_ID', 'Target aliases must be unique within one task')
+        element_refs = [(item['element_ref']['model_ref'], item['element_ref']['revision_ref'],
+                         item['element_ref']['global_id']) for item in targets]
+        if len(element_refs) != len(set(element_refs)):
+            problem('TASK.DUPLICATE_TARGET_ELEMENT',
+                    'Repeated IFC element identity in targets; use a unique target reference')
+        if targets:
+            problem('TASK.IFC_TARGETS_UNRESOLVED',
+                    'IFC target identities/types require an authoritative model-revision resolver; '
+                    'the declared references alone do not verify existence or geometry', unknown=True)
         task_type = task['task_type']
         if (task_type != 'composite' and verification_policy is None and
                 verification_policies is not None):

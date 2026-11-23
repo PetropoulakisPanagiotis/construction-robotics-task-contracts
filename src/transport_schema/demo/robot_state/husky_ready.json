@@ -1,0 +1,64 @@
+{
+  "schema_version": "3.0",
+  "robot_id": "husky_01",
+  "profile_revision": "config_10_remove_observed_carrier",
+  "sequence": 42,
+  "timestamp": "2026-10-19T12:00:00Z",
+  "operational_state": "READY",
+  "status_message": "Illustrative accepted execution, not authenticated robot telemetry",
+  "subsystems": {
+    "mobile_base": {
+      "motion_state": "STOPPED",
+      "localization": {
+        "status": "OK",
+        "pose": {
+          "position": {
+            "x": 3.42,
+            "y": -0.81,
+            "z": 0.0
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.706825181105366,
+            "w": 0.7073882691671998
+          }
+        },
+        "frame_id": "lab_f0_map",
+        "observed_at": "2026-10-19T12:00:00Z"
+      },
+      "velocity": {
+        "status": "KNOWN",
+        "linear_x_mps": 0.0,
+        "angular_z_radps": 0.0,
+        "observed_at": "2026-10-19T12:00:00Z"
+      },
+      "control_state": "ENABLED"
+    },
+    "manipulators": [
+      {
+        "manipulator_id": "arm_01",
+        "motion_state": "UNKNOWN",
+        "joint_state_status": "UNKNOWN",
+        "control_state": "UNKNOWN"
+      }
+    ],
+    "grippers": [
+      {
+        "gripper_id": "gripper_01",
+        "state": "UNKNOWN",
+        "control_state": "UNKNOWN"
+      }
+    ]
+  },
+  "faults": {
+    "status": "UNKNOWN",
+    "observed_at": "2026-10-19T12:00:00Z"
+  },
+  "current_execution": {
+    "task_id": "nav_demo_001",
+    "task_revision": 4,
+    "execution_id": "exec_navigation_001",
+    "status": "READY"
+  }
+}

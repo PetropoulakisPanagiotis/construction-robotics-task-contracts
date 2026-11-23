@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "task_contracts/feedback.schema.json",
-  "title": "Task feedback: stage, observation, issue (typed data)",
+  "title": "Task feedback: command acknowledgement, execution transition, stages, observations and issues",
   "description": "One common envelope, with event- and stage-scoped data. Feedback reports do not establish verification PASS.",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "2.1"
+      "const": "3.0"
     },
     "event_id": {
       "type": "string",
@@ -38,6 +38,9 @@
     },
     "event_type": {
       "enum": [
+        "command_ack",
+        "execution_state",
+        "task_rejection",
         "stage",
         "observation",
         "issue"
@@ -72,6 +75,11 @@
     },
     "data": {
       "type": "object"
+    },
+    "event_sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional robot-local monotonic execution event sequence for ordered replay/reconciliation."
     }
   },
   "required": [
@@ -454,6 +462,104 @@
         "outputs"
       ],
       "additionalProperties": false
+    },
+    "command_ack_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command_id",
+        "action",
+        "status"
+      ],
+      "properties": {
+        "command_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "action": {
+          "enum": [
+            "START",
+            "PAUSE",
+            "RESUME",
+            "CANCEL"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ACCEPTED",
+            "REJECTED"
+          ]
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "REJECTED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "reason_code"
+            ]
+          }
+        }
+      ]
+    },
+    "execution_state_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "description": "Event transition, not a second authority for task state. COMPLETED must follow trusted Backbone verification reconciliation.",
+      "properties": {
+        "status": {
+          "enum": [
+            "READY",
+            "STARTING",
+            "RUNNING",
+            "PAUSING",
+            "PAUSED",
+            "RESUMING",
+            "CANCELING",
+            "CANCELED",
+            "VERIFYING",
+            "COMPLETED",
+            "FAILED"
+          ]
+        },
+        "caused_by_command_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        }
+      }
+    },
+    "task_rejection_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason_code"
+      ],
+      "properties": {
+        "reason_code": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        }
+      }
     }
   },
   "oneOf": [
@@ -648,6 +754,120 @@
           "not": {
             "required": [
               "stage_state"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "properties": {
+            "event_type": {
+              "const": "command_ack"
+            }
+          },
+          "required": [
+            "event_type",
+            "data"
+          ]
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/command_ack_data"
+            }
+          }
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "stage"
+                ]
+              },
+              {
+                "required": [
+                  "stage_state"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "properties": {
+            "event_type": {
+              "const": "execution_state"
+            }
+          },
+          "required": [
+            "event_type",
+            "data"
+          ]
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/execution_state_data"
+            }
+          }
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "stage"
+                ]
+              },
+              {
+                "required": [
+                  "stage_state"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "properties": {
+            "event_type": {
+              "const": "task_rejection"
+            }
+          },
+          "required": [
+            "event_type",
+            "data"
+          ]
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/task_rejection_data"
+            }
+          }
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "stage"
+                ]
+              },
+              {
+                "required": [
+                  "stage_state"
+                ]
+              }
             ]
           }
         }

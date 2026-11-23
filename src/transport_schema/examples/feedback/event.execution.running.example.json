@@ -1,0 +1,15 @@
+{
+  "schema_version": "3.0",
+  "task_id": "nav_demo_001",
+  "task_revision": 4,
+  "execution_id": "exec_navigation_001",
+  "robot_id": "husky_01",
+  "event_at": "2026-10-29T17:00:01Z",
+  "event_id": "evt_execution_running_001",
+  "event_type": "execution_state",
+  "message": "Local executor entered RUNNING",
+  "data": {
+    "status": "RUNNING",
+    "caused_by_command_id": "cmd_start_nav_001"
+  }
+}

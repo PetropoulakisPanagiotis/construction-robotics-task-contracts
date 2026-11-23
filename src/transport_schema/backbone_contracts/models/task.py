@@ -24,6 +24,11 @@ class Task(SchemaContract):
         return self.require_value('task_type')
 
     @property
+    def targets(self) -> list[dict]:
+        """Optional IFC construction targets, distinct from payload and navigation goals."""
+        return self.get_value('targets', [])
+
+    @property
     def lifting(self) -> dict | None:
         """Optional lifting intent; motion planning remains robot-local."""
         return self.get_value('lifting')

@@ -138,3 +138,7 @@ evaluator conservatively returns `REVIEW_REQUIRED` for lifting until a trusted
 crane-specific physical-evidence evaluator is implemented. The ROS 2 adapter,
 robot controller, original 250-case evaluation and five competency questions are
 unchanged.
+
+## Execution lifecycle examples (v4.0.0 working tree)
+
+The contract explorer offers **Robot State · task READY**, **Command acknowledgment**, **Execution transition**, **Task rejection**, and **Inspection · IFC targets**. These are illustrative and do not establish physical execution, verified IFC identity, or task completion. The workbench demo templates offer corresponding valid JSON; incomplete sensor/IFC evidence remains unresolved.

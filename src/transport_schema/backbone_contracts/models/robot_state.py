@@ -87,6 +87,11 @@ class RobotState(ContractModel):
         return self.require_value('operational_state')
 
     @property
+    def current_execution(self) -> dict[str, Any] | None:
+        """Current accepted execution, or None when no run is reserved."""
+        return self.get_value('current_execution')
+
+    @property
     def subsystems(self) -> dict[str, Any]:
         return self.require_value('subsystems')
 

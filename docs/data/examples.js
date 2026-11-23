@@ -46,11 +46,11 @@ window.TASK_CONTRACTS_DATA = {
       "group": "robot",
       "title": "Robot State",
       "kicker": "ROBOT STATE",
-      "description": "Timestamped operational and subsystem observations, independent of task-specific feedback.",
+      "description": "Robot condition and reserved task/run in current_execution; START acknowledgments live in Feedback.",
       "tag": "State",
-      "filename": "robot_state.husky_standby.json",
-      "path": "examples/robot_states/robot_state.husky_standby.json",
-      "code": "{\n  \"schema_version\": \"2.12\",\n  \"robot_id\": \"husky_01\",\n  \"sequence\": 42,\n  \"timestamp\": \"2026-10-19T12:00:00Z\",\n  \"operational_state\": \"STANDBY\",\n  \"subsystems\": {\n    \"mobile_base\": {\n      \"motion_state\": \"STOPPED\",\n      \"localization\": {\n        \"status\": \"OK\",\n        \"frame_id\": \"lab_f0_map\",\n        \"observed_at\": \"2026-10-19T12:00:00Z\",\n        \"pose\": {\n          \"position\": {\n            \"x_m\": 3.42,\n            \"y_m\": -0.81,\n            \"z_m\": 0.0\n          },\n          \"orientation\": {\n            \"x\": 0.0,\n            \"y\": 0.0,\n            \"z\": 0.706825181105366,\n            \"w\": 0.7073882691671998\n          }\n        }\n      },\n      \"control_state\": \"DISABLED\"\n    }\n  }\n}"
+      "filename": "robot_state.husky_task_ready.example.json",
+      "path": "examples/robot_states/robot_state.husky_task_ready.example.json",
+      "code": "{\n  \"schema_version\": \"3.0\",\n  \"robot_id\": \"husky_01\",\n  \"profile_revision\": \"config_02\",\n  \"operational_state\": \"READY\",\n  \"current_execution\": {\n    \"task_id\": \"nav_demo_001\",\n    \"task_revision\": 4,\n    \"execution_id\": \"exec_navigation_001\",\n    \"status\": \"READY\"\n  }\n}"
     },
     {
       "id": "zones",
@@ -94,7 +94,7 @@ window.TASK_CONTRACTS_DATA = {
       "tag": "Navigation",
       "filename": "navigation.example.json",
       "path": "examples/tasks/navigation.example.json",
-      "code": "{\n  \"schema_version\": \"1.8\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"task_type\": \"navigation\",\n  \"robot_id\": \"husky_01\",\n  \"goal_zone_ref\": \"MATERIAL_ZONE_W12\",\n  \"goal_pose\": {\n    \"frame_id\": \"lab_f0_map\",\n    \"position\": {\n      \"x\": 8.4,\n      \"y\": 0.0,\n      \"z\": 0.0\n    },\n    \"orientation\": {\n      \"x\": 0,\n      \"y\": 0,\n      \"z\": 0,\n      \"w\": 1\n    },\n    \"navigation_verification_rule_id\": \"navigation_goal_example\"\n  },\n  \"verification_policy_ref\": {\n    \"policy_id\": \"policy_nav_demo_001\",\n    \"policy_revision\": 1\n  }\n}"
+      "code": "{\n  \"schema_version\": \"1.8\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"task_type\": \"navigation\",\n  \"robot_id\": \"husky_01\",\n  \"goal_pose\": {\n    \"frame_id\": \"lab_f0_map\",\n    \"position\": {\n      \"x\": 8.4,\n      \"y\": 0.0,\n      \"z\": 0.0\n    },\n    \"orientation\": {\n      \"x\": 0,\n      \"y\": 0,\n      \"z\": 0,\n      \"w\": 1\n    },\n    \"navigation_verification_rule_id\": \"navigation_goal_example\"\n  },\n  \"verification_policy_ref\": {\n    \"policy_id\": \"policy_nav_demo_001\",\n    \"policy_revision\": 1\n  }\n}"
     },
     {
       "id": "inspect_lidar",
@@ -149,18 +149,18 @@ window.TASK_CONTRACTS_DATA = {
       "tag": "Command",
       "filename": "start.example.json",
       "path": "examples/commands/start.example.json",
-      "code": "{\n  \"schema_version\": \"1.1\",\n  \"command_id\": \"cmd_start_nav_001\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"robot_id\": \"husky_01\",\n  \"execution_id\": \"exec_navigation_001\",\n  \"action\": \"START\",\n  \"expected_state\": \"READY\",\n  \"issued_at\": \"2026-10-29T17:00:00Z\"\n}"
+      "code": "{\n  \"schema_version\": \"1.2\",\n  \"command_id\": \"cmd_start_nav_001\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"robot_id\": \"husky_01\",\n  \"execution_id\": \"exec_navigation_001\",\n  \"action\": \"START\",\n  \"expected_state\": \"READY\",\n  \"issued_at\": \"2026-10-29T17:00:00Z\"\n}"
     },
     {
       "id": "feedback",
       "group": "execution",
       "title": "Task Feedback",
       "kicker": "FEEDBACK",
-      "description": "Execution-linked stage, observation or issue events; reported progress is not verified success.",
+      "description": "Stage progress is separate from command acknowledgment and execution-state history.",
       "tag": "Feedback",
       "filename": "event.navigation.example.json",
       "path": "examples/feedback/event.navigation.example.json",
-      "code": "{\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"execution_id\": \"exec_navigation_001\",\n  \"event_id\": \"nav_progress_001\",\n  \"event_at\": \"2026-10-29T17:00:45Z\",\n  \"event_type\": \"stage\",\n  \"stage\": \"navigating\",\n  \"stage_state\": \"RUNNING\",\n  \"data\": {\n    \"goal_error\": {\n      \"position_error_m\": 0.12,\n      \"orientation_error_rad\": 0.05,\n      \"position_error_xyz_m\": {\n        \"x\": 0.1,\n        \"y\": -0.066,\n        \"z\": 0.0\n      },\n      \"orientation_error_xyz_rad\": {\n        \"x\": 0.01,\n        \"y\": -0.02,\n        \"z\": 0.0447\n      },\n      \"error_frame_id\": \"lab_f0_map\",\n      \"observed_at\": \"2026-10-29T17:00:44Z\"\n    }\n  }\n}"
+      "code": "{\n  \"schema_version\": \"3.0\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"execution_id\": \"exec_navigation_001\",\n  \"robot_id\": \"husky_01\",\n  \"event_id\": \"nav_progress_001\",\n  \"event_at\": \"2026-10-29T17:00:45Z\",\n  \"event_type\": \"stage\",\n  \"stage\": \"navigating\",\n  \"stage_state\": \"RUNNING\",\n  \"message\": \"navigating running\",\n  \"data\": {\n    \"goal_error\": {\n      \"position_error_m\": 0.12,\n      \"orientation_error_rad\": 0.05,\n      \"position_error_xyz_m\": {\n        \"x\": 0.1,\n        \"y\": -0.066,\n        \"z\": 0.0\n      },\n      \"orientation_error_xyz_rad\": {\n        \"x\": 0.01,\n        \"y\": -0.02,\n        \"z\": 0.0447\n      },\n      \"error_frame_id\": \"lab_f0_map\",\n      \"observed_at\": \"2026-10-29T17:00:44Z\"\n    }\n  }\n}"
     },
     {
       "id": "evidence",
@@ -204,7 +204,7 @@ window.TASK_CONTRACTS_DATA = {
       "tag": "State",
       "filename": "crane_sim_01_state.json",
       "path": "examples/robot_states/crane_sim_01_state.json",
-      "code": "{\n  \"schema_version\": \"2.13\",\n  \"robot_id\": \"crane_sim_01\",\n  \"subsystems\": {\n    \"cranes\": [\n      {\n        \"crane_id\": \"crane_subsystem_01\",\n        \"motion_state\": \"UNKNOWN\",\n        \"joint_state_status\": \"UNKNOWN\",\n        \"control_state\": \"UNKNOWN\",\n        \"hook_occupancy\": \"UNKNOWN\",\n        \"attached_load_unit_id\": null,\n        \"load_swing_status\": \"UNKNOWN\"\n      }\n    ]\n  }\n}"
+      "code": "{\n  \"schema_version\": \"3.0\",\n  \"robot_id\": \"crane_sim_01\",\n  \"subsystems\": {\n    \"cranes\": [\n      {\n        \"crane_id\": \"crane_subsystem_01\",\n        \"motion_state\": \"UNKNOWN\",\n        \"joint_state_status\": \"UNKNOWN\",\n        \"control_state\": \"UNKNOWN\",\n        \"hook_occupancy\": \"UNKNOWN\",\n        \"attached_load_unit_id\": null,\n        \"load_swing_status\": \"UNKNOWN\"\n      }\n    ]\n  },\n  \"profile_revision\": \"crane_profile_revision_fixture\"\n}"
     },
     {
       "id": "task_lifting_joints",
@@ -249,6 +249,61 @@ window.TASK_CONTRACTS_DATA = {
       "filename": "lifting.hook_pose.example.json",
       "path": "examples/tasks/lifting.hook_pose.example.json",
       "code": "{\n  \"schema_version\": \"1.10\",\n  \"task_id\": \"lift_demo_hook_pose_001\",\n  \"task_revision\": 1,\n  \"task_type\": \"lifting\",\n  \"robot_id\": \"crane_sim_01\",\n  \"lifting\": {\n    \"required_capability\": \"lifting\",\n    \"crane_ref\": \"crane_subsystem_01\",\n    \"lifting_interface_ref\": \"hook_01\",\n    \"rigging_confirmation_required\": true,\n    \"motion_target\": {\n      \"target_type\": \"cartesian_hook_pose\",\n      \"pose\": {\n        \"frame_id\": \"unregistered_crane_example_frame\",\n        \"position\": {\n          \"x\": 3.0,\n          \"y\": 2.0,\n          \"z\": 0.2\n        },\n        \"orientation\": {\n          \"x\": 0.0,\n          \"y\": 0.0,\n          \"z\": 0.0,\n          \"w\": 1.0\n        }\n      }\n    },\n    \"motion_constraints\": {\n      \"clearance_margin_m\": null,\n      \"maximum_swing_angle_rad\": null\n    }\n  },\n  \"verification_policy_ref\": {\n    \"policy_id\": \"lifting_policy_review_01\",\n    \"policy_revision\": 1\n  }\n}"
+    },
+    {
+      "id": "state_ready",
+      "group": "robot",
+      "title": "Robot State · task READY",
+      "kicker": "CURRENT EXECUTION",
+      "description": "Task accepted: matching task/revision/execution identity; no command acknowledgment field.",
+      "tag": "Lifecycle",
+      "filename": "robot_state.husky_task_ready.example.json",
+      "path": "examples/robot_states/robot_state.husky_task_ready.example.json",
+      "code": "{\n  \"schema_version\": \"3.0\",\n  \"robot_id\": \"husky_01\",\n  \"profile_revision\": \"config_02\",\n  \"sequence\": 42,\n  \"timestamp\": \"2026-10-19T12:00:00Z\",\n  \"operational_state\": \"READY\",\n  \"status_message\": \"Illustrative accepted task; no START command has been executed\",\n  \"subsystems\": {\n    \"mobile_base\": {\n      \"motion_state\": \"STOPPED\",\n      \"localization\": {\n        \"status\": \"OK\",\n        \"pose\": {\n          \"position\": {\n            \"x\": 3.42,\n            \"y\": -0.81,\n            \"z\": 0.0\n          },\n          \"orientation\": {\n            \"x\": 0.0,\n            \"y\": 0.0,\n            \"z\": 0.706825181105366,\n            \"w\": 0.7073882691671998\n          }\n        },\n        \"frame_id\": \"lab_f0_map\",\n        \"observed_at\": \"2026-10-19T12:00:00Z\"\n      },\n      \"velocity\": {\n        \"status\": \"KNOWN\",\n        \"linear_x_mps\": 0.0,\n        \"angular_z_radps\": 0.0,\n        \"observed_at\": \"2026-10-19T12:00:00Z\"\n      },\n      \"control_state\": \"DISABLED\"\n    }\n  },\n  \"power\": {\n    \"status\": \"OK\",\n    \"sources\": [\n      {\n        \"power_id\": \"base_battery\",\n        \"supply_type\": \"BATTERY\",\n        \"status\": \"OK\",\n        \"observed_at\": \"2026-10-19T12:00:00Z\",\n        \"charge_percent\": 90.0\n      }\n    ]\n  },\n  \"faults\": {\n    \"status\": \"KNOWN\",\n    \"active\": [],\n    \"observed_at\": \"2026-10-19T12:00:00Z\"\n  },\n  \"current_execution\": {\n    \"task_id\": \"nav_demo_001\",\n    \"task_revision\": 4,\n    \"execution_id\": \"exec_navigation_001\",\n    \"status\": \"READY\"\n  }\n}"
+    },
+    {
+      "id": "targets_ifc",
+      "group": "tasks",
+      "title": "Inspection · IFC targets",
+      "kicker": "IFC ELEMENT REFERENCES",
+      "description": "Optional multi-element identity scoped to model + revision; placeholder requires independent model resolution.",
+      "tag": "BIM/IFC",
+      "filename": "inspection.ifc_targets.example.json",
+      "path": "examples/tasks/inspection.ifc_targets.example.json",
+      "code": "{\n  \"task_id\": \"inspection_ifc_targets_demo\",\n  \"targets\": [\n    {\n      \"target_id\": \"wall_01\",\n      \"element_ref\": {\n        \"model_ref\": \"LAB_BIM\",\n        \"revision_ref\": \"LAB_BIM_REV_01\",\n        \"global_id\": \"EXAMPLE_IFC_GLOBAL_ID_UNVERIFIED\",\n        \"ifc_type\": \"IfcWall\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "id": "feedback_ack",
+      "group": "execution",
+      "title": "Command acknowledgment",
+      "kicker": "COMMAND ACK",
+      "description": "ACCEPTED or REJECTED is correlated by command_id; acceptance is not motion success.",
+      "tag": "ACK",
+      "filename": "event.command_ack.start.example.json",
+      "path": "examples/feedback/event.command_ack.start.example.json",
+      "code": "{\n  \"schema_version\": \"3.0\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"execution_id\": \"exec_navigation_001\",\n  \"robot_id\": \"husky_01\",\n  \"event_at\": \"2026-10-29T17:00:01Z\",\n  \"event_id\": \"evt_cmd_start_001\",\n  \"event_type\": \"command_ack\",\n  \"message\": \"START accepted for this execution\",\n  \"data\": {\n    \"command_id\": \"cmd_start_nav_001\",\n    \"action\": \"START\",\n    \"status\": \"ACCEPTED\"\n  }\n}"
+    },
+    {
+      "id": "feedback_transition",
+      "group": "execution",
+      "title": "Execution transition",
+      "kicker": "EXECUTION STATE",
+      "description": "One local state transition; Robot State exposes the current snapshot, not the event history.",
+      "tag": "Transition",
+      "filename": "event.execution.running.example.json",
+      "path": "examples/feedback/event.execution.running.example.json",
+      "code": "{\n  \"schema_version\": \"3.0\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"execution_id\": \"exec_navigation_001\",\n  \"robot_id\": \"husky_01\",\n  \"event_at\": \"2026-10-29T17:00:01Z\",\n  \"event_id\": \"evt_execution_running_001\",\n  \"event_type\": \"execution_state\",\n  \"message\": \"Local executor entered RUNNING\",\n  \"data\": {\n    \"status\": \"RUNNING\",\n    \"caused_by_command_id\": \"cmd_start_nav_001\"\n  }\n}"
+    },
+    {
+      "id": "feedback_reject",
+      "group": "execution",
+      "title": "Task rejection",
+      "kicker": "TASK REJECTION",
+      "description": "Task not admitted: explicit reason without a fake READY Robot State.",
+      "tag": "Rejection",
+      "filename": "event.task_rejection.example.json",
+      "path": "examples/feedback/event.task_rejection.example.json",
+      "code": "{\n  \"schema_version\": \"3.0\",\n  \"task_id\": \"nav_demo_001\",\n  \"task_revision\": 4,\n  \"execution_id\": \"exec_rejected_navigation_001\",\n  \"robot_id\": \"husky_01\",\n  \"event_at\": \"2026-10-29T17:00:01Z\",\n  \"event_id\": \"evt_task_rejected_001\",\n  \"event_type\": \"task_rejection\",\n  \"message\": \"Task admission rejected: required capability unavailable\",\n  \"data\": {\n    \"reason_code\": \"CAPABILITY_UNAVAILABLE\"\n  }\n}"
     }
   ],
   "verification": [

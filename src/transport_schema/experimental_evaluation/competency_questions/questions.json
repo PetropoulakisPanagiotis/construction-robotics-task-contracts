@@ -9,9 +9,16 @@
       "examples/robot_profiles/arm_demo_01_profile.json"
     ],
     "expected_answer": {
-      "arm_demo_01": ["manipulator"],
-      "husky_01": ["base", "manipulator"],
-      "husky_base_01": ["base"]
+      "arm_demo_01": [
+        "manipulator"
+      ],
+      "husky_01": [
+        "base",
+        "manipulator"
+      ],
+      "husky_base_01": [
+        "base"
+      ]
     }
   },
   {
@@ -25,8 +32,13 @@
     "expected_answer": {
       "robot_id": "husky_01",
       "capability": "navigation",
-      "requires_capabilities": ["localization"],
-      "bound_sensor_ids": ["primary_lidar", "secondary_lidar"],
+      "requires_capabilities": [
+        "localization"
+      ],
+      "bound_sensor_ids": [
+        "primary_lidar",
+        "secondary_lidar"
+      ],
       "bindings_declared_in_profile": true,
       "referenced_capabilities_present": true,
       "profile_revision_matches": true
@@ -62,9 +74,20 @@
       "examples/tasks/transport.example.json"
     ],
     "expected_answer": {
-      "navigation": ["goal_pose", "goal_zone_ref"],
-      "inspection": ["acquisition", "analysis_requests", "target_zone_ref"],
-      "transport": ["destination", "payload", "source"]
+      "navigation": [
+        "goal_pose",
+        "goal_zone_ref"
+      ],
+      "inspection": [
+        "acquisition",
+        "analysis_requests",
+        "target_zone_ref"
+      ],
+      "transport": [
+        "destination",
+        "payload",
+        "source"
+      ]
     }
   },
   {
@@ -88,6 +111,55 @@
       "completion_rule": "ALL_MANDATORY_ACCEPTED",
       "delivery_requirements_in_completion_gate": true,
       "execution_evidence_assessed": false
+    }
+  },
+  {
+    "id": "CQ6",
+    "question": "Can an accepted task/run be read from Robot State without duplicating the command acknowledgment?",
+    "kind": "execution_lifecycle",
+    "sources": [
+      "examples/robot_states/robot_state.husky_task_ready.example.json",
+      "examples/commands/start.example.json"
+    ],
+    "expected_answer": {
+      "robot_id": "husky_01",
+      "accepted_task_id": "nav_demo_001",
+      "execution_id_matches": true,
+      "revision_matches": true,
+      "ready_before_start": true,
+      "command_ack_in_state": false
+    }
+  },
+  {
+    "id": "CQ7",
+    "question": "Can command acceptance be distinguished from the subsequent RUNNING execution transition?",
+    "kind": "command_feedback",
+    "sources": [
+      "examples/commands/start.example.json",
+      "examples/feedback/event.command_ack.start.example.json",
+      "examples/feedback/event.execution.running.example.json"
+    ],
+    "expected_answer": {
+      "ack_status": "ACCEPTED",
+      "command_id_matches": true,
+      "transition_status": "RUNNING",
+      "same_execution": true,
+      "running_is_distinct_from_ack": true
+    }
+  },
+  {
+    "id": "CQ8",
+    "question": "Can inspection tasks reference IFC elements while explicitly keeping model verification unresolved?",
+    "kind": "ifc_targets",
+    "sources": [
+      "examples/tasks/inspection.ifc_targets.example.json"
+    ],
+    "expected_answer": {
+      "target_count": 1,
+      "model_revision_declared": true,
+      "all_have_global_id": true,
+      "element_type": "IfcWall",
+      "model_existence_verified": false
     }
   }
 ]

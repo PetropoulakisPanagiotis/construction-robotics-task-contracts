@@ -1,0 +1,14 @@
+{
+  "schema_version": "3.0",
+  "task_id": "nav_demo_001",
+  "task_revision": 4,
+  "execution_id": "exec_rejected_navigation_001",
+  "robot_id": "husky_01",
+  "event_at": "2026-10-29T17:00:01Z",
+  "event_id": "evt_task_rejected_001",
+  "event_type": "task_rejection",
+  "message": "Task admission rejected: required capability unavailable",
+  "data": {
+    "reason_code": "CAPABILITY_UNAVAILABLE"
+  }
+}

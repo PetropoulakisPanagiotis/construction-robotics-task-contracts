@@ -26,7 +26,7 @@ def codes(doc, **ctx):
 
 def test_version_is_bumped_and_central_operational_state_unchanged():
     schema=SchemaRegistry().schemas['robot_state.schema.json']
-    assert schema['properties']['schema_version']['const']=='2.12'
+    assert schema['properties']['schema_version']['const']=='3.0'
     assert schema['properties']['operational_state']['enum']==['STANDBY','READY','EXECUTING','PAUSED','FAULT','ESTOP','UNKNOWN']
     previous=example()
     previous['schema_version']='2.9'

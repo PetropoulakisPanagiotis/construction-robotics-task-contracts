@@ -48,7 +48,7 @@ def check(snapshot, **changes):
 
 def test_standby_schema_and_example():
     document = load('robot_states/robot_state.husky_standby.json')
-    assert document['schema_version'] == '2.12'
+    assert document['schema_version'] == '3.0'
     assert not SchemaRegistry().validate_errors(document, 'robot_state.schema.json')
     assert RobotStateValidator().check(document).valid
 

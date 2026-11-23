@@ -184,13 +184,13 @@ A `REVIEW_REQUIRED` report is expected for registration evidence. See
 
 ## Map-free robot state
 
-Robot-state documents use schema `2.12`. An `OK` or `DEGRADED` localization report requires `frame_id`, full 3D `pose` and `observed_at`, **not** `map_ref`/`map_revision`. The schema rejects map identity in state. Navigation map selection and revision checks belong to task environment resources and localization algorithm / admission integration. Report `LOST`/`UNKNOWN` when a valid pose cannot be established; do not invent elevation, TF transforms or velocity. Absence of velocity does not verify a stopped robot.
+Robot-state documents use schema `3.0`. An `OK` or `DEGRADED` localization report requires `frame_id`, full 3D `pose` and `observed_at`, **not** `map_ref`/`map_revision`. The schema rejects map identity in state. Navigation map selection and revision checks belong to task environment resources and localization algorithm / admission integration. Report `LOST`/`UNKNOWN` when a valid pose cannot be established; do not invent elevation, TF transforms or velocity. Absence of velocity does not verify a stopped robot.
 
 `RobotStateProfileContext.from_profile(...)` remains an explicit validated projection, not a duplicate robot profile or a map registry. Optional power/attachment reports, controller state, and observation timestamps must follow the active schemas and context checks.
 
 ## Robot operational readiness and command preflight
 
-Robot-state schema `2.12` adds **`STANDBY`**: a healthy, deliberately inactive robot
+Robot-state schema `3.0` retains **`STANDBY`**: a healthy, deliberately inactive robot
 which is not immediately ready to accept an execution command. `READY` means the
 robot reports general availability, **not** task-specific admission or a command
 permission. Robot-state validation emits `STATE.READY_ALL_CONTROLLERS_DISABLED`
@@ -202,7 +202,7 @@ The existing `TaskCommandValidator.check(...)` performs read-only command
 preflight against the **immutable task revision** and the latest optional
 `robot_state` snapshot, in addition to its existing command identity, freshness,
 duplicate detection and execution-lifecycle checks. `current_state` denotes the
-**execution lifecycle** (`READY`, `RUNNING`, `PAUSED`); it is **not** the robot's
+**pre-command execution lifecycle** (including `READY`, `RUNNING`, `PAUSED` and transitional cancellation states); it is **not** the robot's
 `operational_state`. Both must be supplied/checked independently.
 
 | Action | Robot-state preflight | Effect of unresolved telemetry |
@@ -261,6 +261,18 @@ To supply a custom file, pass its actual path to the existing
 `validation_config_path` / `--validation-config` argument as appropriate.
 The old root-level YAML locations are no longer read. Neither category
 authorizes robot execution or changes physical safety requirements.
+
+## Execution lifecycle, feedback and IFC targets (v4.0.0)
+
+Robot State 3.0 retains `operational_state` (`STANDBY`, `READY`, `EXECUTING`, `PAUSED`, `FAULT`, `ESTOP`, `UNKNOWN`) and adds optional `current_execution` with `task_id`, integer `task_revision`, `execution_id`, and `status` (`READY`, `STARTING`, `RUNNING`, `PAUSING`, `PAUSED`, `RESUMING`, `CANCELING`, `CANCELED`, `VERIFYING`, `COMPLETED`, `FAILED`). Omit the object when no execution has been accepted; omit `last_command` always. A matching `current_execution` with status `READY` confirms task acceptance, not execution authorization; a general robot `READY` does not. A rejected task leaves the robot snapshot unchanged and uses explicit Feedback `task_rejection`.
+
+Feedback 3.0 adds three strictly typed `event_type` values to existing `stage`, `observation`, and `issue`: `command_ack` with `data.command_id`, `data.action`, `data.status` (`ACCEPTED`/`REJECTED`); `execution_state` with `data.status` (execution lifecycle enum), optionally `caused_by_command_id`; and `task_rejection` with `data.reason_code`. A rejected `command_ack` requires `reason_code`. Acknowledgments mean command admission, **not successful motion**. Stage state remains `RUNNING`, `STOPPED`, `COMPLETED`, `FAILED` and cannot prove task success or physical stationary state. Feedback preserves task/revision/run/robot/event IDs and timestamps. An optional monotonic `event_sequence` supports replay; actual idempotency, acknowledgments, timeouts, and safe transitions require robot-local runtime software.
+
+The robot-local executor owns current_execution and transition events, including safe PAUSE, RESUME and CANCEL. `STARTING` can fail after START is accepted; report `FAILED`, not command REJECTED. `COMPLETED` is set only after the authoritative Backbone verification decision is received and reconciled, not merely when Nav2 reaches a goal. Until then report `VERIFYING`. `FAILED`/`CANCELED` are terminal outcomes, with physical state/faults still reported independently. An unknown verification outcome never becomes `COMPLETED`.
+
+Task `targets[]` is an optional IFC-element array: optional `target_id` alias, required `element_ref {model_ref, revision_ref, global_id}`, optional `ifc_type`. This scopes IFC identity to an exact model revision; it is **not** a location goal, payload identity, or proof the IFC element exists. Without a model element resolver the static cross-file validator emits `TASK.IFC_TARGETS_UNRESOLVED` (UNKNOWN). Target aliases and IFC identity tuples must be unique. All position vectors in Robot State localization now use `x`, `y`, `z` in metres like task poses. Quaternion components remain `x/y/z/w` and velocity/error units retain their explicit suffixes. Old `x_m/y_m/z_m` position keys are rejected, not supported as aliases.
+
+Example files: `examples/feedback/event.command_ack.start.example.json`, `event.execution.running.example.json`, `event.task_rejection.example.json`, `examples/robot_states/robot_state.husky_task_ready.example.json`, `examples/tasks/inspection.ifc_targets.example.json`. Demo workbench templates and the static site include the same concepts. This is an **offline contract extension**; no Kafka/ROS 2 executor or runtime verification reconciliation has been implemented here.
 
 ## Direct state-derived evidence (v3.18.0)
 

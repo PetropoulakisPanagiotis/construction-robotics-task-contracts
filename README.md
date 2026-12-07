@@ -2,6 +2,18 @@
 
 Revisioned information contracts, offline validation, information resolution, and evidence-based task outcome assessment for the Information Backbone for Robotic Construction (IBRC). The library does not command robots or replace robot-local safety.
 
+## Companion paper
+
+**Modular Information Contracts for Robotic Construction Tasks**
+
+Panagiotis Petropoulakis, Tamira Wrabel, Mohammad Reza Kolani, Sebastian Esser, Suhyung Jang, André Borrmann, and Alois Knoll
+
+Authors 1–6: School of Engineering and Design and Georg Nemetschek Institute, Technical University of Munich, Germany. Alois Knoll: School of Computation, Information and Technology, Technical University of Munich, Germany.
+
+[Documentation website](docs/index.html) · [Hosted workbench](https://construction-robotics-workbench.onrender.com/) · [Repository](https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/)
+
+![Architecture of the contract-based extension to the IBRC](docs/assets/architecture-framework.png)
+
 ## Repository structure
 
 ```text
@@ -16,9 +28,9 @@ Revisioned information contracts, offline validation, information resolution, an
 └── README.md
 ```
 
-The public Python import name remains `backbone_contracts`; only its source location changed. Contract schemas, examples, demo fixtures, local registry, resolution settings, test suite, and offline experimental evaluation remain together under `src/transport_schema/`.
+The Python import name is `backbone_contracts`. Contract schemas, examples, demo fixtures, local registry, resolution settings, test suite, and offline experimental evaluation remain together under `src/transport_schema/`.
 
-## Execution lifecycle (v4.0.0, unreleased)
+## Execution lifecycle
 
 Robot State includes optional `current_execution` (task ID/revision/run/status) without command history. Feedback carries `command_ack` (ACCEPTED/REJECTED linked to `command_id`), `execution_state` transitions, `task_rejection`, plus existing stage/observation/issue reports. Verified `COMPLETED` requires independent Backbone verification reconciliation. Task `targets[]` references IFC elements within an exact model/revision. Localization positions use `x/y/z` in metres, not `x_m/y_m/z_m`. See [the contract library guide](src/transport_schema/README.md) and the [site examples](docs/index.html). Breaking migration details are in `BACKBONE_RELEASE_INSTRUCTIONS.txt`.
 
@@ -80,7 +92,7 @@ For detailed contract semantics, safety limitations, and data examples, see [the
 
 ## Crane subsystem and lifting contracts (offline examples)
 
-The library now includes an optional `subsystems.crane` profile, `subsystems.cranes`
+The library includes an optional `subsystems.crane` profile, `subsystems.cranes`
 robot-state observations, and a dedicated `capability_profiles.lifting`. The crane
 profile declares individual joint type, functional role, actuation, units and an
 optional command interface. Passive joints cannot claim a command interface.
@@ -104,6 +116,14 @@ read-only sample registry. The website displays copies of the complete examples.
 limits in these examples are UNKNOWN. Static validation may identify missing or
 conflicting information but does not authorize a physical lift. The outcome
 evaluator conservatively returns `REVIEW_REQUIRED` for lifting until a trusted
-crane-specific physical-evidence evaluator is implemented. The ROS 2 adapter,
-robot controller, original 250-case evaluation and five competency questions are
-unchanged.
+crane-specific physical-evidence evaluator is implemented. The paper’s 250 offline cases and five competency questions are separate from physical robot experiments.
+
+## Acknowledgments
+
+We gratefully acknowledge the support of the German Research Foundation (DFG) for funding the project under grant FOR 5672, subproject A “Generic framework for simulating and executing robotized construction”, grant number 517965147. Furthermore, we would like to thank the Georg Nemetschek Institute for its support of this research.
+
+## Cite
+
+```bibtex
+
+```

@@ -156,3 +156,6 @@
 #panel-config .warning-block{margin-bottom:16px}
 #sidebar-resolution-config .file-item,#sidebar-checks-config .file-item{overflow-wrap:anywhere}
 #config-status{font-size:11px;color:var(--muted)}
+
+/* Project links shared by local and hosted workbenches. */
+.sidebar-project-links{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 20px;border-bottom:1px solid var(--line)}.sidebar-project-links a{font-size:11px;color:var(--blue);text-decoration:none}.sidebar-project-links a:hover,.sidebar-project-links a:focus-visible{color:var(--cyan);text-decoration:underline}

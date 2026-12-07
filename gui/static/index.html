@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Backbone · Contract Workbench</title>
+  <title>IBRC · Contract Workbench</title>
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/app.js"></script>
   <script defer src="/dependencies.js"></script>
@@ -12,6 +12,7 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand"><span class="brand-mark">B<span>·</span></span><div><b>BACKBONE</b><small>Contract Workbench</small></div></div>
+      <div class="sidebar-project-links"><a href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/blob/main/README.md" target="_blank" rel="noopener noreferrer">README ↗</a></div>
       <div class="sidebar-actions">
         <label class="primary-action import-drop-zone" id="import-drop-zone" for="files" tabindex="0">＋ Import JSON / ZIP / YAML<span>or drag and drop files here</span></label>
         <input type="file" id="files" multiple accept=".json,.zip,.yaml,.yml" hidden>
@@ -53,7 +54,7 @@
       <div class="sidebar-bottom"><span class="tiny-dot"></span> <span id="workbench-mode">Offline workbench</span> <span>·</span> No robot commands <button id="clear" title="Clear in-browser workspace">Clear</button></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div><div class="eyebrow">ENGINEERING / CONTRACT WORKSPACE</div><h1>Contract validation <span>&amp;</span> verification</h1><p>Load linked JSON instances, edit fields, resolve candidates, validate contracts, inspect execution outcomes.</p></div><div class="topbar-actions"><button id="export-all">Export workspace</button><button id="download-doc">Save JSON…</button><button id="remove-doc" title="Remove selected document from browser workspace">Remove selected</button></div></header>
+      <header class="topbar"><div><div class="eyebrow">ENGINEERING / CONTRACT WORKSPACE</div><h1>Contract validation <span>&amp;</span> verification</h1><p>Companion workbench for <em>Modular Information Contracts for Robotic Construction Tasks</em>. Load linked JSON instances, resolve candidates, validate contracts and assess execution outcomes.</p></div><div class="topbar-actions"><button id="export-all">Export workspace</button><button id="download-doc">Save JSON…</button><button id="remove-doc" title="Remove selected document from browser workspace">Remove selected</button></div></header>
       <nav class="tabs" role="tablist"><button data-tab="editor" class="active">JSON editor</button><button data-tab="resolve">Field resolution</button><button data-tab="validate">Validation report</button><button data-tab="complete">Task completion</button><button data-tab="command">Command preflight</button><button data-tab="config">YAML editor</button></nav>
       <div id="notice" class="notice" role="status" aria-live="polite">Import files or load the included example to begin. Nothing is automatically trusted or saved to disk.</div>
       <section id="panel-editor" class="panel active">

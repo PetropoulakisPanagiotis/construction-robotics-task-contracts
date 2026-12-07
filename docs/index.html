@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f9fc">
-  <meta name="description" content="Construction robotics task contracts: a robot-grounded information framework with revisioned JSON Schemas, configurable resolution, layered validation, and evidence-based verification.">
+  <meta name="description" content="Modular Information Contracts for Robotic Construction Tasks: versioned contracts, configurable resolution, layered validation, static screening and evidence-based outcome verification.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Construction Robotics Task Contracts | Robot-Grounded Information Framework">
+  <meta property="og:title" content="Modular Information Contracts for Robotic Construction Tasks | IBRC">
   <meta property="og:description" content="Modular contracts · configurable resolution · conservative task screening · evidence-based verification">
   <meta property="og:image" content="assets/architecture-framework.png">
-  <title>Construction Robotics Task Contracts | IBRC Information Contracts</title>
+  <title>Modular Information Contracts for Robotic Construction Tasks | IBRC</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/styles.css">
   <script defer src="data/examples.js"></script>
@@ -31,6 +31,7 @@
         <a href="#validation">Validation</a>
         <a href="#verification">Verification</a>
         <a href="#experiments">Experiments</a>
+        <a href="#publication">Paper</a>
       </nav>
       <a class="nav-github" href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
@@ -41,9 +42,9 @@
       <div class="container hero-inner">
         <div class="hero-copy">
           <div class="eyebrow"><span class="small-line"></span> INFORMATION BACKBONE FOR ROBOTIC CONSTRUCTION · RESEARCH</div>
-          <h1 id="project-heading">Grounding construction information <em>in robotic tasks.</em></h1>
+          <h1 id="project-heading">Modular Information Contracts <em>for Robotic Construction Tasks</em></h1>
           <p class="hero-intro">A task-centric information framework for the Information Backbone for Robotic Construction (IBRC).</p>
-          <p class="hero-description">Modular, revisioned contracts connect construction intent with robot capabilities, spatial resources, task requirements and execution evidence. Configurable resolution and layered validation identify inconsistent or missing information before task execution.</p>
+          <p class="hero-description">Modular, versioned contracts connect construction information with robot configurations, capabilities, environmental resources and task-specific requirements. Configurable resolution, layered validation and outcome verification support heterogeneous robots without replacing robot-local execution or safety.</p>
           <div class="hero-actions">
             <a class="btn primary" id="workbench-link" href="#contracts"><span id="workbench-label">Explore examples</span> <span class="button-note" id="workbench-note">On this page ↓</span></a>
             <a class="btn secondary" id="explore-examples-link" href="#contracts" hidden>Explore examples <span class="button-note">On this page ↓</span></a>
@@ -52,13 +53,12 @@
             <a class="btn secondary" id="video-link" href="#experiments">Robot video <span class="button-note">Coming soon</span></a>
           </div>
           <div class="byline">
-            <strong>Panagiotis Petropoulakis</strong> · Tamira Wrabel · Sebastian Esser<br>
-            Mohammad Reza Kolani · André Borrmann
-            <span>Technical University of Munich · Georg Nemetschek Institute</span>
+            <strong>Panagiotis Petropoulakis</strong><sup>1,2</sup> · Tamira Wrabel<sup>1,2</sup> · Mohammad Reza Kolani<sup>1,2</sup> · Sebastian Esser<sup>1,2</sup> · Suhyung Jang<sup>1,2</sup> · André Borrmann<sup>1,2</sup> · Alois Knoll<sup>3</sup>
+            <span>School of Engineering and Design (1); Georg Nemetschek Institute (2); School of Computation, Information and Technology (3), Technical University of Munich, Germany.</span>
           </div>
         </div>
         <figure class="hero-visual paper-figure paper-figure-architecture">
-          <img src="assets/architecture-framework.png" alt="Contract-based extension of the Information Backbone: construction planners, resource storage, agent registry, contract library, information resolution, layered validation and outcome verification, connected to robotic platforms through Kafka." width="2048" height="1605" decoding="async">
+          <img src="assets/architecture-framework.png" alt="Contract-based extension of the Information Backbone: construction planners, resource storage, agent registry, contract library, information resolution, layered validation and outcome verification, connected to robotic platforms through Kafka." width="2545" height="1984" decoding="async">
           <figcaption><strong>Framework architecture (paper Figure 1).</strong> Revisioned definitions and rules, registered instances, supporting resources, and validation are separated from robot-local execution.</figcaption>
         </figure>
       </div>
@@ -69,7 +69,13 @@
       <div class="container narrow">
         <div class="section-label">01 / PURPOSE</div>
         <h2 id="abstract-heading">Abstract</h2>
-        <p class="abstract-text">Construction information models organize building entities, resources, and processes, but these representations do not directly establish whether a specific robot can execute a task or how its outcome should be verified. The proposed framework for the Information Backbone for Robotic Construction (IBRC) connects construction semantics with modular, revisioned robot profiles and capabilities, operating contexts, spatial resources, task requirements, and verification criteria. Configurable information resolution and layered validation identify inconsistencies and unresolved prerequisites before execution. Execution-specific feedback and evidence are assessed against explicit verification rules and policies; missing, stale, or conflicting observations cannot establish a verified outcome. Static screening is distinct from runtime admission and robot-local safety.</p>
+        <p class="abstract-text">Integrating heterogeneous robots into construction workflows requires connecting construction information with robot-specific capabilities, tasks and operational requirements. The proposed modular information contracts form the core of a task-centric extension to the Information Backbone for Robotic Construction (IBRC). Configurable information-resolution policies support controlled completion of missing information; layered structural, mathematical and cross-contract validation and static screening identify inconsistencies and unresolved prerequisites. Task-specific verification criteria connect execution feedback and observations to evidence-supported outcomes. The framework is evaluated through controlled offline experiments, complemented by initial IBRC integration and robotic applications involving a Clearpath Husky A200 mobile manipulator and an autonomous tower crane.</p>
+        <div class="research-questions">
+          <h3>Research questions</h3>
+          <p><strong>RQ1 · Representation.</strong> How can shared modular contracts accommodate heterogeneous robots and task-specific information requirements?</p>
+          <p><strong>RQ2 · Information assessment.</strong> How can configurable resolution, layered validation and static screening identify missing information, inconsistencies and execution prerequisites?</p>
+          <p><strong>RQ3 · Verification.</strong> How can feedback and physical observations distinguish reported completion from evidence-supported outcomes?</p>
+        </div>
         <div class="abstract-note"><span class="dot"></span> Modular information contracts · Offline assessment · Execution-linked evidence · Robot-local safety remains independent</div>
       </div>
     </section>
@@ -81,15 +87,15 @@
         <p class="section-lede">The framework coordinates information and assessment; robot-side systems retain control of motion, sensing, and physical safety.</p>
         <div class="workflow-grid">
           <div class="workflow-step"><span class="step-n">01</span><h3>Specify</h3><p>Construction intent, tasks, robot and environment contracts.</p><span class="step-foot">Task contract</span></div>
-          <div class="workflow-step"><span class="step-n">02</span><h3>Resolve</h3><p>Request or retrieve missing properties using approved sources and rules.</p><span class="step-foot">Resolution policy</span></div>
-          <div class="workflow-step"><span class="step-n">03</span><h3>Validate</h3><p>Check contract structure, consistency and unresolved prerequisites.</p><span class="step-foot">L1–L4 assessment</span></div>
+          <div class="workflow-step"><span class="step-n">02</span><h3>Bind &amp; resolve</h3><p>Bind exact revisions and resolve permitted gaps using approved sources and rules.</p><span class="step-foot">Information resolution</span></div>
+          <div class="workflow-step"><span class="step-n">03</span><h3>Validate &amp; screen</h3><p>Apply L1–L3 validation and conservative L4 screening before robot-side admission.</p><span class="step-foot">L1–L4 assessment</span></div>
           <div class="workflow-step"><span class="step-n">04</span><h3>Verify</h3><p>Assess execution feedback and evidence against task-specific criteria.</p><span class="step-foot">Outcome assessment</span></div>
         </div>
         <figure class="paper-figure paper-figure-flow">
-          <img src="assets/information-verification-flow.png" alt="Information processing and verification flow: specify task, bind information, resolve permitted gaps, validate and screen, robot-side admission, robot execution, feedback and evidence, then outcome verification and issue handling." width="2048" height="1381" loading="lazy" decoding="async">
+          <img src="assets/information-verification-flow.png" alt="Information processing and verification flow: specify task, bind information, resolve permitted gaps, validate and screen, robot-side admission, robot execution, feedback and evidence, then outcome verification and issue handling." width="2545" height="1768" loading="lazy" decoding="async">
           <figcaption><strong>Information processing and verification (paper Figure 2).</strong> Offline assessment precedes robot-side admission; execution feedback and evidence support outcome verification and possible task revision.</figcaption>
         </figure>
-        <p class="workflow-caution"><strong>Execution lifecycle.</strong> Robot State shows the latest current_execution (READY → STARTING → RUNNING → VERIFYING); Feedback carries command_ack (ACCEPTED / REJECTED), execution_state transitions, stage progress and evidence. COMPLETED requires reconciled Backbone verification. IFC targets identify elements in a model revision, not physical navigation goals.</p>
+        <p class="workflow-caution"><strong>Execution lifecycle.</strong> Robot State shows the latest current_execution (READY → STARTING → RUNNING → VERIFYING); Feedback carries command_ack (ACCEPTED / REJECTED), execution_state transitions, stage progress and evidence. Execution-level COMPLETED requires reconciled Backbone verification; the paper’s reported completion is a separate stage-reporting result, evaluated as VERIFIED_COMPLETED only when the required evidence supports it. IFC targets identify elements in a model revision, not physical navigation goals.</p>
         <p class="workflow-caution"><strong>Runtime boundary.</strong> Static screening does not authorize robot motion; live admission and local safety controls are separate.</p>
       </div>
     </section>
@@ -176,11 +182,11 @@
       <div class="container">
         <div class="section-label">07 / EVALUATION</div>
         <h2 id="experiments-heading">Experiments & resources</h2>
-        <p class="section-lede">The offline benchmark comprises 250 controlled cases across structural/local validation, cross-contract screening, information resolution and outcome verification. Robotic applications are considered separately from these synthetic assessments.</p>
+        <p class="section-lede">The offline benchmark comprises 250 controlled cases across structural/local validation, cross-contract screening, information resolution and outcome verification. The five competency questions (RQ1) and physical robot experiments are considered separately from these synthetic assessments.</p>
         <div class="experiment-grid">
           <div class="experiment-visual">
             <div class="video-frame" id="video-frame"><span class="video-icon" aria-hidden="true">▶</span><h3>Robot application footage</h3><p>Public video not yet linked</p></div>
-            <p class="experiment-caption">The paper describes Husky A200 mobile-manipulator and autonomous-crane application contexts. Video will be linked when available; this placeholder is not experimental evidence.</p>
+            <p class="experiment-caption">The paper reports repeated individual Husky navigation trials and coordinated material transport with an autonomous tower crane. The crane loads the Husky, which transports the material to the delivery position. No physical success rates are reported here.</p>
           </div>
           <div class="experiment-info">
             <span class="viewer-overline">EVALUATION TRACKS</span>
@@ -192,6 +198,7 @@
             <a class="text-link" href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/" target="_blank" rel="noopener noreferrer">Project repository ↗</a>
           </div>
         </div>
+        <p class="workflow-caution"><strong>Initial IBRC integration.</strong> The Contract Library is used within existing Backbone services. Contract-based task validation is implemented before publication; enforcing, observing and dry-run modes are described in the paper. Completing registration for cross-contract checks, integrating Information Resolution and connecting Outcome Verification to the feedback path remain future work. The Husky adapter applies selected checks in shadow mode.</p>
         <section class="cq-panel" id="competency-questions" aria-labelledby="cq-heading">
           <div class="cq-heading-row">
             <div class="cq-heading-copy">
@@ -278,7 +285,31 @@
     </section>
 
     <section class="section publication-section" id="publication" aria-labelledby="publication-heading">
-      <div class="container publication-grid"><div><div class="section-label">08 / PAPER</div><h2 id="publication-heading">Paper & citation</h2><p>Grounding Construction Information in Robotic Tasks: A Task-Centric Framework for Context-Aware Validation and Evidence-Based Verification.</p><p class="pub-authors">P. Petropoulakis, T. Wrabel, S. Esser, M. R. Kolani, A. Borrmann</p></div><div class="publication-card"><span class="viewer-overline">PUBLICATION STATUS</span><h3>Paper link coming soon</h3><p>Add the publication URL in <code>data/examples.js</code> when it becomes available. The site updates its paper buttons automatically.</p><a class="text-link" href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div></div>
+      <div class="container publication-grid">
+        <div>
+          <div class="section-label">08 / PAPER</div>
+          <h2 id="publication-heading">Paper &amp; citation</h2>
+          <p><strong>Modular Information Contracts for Robotic Construction Tasks</strong></p>
+          <p class="pub-authors"><strong>Panagiotis Petropoulakis</strong><sup>1,2</sup> · Tamira Wrabel<sup>1,2</sup> · Mohammad Reza Kolani<sup>1,2</sup> · Sebastian Esser<sup>1,2</sup> · Suhyung Jang<sup>1,2</sup> · André Borrmann<sup>1,2</sup> · Alois Knoll<sup>3</sup></p>
+          <p class="pub-authors">School of Engineering and Design (1); Georg Nemetschek Institute (2); School of Computation, Information and Technology (3), Technical University of Munich, Germany.</p>
+        </div>
+        <div class="publication-card">
+          <span class="viewer-overline">PUBLICATION</span>
+          <h3>Companion repository</h3>
+          <p>Publication link to be added when available. Explore the information contracts, examples, workbench and evaluation materials in the repository.</p>
+          <a class="text-link" href="https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+        </div>
+      </div>
+      <div class="container publication-details">
+        <h3>Acknowledgments</h3>
+        <p>We gratefully acknowledge the support of the German Research Foundation (DFG) for funding the project under grant FOR 5672, subproject A “Generic framework for simulating and executing robotized construction”, grant number 517965147. Furthermore, we would like to thank the Georg Nemetschek Institute for its support of this research.</p>
+        <h3>Cite</h3>
+        <div class="citation-panel">
+          <div class="code-head"><span class="code-tab">BibTeX</span><button class="copy-btn" type="button" data-copy="cite-code">Copy BibTeX</button></div>
+          <pre class="code-block citation-code"><code id="cite-code"></code></pre>
+          <p class="panel-note" id="cite-note">Citation will be added when available.</p>
+        </div>
+      </div>
     </section>
   </main>
 

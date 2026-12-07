@@ -1,6 +1,6 @@
 # Construction Robotics Task Contracts — project documentation
 
-A compact, **static GitHub Pages site** for the repository `construction-robotics-task-contracts` and the paper *Grounding Construction Information in Robotic Tasks: A Task-Centric Framework for Context-Aware Validation and Evidence-Based Verification*.
+A compact, **static GitHub Pages site** for the repository `construction-robotics-task-contracts` and the paper *Modular Information Contracts for Robotic Construction Tasks*.
 
 The website is intentionally separate from the large `PetropoulakisPanagiotis.github.io` Jekyll personal-homepage template. It uses only HTML, CSS, JavaScript, SVG and examples; **no Node build, Jekyll plugins, Python server, or external libraries are required**.
 
@@ -16,14 +16,14 @@ Then open `http://localhost:8000/`.
 
 ## Publish using GitHub Pages
 
-1. Create the repository `PetropoulakisPanagiotis/construction-robotics-task-contracts` and put this `docs/` folder at the **repository root**, alongside any Python package, schemas, tests, and top-level README. The repository URL is a planned destination until the repository is actually created/published.
+1. Keep this `docs/` folder at the root of `PetropoulakisPanagiotis/construction-robotics-task-contracts`.
 2. Commit and push the files to the chosen publishing branch (commonly `main`).
 3. On GitHub open **Settings → Pages → Build and deployment → Deploy from a branch**; choose the publishing branch and **`/docs`** (not `/(root)`), then save.
 4. After GitHub Pages deploys, check the URL displayed in Pages settings and verify that assets, links, and example files work.
 
 The site uses relative asset links and can be previewed locally. For GitHub Pages at `/docs`, no Python or ROS 2 runtime is needed. If you publish its contents at the repository root instead, choose `/(root)` in Pages settings.
 
-The public project/site name is **Construction Robotics Task Contracts**, matching the GitHub repository `construction-robotics-task-contracts` and the paper's robot-grounded, task-centric framing. No separate project branding is used. The internal Python import name (`backbone_contracts`) and versioned schema identifiers remain unchanged.
+The public project/site name is **Construction Robotics Task Contracts**, matching the GitHub repository `construction-robotics-task-contracts` and the paper's modular, task-centric framing. No separate project branding is used. The internal Python import name (`backbone_contracts`) and versioned schema identifiers remain unchanged.
 
 ## Edit content (no HTML work necessary for most updates)
 
@@ -35,7 +35,8 @@ The public project/site name is **Construction Robotics Task Contracts**, matchi
 | Verification Rules / Policies / Issue Policies | `data/examples.js` → `verification` |
 | Resolution code examples / modes | `data/examples.js` → `resolution` and `assets/site.js` → `modeDescriptions` |
 | Offline mathematical-check YAML | `data/examples.js` → `validation_yaml` |
-| Project branding, hero description, abstract, authors, experimental results and CQ summary | `index.html` |
+| Paper title, abstract, authors, affiliations, acknowledgments, experimental results and CQ summary | `index.html` |
+| BibTeX citation | `index.html` → `cite-code` (empty until supplied; copy button enables automatically) |
 | Colors, spacing, mobile layout | `assets/styles.css` |
 | CQ result exports | `data/competency_questions.json`, `data/competency_questions.csv` |
 | Figures | `assets/architecture-framework.png` (paper Fig. 1) and `assets/information-verification-flow.png` (paper Fig. 2) |
@@ -111,7 +112,7 @@ Public paper and video URLs remain unset until verified links are available.
 
 ## Crane subsystem and lifting contracts (offline examples)
 
-The library now includes an optional `subsystems.crane` profile, `subsystems.cranes`
+The library includes an optional `subsystems.crane` profile, `subsystems.cranes`
 robot-state observations, and a dedicated `capability_profiles.lifting`. The crane
 profile declares individual joint type, functional role, actuation, units and an
 optional command interface. Passive joints cannot claim a command interface.
@@ -135,10 +136,18 @@ read-only sample registry. The website displays copies of the complete examples.
 limits in these examples are UNKNOWN. Static validation may identify missing or
 conflicting information but does not authorize a physical lift. The outcome
 evaluator conservatively returns `REVIEW_REQUIRED` for lifting until a trusted
-crane-specific physical-evidence evaluator is implemented. The ROS 2 adapter,
-robot controller, original 250-case evaluation and five competency questions are
-unchanged.
+crane-specific physical-evidence evaluator is implemented. The paper’s 250 offline cases and five competency questions are separate from physical robot experiments.
 
-## Execution lifecycle examples (v4.0.0 working tree)
+## Execution lifecycle examples
 
 The contract explorer offers **Robot State · task READY**, **Command acknowledgment**, **Execution transition**, **Task rejection**, and **Inspection · IFC targets**. These are illustrative and do not establish physical execution, verified IFC identity, or task completion. The workbench demo templates offer corresponding valid JSON; incomplete sensor/IFC evidence remains unresolved.
+
+## Acknowledgments
+
+We gratefully acknowledge the support of the German Research Foundation (DFG) for funding the project under grant FOR 5672, subproject A “Generic framework for simulating and executing robotized construction”, grant number 517965147. Furthermore, we would like to thank the Georg Nemetschek Institute for its support of this research.
+
+## Cite
+
+```bibtex
+
+```

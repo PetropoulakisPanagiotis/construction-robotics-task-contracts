@@ -189,6 +189,12 @@
     temp.remove();
     if (!result) throw new Error('Copy unsupported');
   }
+  const citation = $('cite-code');
+  const citationCopy = document.querySelector('[data-copy="cite-code"]');
+  if (citation && citationCopy) {
+    citationCopy.disabled = !citation.textContent.trim();
+    $('cite-note').hidden = !citationCopy.disabled;
+  }
   document.querySelectorAll('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {
       const id = button.dataset.copy;

@@ -2,9 +2,9 @@
 
 The same `gui/server.py` and `gui/static/` serve both modes. The workbench does
 not command robots, authenticate uploaded evidence, or grant runtime admission.
-The server uses the original `backbone_contracts` Python APIs.
+The server uses the `backbone_contracts` Python APIs. The local and hosted interfaces both link to the [project repository](https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/) and its README.
 
-## Local (unchanged)
+## Local
 
 From the **repository root**:
 

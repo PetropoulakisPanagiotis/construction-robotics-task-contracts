@@ -253,26 +253,6 @@
     paperLink.textContent = 'Paper ↗';
     card.appendChild(paperLink);
   }
-  const videoUrl = validUrl(data.config.video_url);
-  if (videoUrl) {
-    const link = $('video-link');
-    link.href = videoUrl;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.querySelector('.button-note').textContent = '↗';
-    const frame = $('video-frame');
-    frame.querySelector('h3').textContent = 'Watch the robotic experiments';
-    frame.querySelector('p').textContent = 'Open video ↗';
-    frame.tabIndex = 0;
-    frame.setAttribute('role', 'link');
-    frame.setAttribute('aria-label', 'Open robotic experiment video');
-    frame.addEventListener('click', () => window.open(videoUrl, '_blank', 'noopener'));
-    frame.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') window.open(videoUrl, '_blank', 'noopener');
-    });
-    frame.style.cursor = 'pointer';
-  }
-
   const toggle = document.querySelector('.mobile-toggle');
   const navigation = document.querySelector('.navigation');
   toggle.addEventListener('click', () => {

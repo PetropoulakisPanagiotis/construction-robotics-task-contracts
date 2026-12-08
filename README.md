@@ -6,13 +6,15 @@ Revisioned information contracts, offline validation, information resolution, an
 
 **Modular Information Contracts for Robotic Construction Tasks**
 
-Panagiotis Petropoulakis, Tamira Wrabel, Mohammad Reza Kolani, Sebastian Esser, Suhyung Jang, André Borrmann, and Alois Knoll
+Panagiotis Petropoulakis, Tamira Wrabel, Mohammad Reza Kolani, Sebastian Esser, Suhyung Jang, André Borrmann, and Alois Christian Knoll
 
-Authors 1–6: School of Engineering and Design and Georg Nemetschek Institute, Technical University of Munich, Germany. Alois Knoll: School of Computation, Information and Technology, Technical University of Munich, Germany.
+Authors 1–6: School of Engineering and Design and Georg Nemetschek Institute, Technical University of Munich, Germany. Alois Christian Knoll: School of Computation, Information and Technology, Technical University of Munich, Germany.
 
 [Documentation website](docs/index.html) · [Hosted workbench](https://construction-robotics-workbench.onrender.com/) · [Repository](https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/)
 
 ![Architecture of the contract-based extension to the IBRC](docs/assets/architecture-framework.png)
+
+[Collaborative robot experiments (MP4)](docs/assets/video_experiments.mp4)
 
 ## Repository structure
 
@@ -120,7 +122,7 @@ crane-specific physical-evidence evaluator is implemented. The paper’s 250 off
 
 ## Acknowledgments
 
-We gratefully acknowledge the support of the German Research Foundation (DFG) for funding the project under grant FOR 5672, subproject A “Generic framework for simulating and executing robotized construction”, grant number 517965147. Furthermore, we would like to thank the Georg Nemetschek Institute for its support of this research.
+We gratefully acknowledge the support of the German Research Foundation (DFG) for funding the project under grant FOR 5672, subproject A “Generic framework for simulating and executing robotized construction”, grant number 517965147.
 
 ## Cite
 

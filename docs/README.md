@@ -30,7 +30,8 @@ The public project/site name is **Construction Robotics Task Contracts**, matchi
 | Want to change | Edit |
 |---|---|
 | Interactive workbench button | `data/examples.js` → `config.workbench_url` (your Render HTTPS URL) |
-| Paper link, experiment video link | `data/examples.js` → `config.paper_url` and `config.video_url` |
+| Paper link | `data/examples.js` → `config.paper_url` |
+| Embedded experiment video | `assets/video_experiments.mp4` (source in `index.html`) |
 | Contract cards, order and JSON excerpts | `data/examples.js` → `contracts` |
 | Verification Rules / Policies / Issue Policies | `data/examples.js` → `verification` |
 | Resolution code examples / modes | `data/examples.js` → `resolution` and `assets/site.js` → `modeDescriptions` |
@@ -49,7 +50,7 @@ The homepage's primary button opens the interactive Python workbench in a new ta
 
 Replace `YOUR-SERVICE` with the **actual** address shown in your Render dashboard. The static GitHub Pages website remains separate from the hosted GUI; deployments of the GUI are controlled by Render.
 
-The site automatically enables the paper/video links when non-empty valid HTTP(S) URLs are added. Empty values display **Coming soon** rather than dead links or a fabricated publication.
+The site enables the paper link when a valid HTTP(S) URL is supplied. The experiment video is served directly from `assets/video_experiments.mp4` using the browser’s native player. Keep the file inside `docs/` so GitHub Pages publishes it; no external video service is required.
 
 Examples in the interactive viewer are deliberately **short excerpts**, not guaranteed to be valid standalone contract documents. The corresponding full example JSON files in `examples/` are copied from the accompanying contract library. Their null fields, revisions, and assumptions are not silently replaced. Example values are not proof of hardware limits or live robot capability.
 
@@ -78,7 +79,7 @@ update the displayed HTML accordingly.
 - YAML validation checks are **offline data-consistency checks**, not safe speed or force limits.
 - Static screening does **not** constitute runtime admission, safety authorization, or physical-success verification.
 - Verification policy decisions are distinct from independently enforced robot-local safety.
-- The displayed paper and video are placeholders until real links are supplied.
+- The publication link remains unset until a verified URL is available.
 
 ## File structure
 
@@ -90,6 +91,7 @@ assets/
   site.js
   architecture-framework.png
   information-verification-flow.png
+  video_experiments.mp4
   favicon.svg
 data/
   examples.js
@@ -108,7 +110,7 @@ https://github.com/PetropoulakisPanagiotis/construction-robotics-task-contracts/
 
 The site reflects the accompanying manuscript and its **250 controlled offline assessment cases**: E1 100, E2 50, E3 50, and E4 50. These are deliberately constructed synthetic inputs, not real-world robot performance metrics. E4 positive cases demonstrate verification-gate assessment with simulated trust/evidence, not physical delivery. The physical platform application mentions the Husky A200-based mobile manipulator and autonomous crane without inventing unreported success rates.
 
-Public paper and video URLs remain unset until verified links are available.
+The experiment video is embedded locally; the public paper URL remains unset until a verified link is available.
 
 ## Crane subsystem and lifting contracts (offline examples)
 
@@ -144,7 +146,7 @@ The contract explorer offers **Robot State · task READY**, **Command acknowledg
 
 ## Acknowledgments
 
-We gratefully acknowledge the support of the German Research Foundation (DFG) for funding the project under grant FOR 5672, subproject A “Generic framework for simulating and executing robotized construction”, grant number 517965147. Furthermore, we would like to thank the Georg Nemetschek Institute for its support of this research.
+We gratefully acknowledge the support of the German Research Foundation (DFG) for funding the project under grant FOR 5672, subproject A “Generic framework for simulating and executing robotized construction”, grant number 517965147.
 
 ## Cite
 
